@@ -20,7 +20,7 @@ export async function uploadBytes(url: string, bytes: Uint8Array, mime: string):
   const response = await expoFetch(url, {
     method: "PUT",
     headers: { "content-type": mime, "x-upsert": "true" },
-    body: bytes,
+    body: bytes as unknown as ArrayBuffer,
   });
   if (!response.ok) throw new Error("Upload failed");
 }

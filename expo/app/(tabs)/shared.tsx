@@ -99,7 +99,7 @@ export default function SharedScreen() {
 
   const shown = (items ?? []).filter((i) => i.kind === kind);
   const grid = kind === "artwork";
-  const tile = columns.itemWidth;
+  const tile = columns.width;
 
   const header = (
     <View className="mb-inset gap-item">
@@ -159,12 +159,12 @@ export default function SharedScreen() {
 
   return (
     <FlatList<Item>
-      key={grid ? `grid-${columns.count}` : "rows"}
+      key={grid ? `grid-${columns.columns}` : "rows"}
       className="flex-1 bg-background"
       data={shown}
       keyExtractor={(item) => item.id}
-      numColumns={grid ? columns.count : 1}
-      columnWrapperStyle={grid && columns.count > 1 ? { gap: 12, paddingHorizontal: 20, marginBottom: 12 } : undefined}
+      numColumns={grid ? columns.columns : 1}
+      columnWrapperStyle={grid && columns.columns > 1 ? { gap: 12, paddingHorizontal: 20, marginBottom: 12 } : undefined}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={[{ paddingTop: pad.paddingTop, paddingBottom: pad.paddingBottom }, readable]}
       ListHeaderComponent={header}
