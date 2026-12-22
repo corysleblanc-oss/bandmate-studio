@@ -11,40 +11,44 @@ export const space = { inline: 4, stack: 8, item: 12, inset: 16, margin: 20, gro
 export const hairline = StyleSheet.hairlineWidth;
 
 // Hex mirror of the RGB channels in global.css — change a token in both places.
+// BandBase's idea: every date is a lineup, and a lit lamp means a person. Venue black, tungsten amber, poster type.
 export const palette = {
   light: {
-    background: "#f2f2f7",
-    foreground: "#000000",
-    card: "#ffffff",
-    cardForeground: "#000000",
-    primary: "#0040dd",
-    primaryForeground: "#ffffff",
-    secondary: "#e5e5ea",
-    secondaryForeground: "#000000",
-    muted: "#e5e5ea",
-    mutedForeground: "#5c5c61",
-    destructive: "#d70015",
-    destructiveForeground: "#ffffff",
-    border: "#e7e7e8",
-    input: "#e5e5ea",
+    background: "#121014",
+    foreground: "#f4efe6",
+    card: "#1c1920",
+    cardForeground: "#f4efe6",
+    primary: "#ffb224",
+    primaryForeground: "#1a1206",
+    secondary: "#28242d",
+    secondaryForeground: "#f4efe6",
+    muted: "#28242d",
+    mutedForeground: "#aba3a9",
+    destructive: "#ff6257",
+    destructiveForeground: "#1a0806",
+    border: "#312c36",
+    input: "#28242d",
   },
   dark: {
-    background: "#000000",
-    foreground: "#ffffff",
-    card: "#1c1c1e",
-    cardForeground: "#ffffff",
-    primary: "#409cff",
-    primaryForeground: "#000000",
-    secondary: "#2c2c2e",
-    secondaryForeground: "#ffffff",
-    muted: "#2c2c2e",
-    mutedForeground: "#98989d",
-    destructive: "#ff453a",
-    destructiveForeground: "#000000",
-    border: "#38383a",
-    input: "#2c2c2e",
+    background: "#121014",
+    foreground: "#f4efe6",
+    card: "#1c1920",
+    cardForeground: "#f4efe6",
+    primary: "#ffb224",
+    primaryForeground: "#1a1206",
+    secondary: "#28242d",
+    secondaryForeground: "#f4efe6",
+    muted: "#28242d",
+    mutedForeground: "#aba3a9",
+    destructive: "#ff6257",
+    destructiveForeground: "#1a0806",
+    border: "#312c36",
+    input: "#28242d",
   },
 } as const;
+
+/** The poster face, for names, dates and figures. */
+export const display = "BigShouldersDisplay_800ExtraBold";
 
 export type ColorScheme = keyof typeof palette;
 export type ThemeColors = (typeof palette)[ColorScheme];

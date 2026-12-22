@@ -10,33 +10,238 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
+import { Route as ApiPublicAvailabilityRouteImport } from './routes/api/public/availability'
+import { Route as ApiPublicBandRouteImport } from './routes/api/public/band'
+import { Route as ApiPublicCalendarRouteImport } from './routes/api/public/calendar'
+import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
+import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
+import { Route as ApiPublicNotesRouteImport } from './routes/api/public/notes'
+import { Route as ApiPublicSongsRouteImport } from './routes/api/public/songs'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicBandJoinRouteImport } from './routes/api/public/band.join'
+import { Route as ApiPublicBandLeaveRouteImport } from './routes/api/public/band.leave'
+import { Route as ApiPublicEventsIdRouteImport } from './routes/api/public/events.$id'
+import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media.$id'
+import { Route as ApiPublicNotesIdRouteImport } from './routes/api/public/notes.$id'
+import { Route as ApiPublicSongsIdRouteImport } from './routes/api/public/songs.$id'
+import { Route as ApiPublicSongsIdClickRouteImport } from './routes/api/public/songs.$id.click'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
+  id: '/api/public/account',
+  path: '/api/public/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicAvailabilityRoute = ApiPublicAvailabilityRouteImport.update({
+  id: '/api/public/availability',
+  path: '/api/public/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBandRoute = ApiPublicBandRouteImport.update({
+  id: '/api/public/band',
+  path: '/api/public/band',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCalendarRoute = ApiPublicCalendarRouteImport.update({
+  id: '/api/public/calendar',
+  path: '/api/public/calendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
+  id: '/api/public/events',
+  path: '/api/public/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMediaRoute = ApiPublicMediaRouteImport.update({
+  id: '/api/public/media',
+  path: '/api/public/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicNotesRoute = ApiPublicNotesRouteImport.update({
+  id: '/api/public/notes',
+  path: '/api/public/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicSongsRoute = ApiPublicSongsRouteImport.update({
+  id: '/api/public/songs',
+  path: '/api/public/songs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBandJoinRoute = ApiPublicBandJoinRouteImport.update({
+  id: '/join',
+  path: '/join',
+  getParentRoute: () => ApiPublicBandRoute,
+} as any)
+const ApiPublicBandLeaveRoute = ApiPublicBandLeaveRouteImport.update({
+  id: '/leave',
+  path: '/leave',
+  getParentRoute: () => ApiPublicBandRoute,
+} as any)
+const ApiPublicEventsIdRoute = ApiPublicEventsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicEventsRoute,
+} as any)
+const ApiPublicMediaIdRoute = ApiPublicMediaIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicMediaRoute,
+} as any)
+const ApiPublicNotesIdRoute = ApiPublicNotesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicNotesRoute,
+} as any)
+const ApiPublicSongsIdRoute = ApiPublicSongsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicSongsRoute,
+} as any)
+const ApiPublicSongsIdClickRoute = ApiPublicSongsIdClickRouteImport.update({
+  id: '/click',
+  path: '/click',
+  getParentRoute: () => ApiPublicSongsIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/band': typeof ApiPublicBandRouteWithChildren
+  '/api/public/calendar': typeof ApiPublicCalendarRoute
+  '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/media': typeof ApiPublicMediaRouteWithChildren
+  '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/band/join': typeof ApiPublicBandJoinRoute
+  '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
+  '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
+  '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
+  '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/band': typeof ApiPublicBandRouteWithChildren
+  '/api/public/calendar': typeof ApiPublicCalendarRoute
+  '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/media': typeof ApiPublicMediaRouteWithChildren
+  '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/band/join': typeof ApiPublicBandJoinRoute
+  '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
+  '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
+  '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
+  '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/account': typeof ApiPublicAccountRoute
+  '/api/public/availability': typeof ApiPublicAvailabilityRoute
+  '/api/public/band': typeof ApiPublicBandRouteWithChildren
+  '/api/public/calendar': typeof ApiPublicCalendarRoute
+  '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/media': typeof ApiPublicMediaRouteWithChildren
+  '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/band/join': typeof ApiPublicBandJoinRoute
+  '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/media/$id': typeof ApiPublicMediaIdRoute
+  '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
+  '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
+  '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/availability'
+    | '/api/public/band'
+    | '/api/public/calendar'
+    | '/api/public/events'
+    | '/api/public/media'
+    | '/api/public/notes'
+    | '/api/public/songs'
+    | '/api/public/version'
+    | '/api/public/band/join'
+    | '/api/public/band/leave'
+    | '/api/public/events/$id'
+    | '/api/public/media/$id'
+    | '/api/public/notes/$id'
+    | '/api/public/songs/$id'
+    | '/api/public/songs/$id/click'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/public/account'
+    | '/api/public/availability'
+    | '/api/public/band'
+    | '/api/public/calendar'
+    | '/api/public/events'
+    | '/api/public/media'
+    | '/api/public/notes'
+    | '/api/public/songs'
+    | '/api/public/version'
+    | '/api/public/band/join'
+    | '/api/public/band/leave'
+    | '/api/public/events/$id'
+    | '/api/public/media/$id'
+    | '/api/public/notes/$id'
+    | '/api/public/songs/$id'
+    | '/api/public/songs/$id/click'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/public/account'
+    | '/api/public/availability'
+    | '/api/public/band'
+    | '/api/public/calendar'
+    | '/api/public/events'
+    | '/api/public/media'
+    | '/api/public/notes'
+    | '/api/public/songs'
+    | '/api/public/version'
+    | '/api/public/band/join'
+    | '/api/public/band/leave'
+    | '/api/public/events/$id'
+    | '/api/public/media/$id'
+    | '/api/public/notes/$id'
+    | '/api/public/songs/$id'
+    | '/api/public/songs/$id/click'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicAccountRoute: typeof ApiPublicAccountRoute
+  ApiPublicAvailabilityRoute: typeof ApiPublicAvailabilityRoute
+  ApiPublicBandRoute: typeof ApiPublicBandRouteWithChildren
+  ApiPublicCalendarRoute: typeof ApiPublicCalendarRoute
+  ApiPublicEventsRoute: typeof ApiPublicEventsRouteWithChildren
+  ApiPublicMediaRoute: typeof ApiPublicMediaRouteWithChildren
+  ApiPublicNotesRoute: typeof ApiPublicNotesRouteWithChildren
+  ApiPublicSongsRoute: typeof ApiPublicSongsRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +253,205 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/account': {
+      id: '/api/public/account'
+      path: '/api/public/account'
+      fullPath: '/api/public/account'
+      preLoaderRoute: typeof ApiPublicAccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/availability': {
+      id: '/api/public/availability'
+      path: '/api/public/availability'
+      fullPath: '/api/public/availability'
+      preLoaderRoute: typeof ApiPublicAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/band': {
+      id: '/api/public/band'
+      path: '/api/public/band'
+      fullPath: '/api/public/band'
+      preLoaderRoute: typeof ApiPublicBandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/calendar': {
+      id: '/api/public/calendar'
+      path: '/api/public/calendar'
+      fullPath: '/api/public/calendar'
+      preLoaderRoute: typeof ApiPublicCalendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/events': {
+      id: '/api/public/events'
+      path: '/api/public/events'
+      fullPath: '/api/public/events'
+      preLoaderRoute: typeof ApiPublicEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/media': {
+      id: '/api/public/media'
+      path: '/api/public/media'
+      fullPath: '/api/public/media'
+      preLoaderRoute: typeof ApiPublicMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/notes': {
+      id: '/api/public/notes'
+      path: '/api/public/notes'
+      fullPath: '/api/public/notes'
+      preLoaderRoute: typeof ApiPublicNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/songs': {
+      id: '/api/public/songs'
+      path: '/api/public/songs'
+      fullPath: '/api/public/songs'
+      preLoaderRoute: typeof ApiPublicSongsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/band/join': {
+      id: '/api/public/band/join'
+      path: '/join'
+      fullPath: '/api/public/band/join'
+      preLoaderRoute: typeof ApiPublicBandJoinRouteImport
+      parentRoute: typeof ApiPublicBandRoute
+    }
+    '/api/public/band/leave': {
+      id: '/api/public/band/leave'
+      path: '/leave'
+      fullPath: '/api/public/band/leave'
+      preLoaderRoute: typeof ApiPublicBandLeaveRouteImport
+      parentRoute: typeof ApiPublicBandRoute
+    }
+    '/api/public/events/$id': {
+      id: '/api/public/events/$id'
+      path: '/$id'
+      fullPath: '/api/public/events/$id'
+      preLoaderRoute: typeof ApiPublicEventsIdRouteImport
+      parentRoute: typeof ApiPublicEventsRoute
+    }
+    '/api/public/media/$id': {
+      id: '/api/public/media/$id'
+      path: '/$id'
+      fullPath: '/api/public/media/$id'
+      preLoaderRoute: typeof ApiPublicMediaIdRouteImport
+      parentRoute: typeof ApiPublicMediaRoute
+    }
+    '/api/public/notes/$id': {
+      id: '/api/public/notes/$id'
+      path: '/$id'
+      fullPath: '/api/public/notes/$id'
+      preLoaderRoute: typeof ApiPublicNotesIdRouteImport
+      parentRoute: typeof ApiPublicNotesRoute
+    }
+    '/api/public/songs/$id': {
+      id: '/api/public/songs/$id'
+      path: '/$id'
+      fullPath: '/api/public/songs/$id'
+      preLoaderRoute: typeof ApiPublicSongsIdRouteImport
+      parentRoute: typeof ApiPublicSongsRoute
+    }
+    '/api/public/songs/$id/click': {
+      id: '/api/public/songs/$id/click'
+      path: '/click'
+      fullPath: '/api/public/songs/$id/click'
+      preLoaderRoute: typeof ApiPublicSongsIdClickRouteImport
+      parentRoute: typeof ApiPublicSongsIdRoute
+    }
   }
 }
 
+interface ApiPublicBandRouteChildren {
+  ApiPublicBandJoinRoute: typeof ApiPublicBandJoinRoute
+  ApiPublicBandLeaveRoute: typeof ApiPublicBandLeaveRoute
+}
+
+const ApiPublicBandRouteChildren: ApiPublicBandRouteChildren = {
+  ApiPublicBandJoinRoute: ApiPublicBandJoinRoute,
+  ApiPublicBandLeaveRoute: ApiPublicBandLeaveRoute,
+}
+
+const ApiPublicBandRouteWithChildren = ApiPublicBandRoute._addFileChildren(
+  ApiPublicBandRouteChildren,
+)
+
+interface ApiPublicEventsRouteChildren {
+  ApiPublicEventsIdRoute: typeof ApiPublicEventsIdRoute
+}
+
+const ApiPublicEventsRouteChildren: ApiPublicEventsRouteChildren = {
+  ApiPublicEventsIdRoute: ApiPublicEventsIdRoute,
+}
+
+const ApiPublicEventsRouteWithChildren = ApiPublicEventsRoute._addFileChildren(
+  ApiPublicEventsRouteChildren,
+)
+
+interface ApiPublicMediaRouteChildren {
+  ApiPublicMediaIdRoute: typeof ApiPublicMediaIdRoute
+}
+
+const ApiPublicMediaRouteChildren: ApiPublicMediaRouteChildren = {
+  ApiPublicMediaIdRoute: ApiPublicMediaIdRoute,
+}
+
+const ApiPublicMediaRouteWithChildren = ApiPublicMediaRoute._addFileChildren(
+  ApiPublicMediaRouteChildren,
+)
+
+interface ApiPublicNotesRouteChildren {
+  ApiPublicNotesIdRoute: typeof ApiPublicNotesIdRoute
+}
+
+const ApiPublicNotesRouteChildren: ApiPublicNotesRouteChildren = {
+  ApiPublicNotesIdRoute: ApiPublicNotesIdRoute,
+}
+
+const ApiPublicNotesRouteWithChildren = ApiPublicNotesRoute._addFileChildren(
+  ApiPublicNotesRouteChildren,
+)
+
+interface ApiPublicSongsIdRouteChildren {
+  ApiPublicSongsIdClickRoute: typeof ApiPublicSongsIdClickRoute
+}
+
+const ApiPublicSongsIdRouteChildren: ApiPublicSongsIdRouteChildren = {
+  ApiPublicSongsIdClickRoute: ApiPublicSongsIdClickRoute,
+}
+
+const ApiPublicSongsIdRouteWithChildren =
+  ApiPublicSongsIdRoute._addFileChildren(ApiPublicSongsIdRouteChildren)
+
+interface ApiPublicSongsRouteChildren {
+  ApiPublicSongsIdRoute: typeof ApiPublicSongsIdRouteWithChildren
+}
+
+const ApiPublicSongsRouteChildren: ApiPublicSongsRouteChildren = {
+  ApiPublicSongsIdRoute: ApiPublicSongsIdRouteWithChildren,
+}
+
+const ApiPublicSongsRouteWithChildren = ApiPublicSongsRoute._addFileChildren(
+  ApiPublicSongsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicAccountRoute: ApiPublicAccountRoute,
+  ApiPublicAvailabilityRoute: ApiPublicAvailabilityRoute,
+  ApiPublicBandRoute: ApiPublicBandRouteWithChildren,
+  ApiPublicCalendarRoute: ApiPublicCalendarRoute,
+  ApiPublicEventsRoute: ApiPublicEventsRouteWithChildren,
+  ApiPublicMediaRoute: ApiPublicMediaRouteWithChildren,
+  ApiPublicNotesRoute: ApiPublicNotesRouteWithChildren,
+  ApiPublicSongsRoute: ApiPublicSongsRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

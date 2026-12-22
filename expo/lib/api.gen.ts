@@ -1,0 +1,322 @@
+// lovable-skill: expo-backend-api@14. Generated from src/routes/api/public/ by `bun run gen:api`; do not edit.
+import { api, setTokenProvider } from "./lovable-api";
+import { getAccessToken } from "./api-auth";
+
+export { ApiError } from "./lovable-api";
+
+setTokenProvider(getAccessToken);
+
+export interface AddDayNoteInput {
+  day: string;
+  body: string;
+}
+export interface AddDayNoteOutput {
+  id: string;
+  day: string;
+  userId: string;
+  body: string;
+  createdAt: string;
+}
+export function addDayNote(input: AddDayNoteInput): Promise<AddDayNoteOutput> {
+  return api.post<AddDayNoteOutput>(`/api/public/notes`, input);
+}
+
+export interface AddEventInput {
+  day: string;
+  kind: "practice" | "show";
+  title: string;
+  startTime?: string;
+}
+export interface AddEventOutput {
+  id: string;
+  day: string;
+  kind: string;
+  title: string;
+  startTime: string | null;
+}
+export function addEvent(input: AddEventInput): Promise<AddEventOutput> {
+  return api.post<AddEventOutput>(`/api/public/events`, input);
+}
+
+export interface CreateBandInput {
+  name: string;
+  displayName: string;
+}
+export interface CreateBandOutput {
+  bandId: string;
+}
+export function createBand(input: CreateBandInput): Promise<CreateBandOutput> {
+  return api.post<CreateBandOutput>(`/api/public/band`, input);
+}
+
+export interface CreateClickUploadInput {
+  id: string;
+}
+export interface CreateClickUploadOutput {
+  uploadUrl: string;
+}
+export function createClickUpload(input: CreateClickUploadInput): Promise<CreateClickUploadOutput> {
+  const { id, ...rest } = input;
+  return api.post<CreateClickUploadOutput>(`/api/public/songs/${encodeURIComponent(String(id))}/click`, rest);
+}
+
+export interface CreateMediaInput {
+  kind: "artwork" | "video" | "lyrics" | "file";
+  title: string;
+  body?: string;
+  fileName?: string;
+  mime?: string;
+}
+export interface CreateMediaOutput {
+  id: string;
+  uploadUrl: string | null;
+}
+export function createMedia(input: CreateMediaInput): Promise<CreateMediaOutput> {
+  return api.post<CreateMediaOutput>(`/api/public/media`, input);
+}
+
+export interface CreateSongInput {
+  title: string;
+  fileName: string;
+  mime: string;
+}
+export interface CreateSongOutput {
+  song: {
+    id: string;
+    title: string;
+    mime: string;
+    createdAt: string;
+    durationSeconds: number | null;
+    key: string | null;
+    keyChanges: {
+      atSeconds: number;
+      key: string;
+    }[];
+    bpm: number | null;
+    tempoMap: {
+      atSeconds: number;
+      bpm: number;
+    }[];
+    analyzed: boolean;
+    url: string | null;
+    clickUrl: string | null;
+  };
+  uploadUrl: string;
+}
+export function createSong(input: CreateSongInput): Promise<CreateSongOutput> {
+  return api.post<CreateSongOutput>(`/api/public/songs`, input);
+}
+
+export interface DeleteAccountOutput {
+  ok: boolean;
+}
+export function deleteAccount(): Promise<DeleteAccountOutput> {
+  return api.delete<DeleteAccountOutput>(`/api/public/account`);
+}
+
+export interface DeleteDayNoteInput {
+  id: string;
+}
+export interface DeleteDayNoteOutput {
+  ok: boolean;
+}
+export function deleteDayNote(input: DeleteDayNoteInput): Promise<DeleteDayNoteOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteDayNoteOutput>(`/api/public/notes/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface DeleteEventInput {
+  id: string;
+}
+export interface DeleteEventOutput {
+  ok: boolean;
+}
+export function deleteEvent(input: DeleteEventInput): Promise<DeleteEventOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteEventOutput>(`/api/public/events/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface DeleteMediaInput {
+  id: string;
+}
+export interface DeleteMediaOutput {
+  ok: boolean;
+}
+export function deleteMedia(input: DeleteMediaInput): Promise<DeleteMediaOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteMediaOutput>(`/api/public/media/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface DeleteSongInput {
+  id: string;
+}
+export interface DeleteSongOutput {
+  ok: boolean;
+}
+export function deleteSong(input: DeleteSongInput): Promise<DeleteSongOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteSongOutput>(`/api/public/songs/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface GetBandOutput {
+  band: {
+    id: string;
+    name: string;
+    inviteCode: string;
+  } | null;
+  members: {
+    userId: string;
+    displayName: string;
+    isMe: boolean;
+  }[];
+  myUserId: string;
+}
+export function getBand(): Promise<GetBandOutput> {
+  return api.get<GetBandOutput>(`/api/public/band`);
+}
+
+export interface GetCalendarInput {
+  from: string;
+  to: string;
+}
+export interface GetCalendarOutput {
+  availability: {
+    day: string;
+    userId: string;
+    status: string;
+  }[];
+  notes: {
+    id: string;
+    day: string;
+    userId: string;
+    body: string;
+    createdAt: string;
+  }[];
+  events: {
+    id: string;
+    day: string;
+    kind: string;
+    title: string;
+    startTime: string | null;
+  }[];
+}
+export function getCalendar(input: GetCalendarInput): Promise<GetCalendarOutput> {
+  return api.get<GetCalendarOutput>(`/api/public/calendar` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface JoinBandInput {
+  code: string;
+  displayName: string;
+}
+export interface JoinBandOutput {
+  bandId: string;
+}
+export function joinBand(input: JoinBandInput): Promise<JoinBandOutput> {
+  return api.post<JoinBandOutput>(`/api/public/band/join`, input);
+}
+
+export interface LeaveBandOutput {
+  ok: boolean;
+}
+export function leaveBand(): Promise<LeaveBandOutput> {
+  return api.post<LeaveBandOutput>(`/api/public/band/leave`);
+}
+
+export interface ListMediaOutput {
+  items: {
+    id: string;
+    kind: string;
+    title: string;
+    body: string | null;
+    mime: string | null;
+    url: string | null;
+    createdAt: string;
+    addedBy: string;
+  }[];
+}
+export function listMedia(): Promise<ListMediaOutput> {
+  return api.get<ListMediaOutput>(`/api/public/media`);
+}
+
+export interface ListSongsOutput {
+  songs: {
+    id: string;
+    title: string;
+    mime: string;
+    createdAt: string;
+    durationSeconds: number | null;
+    key: string | null;
+    keyChanges: {
+      atSeconds: number;
+      key: string;
+    }[];
+    bpm: number | null;
+    tempoMap: {
+      atSeconds: number;
+      bpm: number;
+    }[];
+    analyzed: boolean;
+    url: string | null;
+    clickUrl: string | null;
+  }[];
+}
+export function listSongs(): Promise<ListSongsOutput> {
+  return api.get<ListSongsOutput>(`/api/public/songs`);
+}
+
+export interface SaveSongAnalysisInput {
+  id: string;
+  durationSeconds: number;
+  key: string;
+  /**
+   * @maxItems 200
+   */
+  keyChanges: {
+    atSeconds: number;
+    key: string;
+  }[];
+  bpm: number;
+  /**
+   * @maxItems 500
+   */
+  tempoMap: {
+    atSeconds: number;
+    bpm: number;
+  }[];
+  hasClick: boolean;
+}
+export interface SaveSongAnalysisOutput {
+  id: string;
+  title: string;
+  mime: string;
+  createdAt: string;
+  durationSeconds: number | null;
+  key: string | null;
+  keyChanges: {
+    atSeconds: number;
+    key: string;
+  }[];
+  bpm: number | null;
+  tempoMap: {
+    atSeconds: number;
+    bpm: number;
+  }[];
+  analyzed: boolean;
+  url: string | null;
+  clickUrl: string | null;
+}
+export function saveSongAnalysis(input: SaveSongAnalysisInput): Promise<SaveSongAnalysisOutput> {
+  const { id, ...rest } = input;
+  return api.patch<SaveSongAnalysisOutput>(`/api/public/songs/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface SetAvailabilityInput {
+  day: string;
+  status: "free" | "busy" | "clear";
+}
+export interface SetAvailabilityOutput {
+  ok: boolean;
+}
+export function setAvailability(input: SetAvailabilityInput): Promise<SetAvailabilityOutput> {
+  return api.put<SetAvailabilityOutput>(`/api/public/availability`, input);
+}

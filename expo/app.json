@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "BandBase",
     "slug": "p753d54ae289540bb8baab752afccac7d",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "scheme": "p753d54ae289540bb8baab752afccac7d",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -18,13 +22,31 @@
       "output": "single"
     },
     "plugins": [
+      [
+        "react-native-audio-api",
+        {
+          "iosMicrophonePermission": "BandBase reads the songs you upload to find their key and tempo. It never records with the microphone.",
+          "iosBackgroundMode": false,
+          "androidForegroundService": false,
+          "androidPermissions": []
+        }
+      ],
       "./plugins/lovable-android-min-sdk",
       "expo-router",
       "expo-asset",
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
+        }
+      ],
+      "expo-document-picker"
     ],
     "android": {
       "package": "app.p753d54ae289540bb8baab752afccac7d"
