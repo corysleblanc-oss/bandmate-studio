@@ -183,7 +183,7 @@ export default function SharedScreen() {
       ItemSeparatorComponent={grid ? undefined : () => <View className="ml-margin h-hairline bg-border" />}
       renderItem={({ item }) =>
         grid ? (
-          <Pressable accessibilityRole="imagebutton" accessibilityLabel={item.title} onPress={() => open(item)} className="active:opacity-80" style={{ width: tile }}>
+          <Pressable accessibilityRole="button" accessibilityLabel={item.title} onPress={() => open(item)} className="active:opacity-80" style={{ width: tile }}>
             <Image
               source={item.url ? { uri: item.url } : undefined}
               contentFit="cover"

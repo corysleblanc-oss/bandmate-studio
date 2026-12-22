@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useBand } from "@/lib/band";
 import { readable } from "@/lib/layout";
-import { signIn, signUp } from "@/lib/supabase-auth";
+import { getAccessToken, signIn, signUp } from "@/lib/supabase-auth";
 import { display } from "@/lib/theme";
 
 export default function SignInScreen() {
@@ -18,6 +18,7 @@ export default function SignInScreen() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
 
   if (status !== "signed-out" && status !== "loading") return <Redirect href="/" />;
 
@@ -27,9 +28,18 @@ export default function SignInScreen() {
     if (password.length < 6) return setProblem("Use a password of at least 6 characters.");
     setBusy(true);
     setProblem(null);
+    setNotice(null);
     try {
       if (mode === "in") await signIn(address, password);
-      else await signUp(address, password);
+      else {
+        await signUp(address, password);
+        // A new account has no session until its email address is confirmed.
+        if (!(await getAccessToken())) {
+          setMode("in");
+          setPassword("");
+          setNotice(`We sent a link to ${address}. Open it to confirm your email, then sign in here.`);
+        }
+      }
     } catch {
       setProblem(
         mode === "in"
@@ -82,6 +92,7 @@ export default function SignInScreen() {
             onSubmitEditing={submit}
           />
           {problem ? <Text className="text-[15px] leading-5 text-destructive">{problem}</Text> : null}
+          {notice ? <Text className="text-[15px] leading-5 text-foreground">{notice}</Text> : null}
           <Button className="mt-stack min-h-[52px]" onPress={submit} disabled={busy}>
             {busy ? "One moment…" : mode === "in" ? "Sign in" : "Create account"}
           </Button>

@@ -215,7 +215,8 @@ export default function CalendarScreen() {
           <View className="mt-item flex-row gap-stack">
             <Pressable
               accessibilityRole="button"
-              accessibilityState={{ selected: mine === "free" }}
+              accessibilityState={{ selected: mine === "free", disabled: !data }}
+              disabled={!data}
               onPress={() => void answer("free")}
               className={`min-h-[52px] flex-1 items-center justify-center rounded-control active:opacity-80 ${mine === "free" ? "bg-primary" : "bg-secondary"}`}
             >
@@ -223,7 +224,8 @@ export default function CalendarScreen() {
             </Pressable>
             <Pressable
               accessibilityRole="button"
-              accessibilityState={{ selected: mine === "busy" }}
+              accessibilityState={{ selected: mine === "busy", disabled: !data }}
+              disabled={!data}
               onPress={() => void answer("busy")}
               className={`min-h-[52px] flex-1 items-center justify-center rounded-control active:opacity-80 ${mine === "busy" ? "bg-foreground" : "bg-secondary"}`}
             >

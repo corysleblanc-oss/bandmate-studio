@@ -2,7 +2,6 @@
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 import { BigShouldersDisplay_800ExtraBold } from "@expo-google-fonts/big-shoulders-display";
-import Constants from "expo-constants";
 import { useFonts } from "expo-font";
 import { Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
@@ -30,7 +29,6 @@ declare const document: {
   documentElement: { classList: { toggle(token: string, force?: boolean): void } };
 };
 
-const userInterfaceStyle = Constants.expoConfig?.userInterfaceStyle ?? "light";
 
 // A screen opened directly by a reload gets the home screen under it, so back works.
 // Resolved from existing routes: an anchor naming a missing route throws on launch.
@@ -67,7 +65,8 @@ export default function RootLayout() {
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
     if (Platform.OS !== "web") return;
-    colorScheme.set(userInterfaceStyle === "automatic" ? "system" : userInterfaceStyle);
+    // BandBase is dark in both appearances; the preview may still carry an older app config.
+    colorScheme.set("dark");
   }, []);
 
   useLayoutEffect(() => {
@@ -106,7 +105,7 @@ export default function RootLayout() {
                           headerBackButtonDisplayMode: "minimal",
                         }}
                       >
-                        <Stack.Screen name="(tabs)" />
+                        <Stack.Screen name="(tabs)" options={{ title: "Back" }} />
                         <Stack.Screen name="sign-in" />
                         <Stack.Screen name="join" />
                         <Stack.Screen name="song/[id]" options={{ headerShown: true, title: "" }} />
