@@ -204,6 +204,27 @@ export function getCalendar(input: GetCalendarInput): Promise<GetCalendarOutput>
   return api.get<GetCalendarOutput>(`/api/public/calendar` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface GetRemindersInput {
+  from: string;
+}
+export interface GetRemindersOutput {
+  settings: {
+    practices: boolean;
+    shows: boolean;
+    dayBefore: boolean;
+    sameDay: boolean;
+  };
+  events: {
+    id: string;
+    day: string;
+    kind: string;
+    title: string;
+  }[];
+}
+export function getReminders(input: GetRemindersInput): Promise<GetRemindersOutput> {
+  return api.get<GetRemindersOutput>(`/api/public/reminders` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface JoinBandInput {
   code: string;
   displayName: string;
@@ -319,4 +340,20 @@ export interface SetAvailabilityOutput {
 }
 export function setAvailability(input: SetAvailabilityInput): Promise<SetAvailabilityOutput> {
   return api.put<SetAvailabilityOutput>(`/api/public/availability`, input);
+}
+
+export interface SetReminderSettingsInput {
+  practices?: boolean;
+  shows?: boolean;
+  dayBefore?: boolean;
+  sameDay?: boolean;
+}
+export interface SetReminderSettingsOutput {
+  practices: boolean;
+  shows: boolean;
+  dayBefore: boolean;
+  sameDay: boolean;
+}
+export function setReminderSettings(input: SetReminderSettingsInput = {}): Promise<SetReminderSettingsOutput> {
+  return api.put<SetReminderSettingsOutput>(`/api/public/reminders`, input);
 }

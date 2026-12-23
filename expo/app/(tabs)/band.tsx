@@ -1,16 +1,22 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { ScrollView, Share, Text, View } from "react-native";
+import { Platform, ScrollView, Share, Text, View } from "react-native";
 
+import { Toggle } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { deleteAccount, leaveBand } from "@/lib/api.gen";
 import { initials, useBand } from "@/lib/band";
 import { readable } from "@/lib/layout";
+import { useNotificationPermission } from "@/lib/os/notifications";
+import type { ReminderSettings } from "@/lib/reminders";
+import { reminderNotifications, saveReminderSettings, useReminders } from "@/lib/reminders-sync";
 import { useTabScreenInsets } from "@/lib/screen";
 import { songsStore } from "@/lib/songs-store";
 import { signOut } from "@/lib/supabase-auth";
 import { display, useThemeColors } from "@/lib/theme";
+
+const NEXT_TIME = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 
 export default function BandScreen() {
   const c = useThemeColors();
@@ -19,6 +25,14 @@ export default function BandScreen() {
   const { band, members, refresh } = useBand();
   const [confirm, setConfirm] = useState<"leave" | "delete" | null>(null);
   const [busy, setBusy] = useState(false);
+  const reminders = useReminders();
+  const permission = useNotificationPermission();
+  const next = reminderNotifications.useUpcoming()[0];
+  const anyKind = reminders.settings.practices || reminders.settings.shows;
+
+  const setReminder = (patch: Partial<ReminderSettings>) => {
+    saveReminderSettings(patch).catch(() => toast.show({ message: "Couldn't save that. Try again." }));
+  };
 
   const invite = async () => {
     if (!band) return;
@@ -90,6 +104,55 @@ export default function BandScreen() {
             {m.isMe ? <Text className="text-[15px] leading-5 text-muted-foreground">You</Text> : null}
           </View>
         ))}
+      </View>
+
+      <View className="mt-group">
+        <Text accessibilityRole="header" className="mb-stack text-[13px] font-semibold uppercase leading-[18px] text-muted-foreground">
+          Reminders
+        </Text>
+        <View className="gap-stack">
+          <Toggle label="Practices" value={reminders.settings.practices} disabled={!reminders.loaded} onChange={(practices) => setReminder({ practices })} />
+          <Toggle label="Shows" value={reminders.settings.shows} disabled={!reminders.loaded} onChange={(shows) => setReminder({ shows })} />
+          <Toggle
+            label="The evening before"
+            detail="6:00 PM the day before"
+            value={reminders.settings.dayBefore}
+            disabled={!reminders.loaded || !anyKind}
+            onChange={(dayBefore) => setReminder({ dayBefore })}
+          />
+          <Toggle
+            label="The morning of"
+            detail="9:00 AM that day"
+            value={reminders.settings.sameDay}
+            disabled={!reminders.loaded || !anyKind}
+            onChange={(sameDay) => setReminder({ sameDay })}
+          />
+        </View>
+        {Platform.OS === "web" ? (
+          <Text className="mt-item text-[15px] leading-5 text-muted-foreground">
+            Reminders arrive on your phone. Your choices here are saved to your account.
+          </Text>
+        ) : permission.state === "denied" ? (
+          <View className="mt-item items-start gap-stack">
+            <Text className="text-[15px] leading-5 text-muted-foreground">
+              Notifications are off for BandBase on this phone, so no reminders will arrive.
+            </Text>
+            <Button variant="tinted" onPress={() => void permission.openSettings()}>
+              Open Settings
+            </Button>
+          </View>
+        ) : permission.state === "undetermined" ? (
+          <View className="mt-item items-start gap-stack">
+            <Text className="text-[15px] leading-5 text-muted-foreground">Reminders need your OK to send notifications.</Text>
+            <Button variant="tinted" onPress={() => void permission.ask()}>
+              Allow notifications
+            </Button>
+          </View>
+        ) : permission.allowed ? (
+          <Text className="mt-item text-[15px] leading-5 text-muted-foreground">
+            {next ? `Next: ${next.title.toLowerCase()}, ${NEXT_TIME.format(next.at)}` : "No reminders coming up. Add a practice or a show on the calendar."}
+          </Text>
+        ) : null}
       </View>
 
       <View className="mt-pause gap-stack">

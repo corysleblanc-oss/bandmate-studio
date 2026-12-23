@@ -1,9 +1,10 @@
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 
 import { type DayInfo, dayKey, type Lamp, LineupCalendar, type YearMonth } from "@/components/LineupCalendar";
+import { NotificationPrimer } from "@/components/os/NotificationPrimer";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
@@ -11,6 +12,7 @@ import { addDayNote, addEvent, deleteDayNote, deleteEvent, getCalendar, type Get
 import { initials, useBand } from "@/lib/band";
 import { impact, tick } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { refreshReminders, useReminders } from "@/lib/reminders-sync";
 import { keyboardScrollProps } from "@/lib/motion";
 import { useTabScreenInsets } from "@/lib/screen";
 import { symbolProps } from "@/lib/symbols";
@@ -41,6 +43,21 @@ export default function CalendarScreen() {
   const [adding, setAdding] = useState<"practice" | "show" | null>(null);
   const [eventTitle, setEventTitle] = useState("");
   const latest = useRef(0);
+  const reminders = useReminders();
+  const { day: openDay } = useLocalSearchParams<{ day?: string }>();
+
+  // A tapped reminder opens the calendar on its day.
+  useEffect(() => {
+    if (!openDay || !/^\d{4}-\d{2}-\d{2}$/.test(openDay)) return;
+    const date = parseKey(openDay);
+    setMonth((m) => {
+      if (m.year === date.getFullYear() && m.month === date.getMonth()) return m;
+      setData(null);
+      return { year: date.getFullYear(), month: date.getMonth() };
+    });
+    setSelected(openDay);
+    router.setParams({ day: undefined });
+  }, [openDay]);
 
   const load = useCallback(async (m: YearMonth) => {
     const request = ++latest.current;
@@ -151,6 +168,7 @@ export default function CalendarScreen() {
     try {
       const saved = await addEvent({ day: selected, kind, title });
       setData((d) => (d ? { ...d, events: [...d.events, saved] } : d));
+      void refreshReminders();
     } catch {
       toast.show({ message: `Couldn't add the ${kind}. Try again.` });
     }
@@ -298,7 +316,7 @@ export default function CalendarScreen() {
                     message: `${event.kind === "show" ? "Show" : "Practice"} removed`,
                     hide: () => setData((d) => (d ? { ...d, events: d.events.filter((e) => e.id !== event.id) } : d)),
                     restore: () => setData((d) => (d ? { ...d, events: [...d.events, event] } : d)),
-                    commit: () => deleteEvent({ id: event.id }),
+                    commit: () => deleteEvent({ id: event.id }).then(() => refreshReminders()),
                   })
                 }
               >
@@ -397,6 +415,12 @@ export default function CalendarScreen() {
           </View>
         </View>
       </ScrollView>
+      <NotificationPrimer
+        when={reminders.events.length > 0}
+        symbol="bell.badge"
+        title="Get a heads-up before you play"
+        body="BandBase can remind you the evening before and the morning of each practice and show. You choose which ones on the Band tab."
+      />
     </KeyboardAvoidingView>
   );
 }

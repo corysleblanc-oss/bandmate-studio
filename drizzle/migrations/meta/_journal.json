@@ -15,6 +15,13 @@
       "when": 1797953102113,
       "tag": "0001_band_files_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797984149462,
+      "tag": "0002_member_reminder_settings",
+      "breakpoints": true
     }
   ]
 }

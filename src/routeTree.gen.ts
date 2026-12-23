@@ -17,6 +17,7 @@ import { Route as ApiPublicCalendarRouteImport } from './routes/api/public/calen
 import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
 import { Route as ApiPublicNotesRouteImport } from './routes/api/public/notes'
+import { Route as ApiPublicRemindersRouteImport } from './routes/api/public/reminders'
 import { Route as ApiPublicSongsRouteImport } from './routes/api/public/songs'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicBandJoinRouteImport } from './routes/api/public/band.join'
@@ -65,6 +66,11 @@ const ApiPublicMediaRoute = ApiPublicMediaRouteImport.update({
 const ApiPublicNotesRoute = ApiPublicNotesRouteImport.update({
   id: '/api/public/notes',
   path: '/api/public/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicRemindersRoute = ApiPublicRemindersRouteImport.update({
+  id: '/api/public/reminders',
+  path: '/api/public/reminders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicSongsRoute = ApiPublicSongsRouteImport.update({
@@ -122,6 +128,7 @@ export interface FileRoutesByFullPath {
   '/api/public/events': typeof ApiPublicEventsRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
@@ -141,6 +148,7 @@ export interface FileRoutesByTo {
   '/api/public/events': typeof ApiPublicEventsRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/api/public/events': typeof ApiPublicEventsRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
@@ -182,6 +191,7 @@ export interface FileRouteTypes {
     | '/api/public/events'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/reminders'
     | '/api/public/songs'
     | '/api/public/version'
     | '/api/public/band/join'
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
     | '/api/public/events'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/reminders'
     | '/api/public/songs'
     | '/api/public/version'
     | '/api/public/band/join'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/api/public/events'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/reminders'
     | '/api/public/songs'
     | '/api/public/version'
     | '/api/public/band/join'
@@ -240,6 +252,7 @@ export interface RootRouteChildren {
   ApiPublicEventsRoute: typeof ApiPublicEventsRouteWithChildren
   ApiPublicMediaRoute: typeof ApiPublicMediaRouteWithChildren
   ApiPublicNotesRoute: typeof ApiPublicNotesRouteWithChildren
+  ApiPublicRemindersRoute: typeof ApiPublicRemindersRoute
   ApiPublicSongsRoute: typeof ApiPublicSongsRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
@@ -300,6 +313,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/notes'
       fullPath: '/api/public/notes'
       preLoaderRoute: typeof ApiPublicNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/reminders': {
+      id: '/api/public/reminders'
+      path: '/api/public/reminders'
+      fullPath: '/api/public/reminders'
+      preLoaderRoute: typeof ApiPublicRemindersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/songs': {
@@ -450,6 +470,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicEventsRoute: ApiPublicEventsRouteWithChildren,
   ApiPublicMediaRoute: ApiPublicMediaRouteWithChildren,
   ApiPublicNotesRoute: ApiPublicNotesRouteWithChildren,
+  ApiPublicRemindersRoute: ApiPublicRemindersRoute,
   ApiPublicSongsRoute: ApiPublicSongsRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }

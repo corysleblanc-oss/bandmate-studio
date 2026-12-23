@@ -22,6 +22,7 @@ import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { BandProvider } from "../lib/band";
+import { RemindersSync } from "../lib/reminders-sync";
 import { palette } from "../lib/theme";
 
 // Only Quick view has a document; the phone's type check has no DOM types.
@@ -93,6 +94,7 @@ export default function RootLayout() {
                 <ExpandHost>
                   <LovableApiGate>
                     <BandProvider>
+                      <RemindersSync />
                       <Stack
                         screenOptions={{
                           headerShown: false,

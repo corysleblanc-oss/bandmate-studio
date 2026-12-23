@@ -94,6 +94,10 @@ export type Database = {
           band_id: string
           display_name: string
           joined_at: string
+          remind_day_before: boolean
+          remind_practices: boolean
+          remind_same_day: boolean
+          remind_shows: boolean
           user_id: string
         }
         ComputedFields: never
@@ -101,12 +105,20 @@ export type Database = {
           band_id: string
           display_name: string
           joined_at?: string
+          remind_day_before?: boolean
+          remind_practices?: boolean
+          remind_same_day?: boolean
+          remind_shows?: boolean
           user_id: string
         }
         Update: {
           band_id?: string
           display_name?: string
           joined_at?: string
+          remind_day_before?: boolean
+          remind_practices?: boolean
+          remind_same_day?: boolean
+          remind_shows?: boolean
           user_id?: string
         }
         Relationships: [
