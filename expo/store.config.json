@@ -1,0 +1,36 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "BandBase: Band Organizer",
+        "subtitle": "Calendar, Songs & Shared Files",
+        "description": "Keep your whole band on the same page.\n\nBandBase gives your group one home for the things that usually get lost in group chats: when you play, what you play, and the files everyone needs.\n\nKnow who is in. Check the band calendar, see what is happening on any day, and tap I'm in or Can't make it so everyone knows where they stand. Add notes to a date so nobody has to ask twice.\n\nGet a heads-up before you play. Turn on reminders and your phone nudges you ahead of rehearsals and gigs.\n\nKeep your songs ready. Each song shows its key and tempo in BPM, with a tempo map and key changes for songs that move around. Songs with no steady beat are marked so you know what to expect. Add lyrics and practice along.\n\nShare files with the band. Upload recordings and other files to one shared space. Everyone in the band can open them.\n\nJoin in seconds. Bandmates join with an invite code, and you can see who is in the band at a glance.\n\nLess chasing, more playing. Open BandBase and get to rehearsal ready.",
+        "keywords": [
+          "rehearsal",
+          "setlist",
+          "musician",
+          "gig",
+          "lyrics",
+          "tempo",
+          "bpm",
+          "schedule",
+          "practice",
+          "team",
+          "group",
+          "music"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "BandBase: Band Organizer",
+        "shortDescription": "Band calendar, songs with key and tempo, shared files and rehearsal reminders.",
+        "fullDescription": "BandBase is a band organizer that keeps your group's calendar, songs and shared files in one place, so rehearsals start on time and everyone knows the plan.\n\nBand calendar and availability\nSee what is coming up and check any day for details. Tap I'm in or Can't make it to let the group know where you stand, and add notes to a date so nothing gets lost in the group chat.\n\nReminders before you play\nTurn on notifications and get a heads-up before rehearsals and gigs. You stay in control, since reminders only send once you allow them on your phone.\n\nSong library with key and tempo\nEvery track lists its key and tempo in BPM. For songs that change, the tempo map and key changes show what to expect, and songs without a steady beat are clearly marked. Add lyrics to a track and use the practice view to work through the parts.\n\nShared files for the whole group\nUpload recordings and other files to a shared space that every member can open. When something is removed, it disappears for everyone, so the library stays tidy.\n\nEasy to join\nNew members join with an invite code and appear in the member list. Musicians, singers and crew can all find the same schedule, material and notes.\n\nWhether you play in a cover group, an original project or a weekend jam, this scheduling and rehearsal tool helps you spend less time organizing and more time making music."
+      }
+    }
+  }
+}
