@@ -95,8 +95,10 @@ export type Database = {
           display_name: string
           joined_at: string
           remind_day_before: boolean
+          remind_day_before_minutes: number
           remind_practices: boolean
           remind_same_day: boolean
+          remind_same_day_minutes: number
           remind_shows: boolean
           user_id: string
         }
@@ -106,8 +108,10 @@ export type Database = {
           display_name: string
           joined_at?: string
           remind_day_before?: boolean
+          remind_day_before_minutes?: number
           remind_practices?: boolean
           remind_same_day?: boolean
+          remind_same_day_minutes?: number
           remind_shows?: boolean
           user_id: string
         }
@@ -116,8 +120,10 @@ export type Database = {
           display_name?: string
           joined_at?: string
           remind_day_before?: boolean
+          remind_day_before_minutes?: number
           remind_practices?: boolean
           remind_same_day?: boolean
+          remind_same_day_minutes?: number
           remind_shows?: boolean
           user_id?: string
         }
