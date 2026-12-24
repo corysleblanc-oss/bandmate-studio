@@ -17,7 +17,10 @@ export function Toggle({ label, detail, value, onChange, disabled, tint }: Toggl
         value={value}
         onValueChange={onChange}
         disabled={disabled}
-        trackColor={{ true: tint ?? c.primary }}
+        trackColor={{ true: tint ?? c.primary, false: c.secondary }}
+        thumbColor={c.foreground}
+        // This file only runs in Quick view, where the on-state thumb has its own prop and a teal default.
+        {...({ activeThumbColor: c.foreground } as object)}
       />
     </View>
   );
