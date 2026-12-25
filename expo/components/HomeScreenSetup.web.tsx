@@ -28,6 +28,30 @@ function markSeen(key: string) {
   }
 }
 
+const ANDROID_STEPS = [
+  "Tap Chrome's menu: the three dots at the top right.",
+  "Choose Add to Home screen, then Install.",
+  "Open BandBase from its new icon.",
+];
+
+/** An Android phone showing BandBase in a browser tab rather than from its own icon. */
+function androidTab(): boolean {
+  return /Android/.test(navigator.userAgent) && !window.matchMedia("(display-mode: standalone)").matches;
+}
+
+// Chrome on Android offers its own install dialog. It announces that early, so listen from the first script.
+type InstallOffer = Event & { prompt(): Promise<unknown> };
+let installOffer: InstallOffer | null = null;
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installOffer = event as InstallOffer;
+  });
+  window.addEventListener("appinstalled", () => {
+    installOffer = null;
+  });
+}
+
 const INSTALL_STEPS = [
   "Tap the Share button in Safari's bar: the square with an arrow pointing up.",
   "Scroll down and choose Add to Home Screen, then tap Add.",
@@ -35,8 +59,8 @@ const INSTALL_STEPS = [
 ];
 
 /**
- * Walks an iPhone owner through the two steps Apple leaves to them: in Safari, adding BandBase to the Home
- * Screen; on the first signed-in open from the icon, turning reminders on.
+ * Walks a bandmate through the steps the phone leaves to them: in Safari on an iPhone or Chrome on Android,
+ * adding BandBase to the Home Screen; then, once signed in, turning reminders on.
  */
 export function HomeScreenSetup() {
   const insets = useSafeAreaInsets();
@@ -44,6 +68,17 @@ export function HomeScreenSetup() {
   const { status } = useBand();
   const [step, setStep] = useState<"install" | "reminders" | null>(null);
   const [busy, setBusy] = useState(false);
+  // Counts answered guides, so the reminders screen can follow the Home Screen guide.
+  const [round, setRound] = useState(0);
+  const android = androidTab();
+  const [canInstall, setCanInstall] = useState(installOffer !== null);
+
+  useEffect(() => {
+    // Chrome may make its offer after the guide is already showing.
+    const offered = () => setCanInstall(true);
+    window.addEventListener("beforeinstallprompt", offered);
+    return () => window.removeEventListener("beforeinstallprompt", offered);
+  }, []);
 
   useEffect(() => {
     // The reminder check asks the backend, so it waits for a signed-in member; the Safari guide does not.
@@ -56,7 +91,7 @@ export function HomeScreenSetup() {
     readWebReminders()
       .then((state) => {
         if (!live) return;
-        if (state === "install" && wantInstall) setStep("install");
+        if (wantInstall && (state === "install" || androidTab())) setStep("install");
         else if (state === "off" && wantReminders) setStep("reminders");
         else setStep(null);
       })
@@ -64,13 +99,22 @@ export function HomeScreenSetup() {
     return () => {
       live = false;
     };
-  }, [status]);
+  }, [status, round]);
 
   if (!step) return null;
 
   const close = () => {
     markSeen(step === "install" ? SEEN_INSTALL : SEEN_REMINDERS);
     setStep(null);
+    setRound((n) => n + 1);
+  };
+
+  const install = () => {
+    const offer = installOffer;
+    installOffer = null;
+    // Chrome shows its own install dialog; whatever the answer, this guide has done its job.
+    offer?.prompt().catch(() => undefined);
+    close();
   };
 
   const turnOn = () => {
@@ -106,19 +150,34 @@ export function HomeScreenSetup() {
         {step === "install" ? (
           <>
             <Text className="text-[15px] leading-5 text-muted-foreground">
-              It opens like an app, and it's the only way an iPhone can remind you about practices and shows.
+              {android
+                ? "It opens like an app, from its own icon, with your band one tap away."
+                : "It opens like an app, and it's the only way an iPhone can remind you about practices and shows."}
             </Text>
-            <View className="gap-stack">
-              {INSTALL_STEPS.map((text, i) => (
-                <View key={text} className="flex-row gap-stack">
-                  <Text className="w-[20px] text-[17px] font-semibold leading-[22px] text-primary">{i + 1}</Text>
-                  <Text className="flex-1 text-[17px] leading-[22px] text-foreground">{text}</Text>
+            {android && canInstall && installOffer ? (
+              <>
+                <Button className="min-h-[52px]" onPress={install}>
+                  Install BandBase
+                </Button>
+                <Button variant="ghost" onPress={close}>
+                  Not now
+                </Button>
+              </>
+            ) : (
+              <>
+                <View className="gap-stack">
+                  {(android ? ANDROID_STEPS : INSTALL_STEPS).map((text, i) => (
+                    <View key={text} className="flex-row gap-stack">
+                      <Text className="w-[20px] text-[17px] font-semibold leading-[22px] text-primary">{i + 1}</Text>
+                      <Text className="flex-1 text-[17px] leading-[22px] text-foreground">{text}</Text>
+                    </View>
+                  ))}
                 </View>
-              ))}
-            </View>
-            <Button variant="tinted" onPress={close}>
-              Got it
-            </Button>
+                <Button variant="tinted" onPress={close}>
+                  Got it
+                </Button>
+              </>
+            )}
           </>
         ) : (
           <>
