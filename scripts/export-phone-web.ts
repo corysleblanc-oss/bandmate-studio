@@ -22,13 +22,35 @@ if (built.status !== 0) throw new Error("The phone app's browser build failed.")
 const PACKAGE_ASSETS = "assets/node_modules";
 const PUBLISHED_ASSETS = "assets/packages";
 if (existsSync(join(out, PACKAGE_ASSETS))) renameSync(join(out, PACKAGE_ASSETS), join(out, PUBLISHED_ASSETS));
+
+// The published site also answers 404 for a file with square brackets in its name, which is how the export
+// names the bundle of a screen like song/[id]: opening a song then left a black screen. Give those files
+// plain names and point the bundles at them too.
+const renamed = new Map<string, string>([[PACKAGE_ASSETS, PUBLISHED_ASSETS]]);
+const plainNames = (dir: string) => {
+  for (const name of readdirSync(dir)) {
+    let file = join(dir, name);
+    if (/[[\]]/.test(name)) {
+      const plain = name.replace(/[[\]]/g, "_");
+      if (existsSync(join(dir, plain))) throw new Error(`${plain} already exists; pick another plain name in this script.`);
+      renameSync(file, join(dir, plain));
+      renamed.set(name, plain);
+      file = join(dir, plain);
+    }
+    if (statSync(file).isDirectory()) plainNames(file);
+  }
+};
+plainNames(out);
+
 const repoint = (dir: string) => {
   for (const name of readdirSync(dir)) {
     const file = join(dir, name);
     if (statSync(file).isDirectory()) repoint(file);
-    else if (/\.(js|css|html|json)$/.test(name)) {
+    else if (/\.(js|css|html|json|map)$/.test(name)) {
       const text = readFileSync(file, "utf8");
-      if (text.includes(PACKAGE_ASSETS)) writeFileSync(file, text.replaceAll(PACKAGE_ASSETS, PUBLISHED_ASSETS));
+      let next = text;
+      for (const [from, to] of renamed) next = next.replaceAll(from, to);
+      if (next !== text) writeFileSync(file, next);
     }
   }
 };
