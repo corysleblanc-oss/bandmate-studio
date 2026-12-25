@@ -24,6 +24,9 @@ import { LovableApiGate } from "../components/lovable-api-gate";
 import { BandProvider } from "../lib/band";
 // Loaded here so a join link's code is read before the first redirect drops it from the address.
 import "../lib/invite-link";
+// Loaded here for the same reason: an emailed link is read before the first redirect drops it.
+import "../lib/email-link";
+import { EmailLinkGate } from "../components/EmailLinkGate";
 import { HomeScreenSetup } from "../components/HomeScreenSetup";
 import { RemindersSync } from "../lib/reminders-sync";
 import { palette } from "../lib/theme";
@@ -115,6 +118,7 @@ export default function RootLayout() {
                         <Stack.Screen name="(tabs)" options={{ title: "Back" }} />
                         <Stack.Screen name="sign-in" />
                         <Stack.Screen name="join" />
+                        <Stack.Screen name="new-password" />
                         <Stack.Screen name="song/[id]" options={{ headerShown: true, title: "" }} />
                         <Stack.Screen name="song/edit" options={{ headerShown: true, title: "Song details" }} />
                         <Stack.Screen name="media/[id]" options={{ headerShown: true, title: "" }} />
@@ -123,6 +127,7 @@ export default function RootLayout() {
                         <Stack.Screen name="money" options={{ headerShown: true, title: "Money" }} />
                         <Stack.Screen name="money-add" options={{ headerShown: true, title: "Add money" }} />
                       </Stack>
+                      <EmailLinkGate />
                       <HomeScreenSetup />
                     </BandProvider>
                   </LovableApiGate>
