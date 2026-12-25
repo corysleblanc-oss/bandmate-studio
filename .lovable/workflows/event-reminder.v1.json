@@ -1,0 +1,148 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.0",
+  "workflowId": "event-reminder",
+  "description": "Waits until a member's chosen reminder times for one practice or show, then sends the reminder to their phone.",
+  "workflowVersion": "v1",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "beforeAt": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "dayAt": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "eventId": {
+        "type": "string"
+      },
+      "userId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "eventId",
+      "userId",
+      "beforeAt",
+      "dayAt"
+    ],
+    "type": "object"
+  },
+  "triggers": [],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "The member wants a reminder the day before",
+        "branch": {
+          "branchId": "wants-day-before",
+          "condition": "beforeAt !== null",
+          "description": "The member wants a reminder the day before"
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "sleep until",
+        "sleepUntil": {
+          "stepId": "wait-for-day-before",
+          "description": "Waits until the time the member chose for the reminder on the day before."
+        }
+      },
+      {
+        "id": "node-2",
+        "label": "Send the day-before reminder",
+        "step": {
+          "stepId": "send-day-before",
+          "description": "Sends \"Practice tomorrow\" or \"Show tomorrow\", with the event's name, to every phone the member turned reminders on for.\n- Sends nothing when the practice or show was removed, or the member left the band.\n- Sends nothing when the member switched this reminder off or changed its time after it was lined up.\n- Never sends the same reminder twice.\n- Forgets a phone that no longer accepts notifications.",
+          "executionPolicy": {
+            "maxAttempts": 4,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 5000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      },
+      {
+        "id": "node-3",
+        "label": "The member wants a reminder on the day",
+        "branch": {
+          "branchId": "wants-same-day",
+          "condition": "dayAt !== null",
+          "description": "The member wants a reminder on the day"
+        }
+      },
+      {
+        "id": "node-4",
+        "label": "sleep until",
+        "sleepUntil": {
+          "stepId": "wait-for-same-day",
+          "description": "Waits until the time the member chose for the reminder on the day itself."
+        }
+      },
+      {
+        "id": "node-5",
+        "label": "Send the same-day reminder",
+        "step": {
+          "stepId": "send-same-day",
+          "description": "Sends \"Practice today\" or \"Show today\", with the event's name, to every phone the member turned reminders on for.\n- Sends nothing when the practice or show was removed, or the member left the band.\n- Sends nothing when the member switched this reminder off or changed its time after it was lined up.\n- Never sends the same reminder twice.\n- Forgets a phone that no longer accepts notifications.",
+          "executionPolicy": {
+            "maxAttempts": 4,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 5000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "branch": {
+          "outcome": true
+        }
+      },
+      {
+        "source": "node-1",
+        "target": "node-2",
+        "order": {}
+      },
+      {
+        "source": "node-2",
+        "target": "node-3",
+        "order": {}
+      },
+      {
+        "source": "node-0",
+        "target": "node-3",
+        "branch": {
+          "outcome": false
+        }
+      },
+      {
+        "source": "node-3",
+        "target": "node-4",
+        "branch": {
+          "outcome": true
+        }
+      },
+      {
+        "source": "node-4",
+        "target": "node-5",
+        "order": {}
+      }
+    ],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}

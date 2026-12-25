@@ -2451,7 +2451,7 @@
     "src/lib/songs.server.ts": "sha256:a72a41f14fed9fbe38bfad47388991a7a20b0981fc2bf6bed2024ea9b2d1d634",
     "src/lib/splits.server.ts": "sha256:20002ad019f7678d8e1301325ca34a168949e263e1a902e67c1bb621fc83067e",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
-    "src/lib/web-push.server.ts": "sha256:c4f3be054c1fa08aab49c8b7a3c3ab101ed66d6303afbcf4dadbd5765583b00e",
+    "src/lib/web-push.server.ts": "sha256:95b60180787d92a877a6dfc97be1a16328393a57d6a0dd5bc2fc9b9761970c6d",
     "src/lib/workflows/event-reminder/index.ts": "sha256:c22141888998a0e5fb59179d124c7dbdcf376a99fd9b9a3770d66cfeccb1ead2",
     "src/routes/api/public/account.ts": "sha256:b1e8d4b765a278672680f601ee5fe55706d109d400c357a166449eeba738666a",
     "src/routes/api/public/availability.ts": "sha256:716de85cb6d0b5a1af4189d1eebeff87401866f5a0e62979a83fb2f9d28327fa",
