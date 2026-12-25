@@ -95,6 +95,15 @@ export default function BandScreen() {
 
       <View className="mt-group">
         <Text accessibilityRole="header" className="mb-stack text-[13px] font-semibold uppercase leading-[18px] text-muted-foreground">
+          Money
+        </Text>
+        <Button variant="tinted" className="min-h-[52px]" onPress={() => router.push("/money")}>
+          Band balance and ledger
+        </Button>
+      </View>
+
+      <View className="mt-group">
+        <Text accessibilityRole="header" className="mb-stack text-[13px] font-semibold uppercase leading-[18px] text-muted-foreground">
           Members
         </Text>
         {members.map((m, i) => (

@@ -115,6 +115,8 @@ export default function RootLayout() {
                         <Stack.Screen name="media/[id]" options={{ headerShown: true, title: "" }} />
                         <Stack.Screen name="add-lyrics" options={{ headerShown: true, title: "New lyrics" }} />
                         <Stack.Screen name="privacy" options={{ headerShown: true, title: "Privacy" }} />
+                        <Stack.Screen name="money" options={{ headerShown: true, title: "Money" }} />
+                        <Stack.Screen name="money-add" options={{ headerShown: true, title: "Add money" }} />
                       </Stack>
                     </BandProvider>
                   </LovableApiGate>

@@ -62,3 +62,22 @@ export const SongSplit = z.object({
   // Why a split can't be started right now, in words for the band; null when it can.
   blocked: z.string().nullable(),
 });
+
+export const LedgerEntry = z.object({
+  id: z.uuid(),
+  // income or expense.
+  kind: z.string(),
+  // Always positive; the kind says which way the money went.
+  amountCents: z.number(),
+  category: z.string(),
+  note: z.string().nullable(),
+  day: Day,
+  addedBy: z.string(),
+});
+
+export const LedgerTotals = z.object({
+  // Money in minus money out, over every entry.
+  balanceCents: z.number(),
+  monthInCents: z.number(),
+  monthOutCents: z.number(),
+});

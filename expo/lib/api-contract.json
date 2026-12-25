@@ -138,6 +138,66 @@
       }
     },
     {
+      "name": "addLedgerEntry",
+      "method": "POST",
+      "path": "/api/public/ledger",
+      "file": "src/routes/api/public/ledger.ts",
+      "summary": "Logs money the band received or spent.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "income",
+              "expense"
+            ]
+          },
+          "amountCents": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000000
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "day": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "kind",
+          "amountCents",
+          "category",
+          "day"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "createBand",
       "method": "POST",
       "path": "/api/public/band",
@@ -614,6 +674,40 @@
       }
     },
     {
+      "name": "deleteLedgerEntry",
+      "method": "DELETE",
+      "path": "/api/public/ledger/$id",
+      "file": "src/routes/api/public/ledger.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "deleteMedia",
       "method": "DELETE",
       "path": "/api/public/media/$id",
@@ -928,6 +1022,103 @@
           "availability",
           "notes",
           "events"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "getLedger",
+      "method": "GET",
+      "path": "/api/public/ledger",
+      "file": "src/routes/api/public/ledger.ts",
+      "summary": "The band's balance, one month's money in and out, and a page of entries, newest first.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          }
+        },
+        "required": [
+          "month"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "balanceCents": {
+            "type": "number"
+          },
+          "monthInCents": {
+            "type": "number"
+          },
+          "monthOutCents": {
+            "type": "number"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "amountCents": {
+                  "type": "number"
+                },
+                "category": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "day": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "addedBy": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "amountCents",
+                "category",
+                "note",
+                "day",
+                "addedBy"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "more": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "balanceCents",
+          "monthInCents",
+          "monthOutCents",
+          "entries",
+          "more"
         ],
         "additionalProperties": false
       }
@@ -2131,8 +2322,9 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/band.ts": "sha256:2474584b99775d26b0c36a0d2842480ee4f6d7734cc92e3c145b3a9b0f41e002",
+    "src/lib/api-schemas/band.ts": "sha256:629921425ef36e756c1e60596d5b1f5dc0aa2aebfb54dd1188bbd226fbd82a04",
     "src/lib/band.server.ts": "sha256:63098ec52e6301e9ef1783271a0f7f4e315e86513dfb6ad03f2701aa152895e4",
+    "src/lib/ledger.server.ts": "sha256:85ef3d5c6a0a6eddf9c839b21501cc20f2d545f07da54ab4a5dd1a1ac867127b",
     "src/lib/songs.server.ts": "sha256:a72a41f14fed9fbe38bfad47388991a7a20b0981fc2bf6bed2024ea9b2d1d634",
     "src/lib/splits.server.ts": "sha256:20002ad019f7678d8e1301325ca34a168949e263e1a902e67c1bb621fc83067e",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
@@ -2145,6 +2337,8 @@
     "src/routes/api/public/demos.$id.ts": "sha256:198875de532ccee23e41a8d56319dde5b966b895e509e0a93a6c7c6ea59d749b",
     "src/routes/api/public/events.$id.ts": "sha256:c0693e2f944977ab3c3b342a03f69241e789807da8a4f339d6cc8944c920acfb",
     "src/routes/api/public/events.ts": "sha256:4acf000c39217562e284a9c0b949364ca01ddaa09deb1dcf8b562b7b01bc1c20",
+    "src/routes/api/public/ledger.$id.ts": "sha256:34449cf98e621978f2fc2a2e3e47e631c9f9d7958f11dd706fd6fb4cf65c99e3",
+    "src/routes/api/public/ledger.ts": "sha256:8d0e828d06c8ef4a618f440a5ef2805e8363772237bec3ae8d569b150b1a755d",
     "src/routes/api/public/media.$id.ts": "sha256:37b2c040edd1712606229bcecfcd7595778d8140e0de98d383e3c21d4ea31d00",
     "src/routes/api/public/media.ts": "sha256:3b255de445224454aa57cd46224a6ace2f528f198111968d6dba7ad36e7845a0",
     "src/routes/api/public/notes.$id.ts": "sha256:344348eeef8b4397ceae9ec15b6ef95fa188239ac0de86c6629941c68d0dfa7c",

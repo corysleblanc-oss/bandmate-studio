@@ -89,6 +89,51 @@ export type Database = {
           },
         ]
       }
+      band_ledger: {
+        Row: {
+          amount_cents: number
+          band_id: string
+          category: string
+          created_at: string
+          created_by: string
+          entry_date: string
+          id: string
+          kind: string
+          note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          band_id: string
+          category: string
+          created_at?: string
+          created_by?: string
+          entry_date?: string
+          id?: string
+          kind: string
+          note?: string | null
+        }
+        Update: {
+          amount_cents?: number
+          band_id?: string
+          category?: string
+          created_at?: string
+          created_by?: string
+          entry_date?: string
+          id?: string
+          kind?: string
+          note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "band_ledger_band_id_fkey"
+            columns: ["band_id"]
+            isOneToOne: false
+            referencedRelation: "bands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       band_members: {
         Row: {
           band_id: string
@@ -437,6 +482,10 @@ export type Database = {
       join_band: {
         Args: { code: string; member_name: string }
         Returns: string
+      }
+      ledger_totals: {
+        Args: { _band: string; _from: string; _to: string }
+        Returns: Json
       }
       split_allowance: {
         Args: { _band: string }

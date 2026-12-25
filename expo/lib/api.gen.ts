@@ -38,6 +38,21 @@ export function addEvent(input: AddEventInput): Promise<AddEventOutput> {
   return api.post<AddEventOutput>(`/api/public/events`, input);
 }
 
+export interface AddLedgerEntryInput {
+  kind: "income" | "expense";
+  amountCents: number;
+  category: string;
+  note?: string;
+  day: string;
+}
+export interface AddLedgerEntryOutput {
+  id: string;
+}
+/** Logs money the band received or spent. */
+export function addLedgerEntry(input: AddLedgerEntryInput): Promise<AddLedgerEntryOutput> {
+  return api.post<AddLedgerEntryOutput>(`/api/public/ledger`, input);
+}
+
 export interface CreateBandInput {
   name: string;
   displayName: string;
@@ -156,6 +171,17 @@ export function deleteEvent(input: DeleteEventInput): Promise<DeleteEventOutput>
   return api.delete<DeleteEventOutput>(`/api/public/events/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface DeleteLedgerEntryInput {
+  id: string;
+}
+export interface DeleteLedgerEntryOutput {
+  ok: boolean;
+}
+export function deleteLedgerEntry(input: DeleteLedgerEntryInput): Promise<DeleteLedgerEntryOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteLedgerEntryOutput>(`/api/public/ledger/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface DeleteMediaInput {
   id: string;
 }
@@ -233,6 +259,30 @@ export interface GetCalendarOutput {
 }
 export function getCalendar(input: GetCalendarInput): Promise<GetCalendarOutput> {
   return api.get<GetCalendarOutput>(`/api/public/calendar` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface GetLedgerInput {
+  month: string;
+  offset?: number;
+}
+export interface GetLedgerOutput {
+  balanceCents: number;
+  monthInCents: number;
+  monthOutCents: number;
+  entries: {
+    id: string;
+    kind: string;
+    amountCents: number;
+    category: string;
+    note: string | null;
+    day: string;
+    addedBy: string;
+  }[];
+  more: boolean;
+}
+/** The band's balance, one month's money in and out, and a page of entries, newest first. */
+export function getLedger(input: GetLedgerInput): Promise<GetLedgerOutput> {
+  return api.get<GetLedgerOutput>(`/api/public/ledger` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
 export interface GetRemindersInput {

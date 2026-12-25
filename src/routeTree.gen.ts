@@ -15,6 +15,7 @@ import { Route as ApiPublicAvailabilityRouteImport } from './routes/api/public/a
 import { Route as ApiPublicBandRouteImport } from './routes/api/public/band'
 import { Route as ApiPublicCalendarRouteImport } from './routes/api/public/calendar'
 import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
+import { Route as ApiPublicLedgerRouteImport } from './routes/api/public/ledger'
 import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
 import { Route as ApiPublicNotesRouteImport } from './routes/api/public/notes'
 import { Route as ApiPublicRemindersRouteImport } from './routes/api/public/reminders'
@@ -24,6 +25,7 @@ import { Route as ApiPublicBandJoinRouteImport } from './routes/api/public/band.
 import { Route as ApiPublicBandLeaveRouteImport } from './routes/api/public/band.leave'
 import { Route as ApiPublicDemosIdRouteImport } from './routes/api/public/demos.$id'
 import { Route as ApiPublicEventsIdRouteImport } from './routes/api/public/events.$id'
+import { Route as ApiPublicLedgerIdRouteImport } from './routes/api/public/ledger.$id'
 import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media.$id'
 import { Route as ApiPublicNotesIdRouteImport } from './routes/api/public/notes.$id'
 import { Route as ApiPublicSongsIdRouteImport } from './routes/api/public/songs.$id'
@@ -60,6 +62,11 @@ const ApiPublicCalendarRoute = ApiPublicCalendarRouteImport.update({
 const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
   id: '/api/public/events',
   path: '/api/public/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicLedgerRoute = ApiPublicLedgerRouteImport.update({
+  id: '/api/public/ledger',
+  path: '/api/public/ledger',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicMediaRoute = ApiPublicMediaRouteImport.update({
@@ -107,6 +114,11 @@ const ApiPublicEventsIdRoute = ApiPublicEventsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicEventsRoute,
 } as any)
+const ApiPublicLedgerIdRoute = ApiPublicLedgerIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicLedgerRoute,
+} as any)
 const ApiPublicMediaIdRoute = ApiPublicMediaIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -150,6 +162,7 @@ export interface FileRoutesByFullPath {
   '/api/public/band': typeof ApiPublicBandRouteWithChildren
   '/api/public/calendar': typeof ApiPublicCalendarRoute
   '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
   '/api/public/reminders': typeof ApiPublicRemindersRoute
@@ -159,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
   '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/ledger/$id': typeof ApiPublicLedgerIdRoute
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
@@ -174,6 +188,7 @@ export interface FileRoutesByTo {
   '/api/public/band': typeof ApiPublicBandRouteWithChildren
   '/api/public/calendar': typeof ApiPublicCalendarRoute
   '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
   '/api/public/reminders': typeof ApiPublicRemindersRoute
@@ -183,6 +198,7 @@ export interface FileRoutesByTo {
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
   '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/ledger/$id': typeof ApiPublicLedgerIdRoute
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
@@ -199,6 +215,7 @@ export interface FileRoutesById {
   '/api/public/band': typeof ApiPublicBandRouteWithChildren
   '/api/public/calendar': typeof ApiPublicCalendarRoute
   '/api/public/events': typeof ApiPublicEventsRouteWithChildren
+  '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
   '/api/public/reminders': typeof ApiPublicRemindersRoute
@@ -208,6 +225,7 @@ export interface FileRoutesById {
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
   '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
+  '/api/public/ledger/$id': typeof ApiPublicLedgerIdRoute
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
@@ -225,6 +243,7 @@ export interface FileRouteTypes {
     | '/api/public/band'
     | '/api/public/calendar'
     | '/api/public/events'
+    | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
     | '/api/public/reminders'
@@ -234,6 +253,7 @@ export interface FileRouteTypes {
     | '/api/public/band/leave'
     | '/api/public/demos/$id'
     | '/api/public/events/$id'
+    | '/api/public/ledger/$id'
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
@@ -249,6 +269,7 @@ export interface FileRouteTypes {
     | '/api/public/band'
     | '/api/public/calendar'
     | '/api/public/events'
+    | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
     | '/api/public/reminders'
@@ -258,6 +279,7 @@ export interface FileRouteTypes {
     | '/api/public/band/leave'
     | '/api/public/demos/$id'
     | '/api/public/events/$id'
+    | '/api/public/ledger/$id'
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
@@ -273,6 +295,7 @@ export interface FileRouteTypes {
     | '/api/public/band'
     | '/api/public/calendar'
     | '/api/public/events'
+    | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
     | '/api/public/reminders'
@@ -282,6 +305,7 @@ export interface FileRouteTypes {
     | '/api/public/band/leave'
     | '/api/public/demos/$id'
     | '/api/public/events/$id'
+    | '/api/public/ledger/$id'
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
@@ -298,6 +322,7 @@ export interface RootRouteChildren {
   ApiPublicBandRoute: typeof ApiPublicBandRouteWithChildren
   ApiPublicCalendarRoute: typeof ApiPublicCalendarRoute
   ApiPublicEventsRoute: typeof ApiPublicEventsRouteWithChildren
+  ApiPublicLedgerRoute: typeof ApiPublicLedgerRouteWithChildren
   ApiPublicMediaRoute: typeof ApiPublicMediaRouteWithChildren
   ApiPublicNotesRoute: typeof ApiPublicNotesRouteWithChildren
   ApiPublicRemindersRoute: typeof ApiPublicRemindersRoute
@@ -349,6 +374,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/events'
       fullPath: '/api/public/events'
       preLoaderRoute: typeof ApiPublicEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ledger': {
+      id: '/api/public/ledger'
+      path: '/api/public/ledger'
+      fullPath: '/api/public/ledger'
+      preLoaderRoute: typeof ApiPublicLedgerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/media': {
@@ -413,6 +445,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/api/public/events/$id'
       preLoaderRoute: typeof ApiPublicEventsIdRouteImport
       parentRoute: typeof ApiPublicEventsRoute
+    }
+    '/api/public/ledger/$id': {
+      id: '/api/public/ledger/$id'
+      path: '/$id'
+      fullPath: '/api/public/ledger/$id'
+      preLoaderRoute: typeof ApiPublicLedgerIdRouteImport
+      parentRoute: typeof ApiPublicLedgerRoute
     }
     '/api/public/media/$id': {
       id: '/api/public/media/$id'
@@ -492,6 +531,18 @@ const ApiPublicEventsRouteWithChildren = ApiPublicEventsRoute._addFileChildren(
   ApiPublicEventsRouteChildren,
 )
 
+interface ApiPublicLedgerRouteChildren {
+  ApiPublicLedgerIdRoute: typeof ApiPublicLedgerIdRoute
+}
+
+const ApiPublicLedgerRouteChildren: ApiPublicLedgerRouteChildren = {
+  ApiPublicLedgerIdRoute: ApiPublicLedgerIdRoute,
+}
+
+const ApiPublicLedgerRouteWithChildren = ApiPublicLedgerRoute._addFileChildren(
+  ApiPublicLedgerRouteChildren,
+)
+
 interface ApiPublicMediaRouteChildren {
   ApiPublicMediaIdRoute: typeof ApiPublicMediaIdRoute
 }
@@ -550,6 +601,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicBandRoute: ApiPublicBandRouteWithChildren,
   ApiPublicCalendarRoute: ApiPublicCalendarRoute,
   ApiPublicEventsRoute: ApiPublicEventsRouteWithChildren,
+  ApiPublicLedgerRoute: ApiPublicLedgerRouteWithChildren,
   ApiPublicMediaRoute: ApiPublicMediaRouteWithChildren,
   ApiPublicNotesRoute: ApiPublicNotesRouteWithChildren,
   ApiPublicRemindersRoute: ApiPublicRemindersRoute,

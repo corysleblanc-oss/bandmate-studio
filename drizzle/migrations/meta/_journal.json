@@ -43,6 +43,20 @@
       "when": 1798207438327,
       "tag": "0005_song_track_splits",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798210662393,
+      "tag": "0006_band_ledger",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798210677054,
+      "tag": "0007_band_ledger_policy_speed",
+      "breakpoints": true
     }
   ]
 }
