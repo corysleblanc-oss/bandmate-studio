@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { clickTimes, clickTrackWav, CLICK_RATE } from "./click";
 import { detectKey } from "./key";
-import { detectTempo } from "./tempo";
+import { detectTempo, steadyGrid } from "./tempo";
 
 const RATE = 11025;
 const midi = (note: number) => 440 * 2 ** ((note - 69) / 12);
@@ -152,6 +152,35 @@ describe("tempo detection", () => {
       const nearest = Math.round(beat / 0.5) * 0.5;
       expect(Math.abs(beat - nearest)).toBeLessThan(0.06);
     }
+  });
+});
+
+describe("one tempo for a song played to a click", () => {
+  const period = 60 / 122;
+  // Found beats wobble a little, and the first one of an intro often lands in the wrong place.
+  const found = Array.from({ length: 200 }, (_, i) => 0.24 + i * period + (i % 5 === 0 ? 0.02 : -0.005));
+  found[0] = 0.046;
+
+  test("a 122 BPM song with a misread first beat is 122 from the start", () => {
+    const grid = steadyGrid(found, 60 / 121);
+    expect(grid).not.toBeNull();
+    expect(60 / grid!.period).toBeCloseTo(122, 1);
+    expect(grid!.first).toBeCloseTo(0.24, 1);
+  });
+
+  test("a song that changes tempo halfway is not forced onto one grid", () => {
+    const beats: number[] = [];
+    for (let i = 0; i < 100; i++) beats.push(i * 0.5);
+    for (let i = 0; i < 100; i++) beats.push(50 + i * 0.4);
+    expect(steadyGrid(beats, 0.5)).toBeNull();
+  });
+
+  test("a steady song gets one tempo and evenly spaced clicks", async () => {
+    const result = await detectTempo(drums([{ bpm: 122, seconds: 40 }]), RATE);
+    expect(result.bpm).toBeCloseTo(122, 0);
+    expect(result.tempoMap).toEqual([{ atSeconds: 0, bpm: result.bpm }]);
+    const gaps = result.beats.slice(1).map((b, i) => b - result.beats[i]!);
+    expect(Math.max(...gaps) - Math.min(...gaps)).toBeLessThan(0.001);
   });
 });
 

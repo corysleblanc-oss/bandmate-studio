@@ -18,6 +18,56 @@ function median(values: number[]): number {
   return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
 }
 
+// A found beat belongs to an even grid when it lands within this share of a beat from its grid line.
+const GRID_REACH = 0.15;
+// A song keeps one tempo when this share of its beats sit on one even grid.
+const GRID_SHARE = 0.85;
+
+/**
+ * The one even beat grid a song's beats sit on, or null when the song speeds up, slows down or changes tempo.
+ * Beat finding wobbles by a few hundredths of a second and often misplaces the first beats of an intro; a song
+ * played to a click has one tempo throughout, so its tempo and click come from the whole song at once.
+ */
+export function steadyGrid(beats: number[], roughPeriod: number): { period: number; first: number } | null {
+  const n = beats.length;
+  if (n < 16 || !(roughPeriod > 0)) return null;
+  const mid = n >> 1;
+  let period = roughPeriod;
+  let origin = beats[mid]!;
+  let inliers = 0;
+  // Fit the middle of the song first and widen from there, so a small error in the first guess never adds up
+  // to a whole beat by the time the fit reaches the ends.
+  for (let reach = 16; ; reach *= 2) {
+    const from = Math.max(0, mid - reach);
+    const to = Math.min(n, mid + reach);
+    for (let pass = 0; pass < 3; pass++) {
+      let count = 0;
+      let sk = 0;
+      let st = 0;
+      let skk = 0;
+      let skt = 0;
+      for (let i = from; i < to; i++) {
+        const k = Math.round((beats[i]! - origin) / period);
+        if (Math.abs(beats[i]! - origin - k * period) > GRID_REACH * period) continue;
+        count++;
+        sk += k;
+        st += beats[i]!;
+        skk += k * k;
+        skt += k * beats[i]!;
+      }
+      const spread = count * skk - sk * sk;
+      if (count < 8 || spread === 0) return null;
+      period = (count * skt - sk * st) / spread;
+      origin = (st - period * sk) / count;
+      inliers = count;
+    }
+    if (from === 0 && to === n) break;
+  }
+  if (inliers < n * GRID_SHARE) return null;
+  const first = origin - Math.floor(origin / period) * period;
+  return { period, first };
+}
+
 /** How strongly new sound arrives at each frame: peaks where notes and drum hits start. */
 async function onsetEnvelope(samples: Float32Array, onProgress?: (fraction: number) => void): Promise<Float32Array> {
   const window = hann(FRAME);
@@ -180,7 +230,18 @@ export async function detectTempo(
   }
   frames.reverse();
   // A frame's energy sits at the middle of its analysis window.
-  const beats = frames.map((f) => (f * HOP + FRAME / 2) / sampleRate);
+
+  const rawBeats = frames.map((f) => (f * HOP + FRAME / 2) / sampleRate);
+  const grid = steadyGrid(rawBeats, globalPeriod / fps);
+  if (grid) {
+    const steady = Math.round((60 / grid.period) * 10) / 10;
+    const duration = samples.length / sampleRate;
+    const even: number[] = [];
+    for (let k = 0; grid.first + k * grid.period < duration; k++) even.push(grid.first + k * grid.period);
+    onProgress?.(1);
+    return { bpm: steady, tempoMap: [{ atSeconds: 0, bpm: steady }], beats: even };
+  }
+  const beats = rawBeats;
   onProgress?.(1);
 
   if (beats.length < 4) return { bpm: Math.round(globalBpm * 10) / 10, tempoMap: [{ atSeconds: 0, bpm: Math.round(globalBpm * 10) / 10 }], beats };

@@ -132,14 +132,15 @@ function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, str
     void setAudioModeAsync({ playsInSilentMode: true }).catch(() => {});
   }, []);
 
-  // Every track keeps playing so they stay lined up; a track that is off is only silent.
+  // Every track keeps playing so they stay lined up; a track that is off is only muted.
+  // Muting, not volume: iPhone browsers ignore volume set by a page, so a track at volume 0 would keep sounding.
   useEffect(() => {
-    vocals.volume = on.vocals ? 1 : 0;
-    bass.volume = on.bass ? 1 : 0;
-    drums.volume = on.drums ? 1 : 0;
-    guitar.volume = on.guitar ? 1 : 0;
-    other.volume = on.other ? 1 : 0;
-    click.volume = clickOn ? 1 : 0;
+    vocals.muted = !on.vocals;
+    bass.muted = !on.bass;
+    drums.muted = !on.drums;
+    guitar.muted = !on.guitar;
+    other.muted = !on.other;
+    click.muted = !clickOn;
   }, [vocals, bass, drums, guitar, other, click, on, clickOn]);
 
   const players = clickUrl ? [vocals, bass, drums, guitar, other, click] : [vocals, bass, drums, guitar, other];
