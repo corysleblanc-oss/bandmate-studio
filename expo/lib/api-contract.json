@@ -843,13 +843,25 @@
               },
               "sameDay": {
                 "type": "boolean"
+              },
+              "dayBeforeMinutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1439
+              },
+              "sameDayMinutes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1439
               }
             },
             "required": [
               "practices",
               "shows",
               "dayBefore",
-              "sameDay"
+              "sameDay",
+              "dayBeforeMinutes",
+              "sameDayMinutes"
             ],
             "additionalProperties": false
           },
@@ -1407,6 +1419,16 @@
           },
           "sameDay": {
             "type": "boolean"
+          },
+          "dayBeforeMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "sameDayMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
           }
         }
       },
@@ -1425,13 +1447,25 @@
           },
           "sameDay": {
             "type": "boolean"
+          },
+          "dayBeforeMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "sameDayMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
           }
         },
         "required": [
           "practices",
           "shows",
           "dayBefore",
-          "sameDay"
+          "sameDay",
+          "dayBeforeMinutes",
+          "sameDayMinutes"
         ],
         "additionalProperties": false
       }
@@ -1458,7 +1492,7 @@
     "src/routes/api/public/media.ts": "sha256:3b255de445224454aa57cd46224a6ace2f528f198111968d6dba7ad36e7845a0",
     "src/routes/api/public/notes.$id.ts": "sha256:344348eeef8b4397ceae9ec15b6ef95fa188239ac0de86c6629941c68d0dfa7c",
     "src/routes/api/public/notes.ts": "sha256:104668d32f6107ec7d4159df173834b74ceaf52e1d88a6f32e64d0de7a039ee1",
-    "src/routes/api/public/reminders.ts": "sha256:b544e56fd8a7a0e5a4d32d8b44b633edca7c68315ff0c7538b5e8b7fef82a5b5",
+    "src/routes/api/public/reminders.ts": "sha256:d808734ff008515e707bc81cbf49d07b1e7fb59c48f62913da9496efee5cad08",
     "src/routes/api/public/songs.$id.click.ts": "sha256:69af28b02248b4e2212375efbddff6a683b9a2823009a5e360bbaeb1987c6dbb",
     "src/routes/api/public/songs.$id.ts": "sha256:5a4093909b529a608a04fec25c96cebe04b7bf7b7393fa6096b29b270734b980",
     "src/routes/api/public/songs.ts": "sha256:b2b0453a854ae938fb4a5739d6f4877fb6dfefdc1d962e431cbed99655375c12",

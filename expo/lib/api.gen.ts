@@ -213,6 +213,8 @@ export interface GetRemindersOutput {
     shows: boolean;
     dayBefore: boolean;
     sameDay: boolean;
+    dayBeforeMinutes: number;
+    sameDayMinutes: number;
   };
   events: {
     id: string;
@@ -347,12 +349,16 @@ export interface SetReminderSettingsInput {
   shows?: boolean;
   dayBefore?: boolean;
   sameDay?: boolean;
+  dayBeforeMinutes?: number;
+  sameDayMinutes?: number;
 }
 export interface SetReminderSettingsOutput {
   practices: boolean;
   shows: boolean;
   dayBefore: boolean;
   sameDay: boolean;
+  dayBeforeMinutes: number;
+  sameDayMinutes: number;
 }
 export function setReminderSettings(input: SetReminderSettingsInput = {}): Promise<SetReminderSettingsOutput> {
   return api.put<SetReminderSettingsOutput>(`/api/public/reminders`, input);

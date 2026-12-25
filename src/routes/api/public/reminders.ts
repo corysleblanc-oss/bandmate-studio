@@ -11,19 +11,26 @@ const Settings = z.object({
   shows: z.boolean(),
   dayBefore: z.boolean(),
   sameDay: z.boolean(),
+  // When each reminder arrives: minutes after midnight in the phone's own time.
+  dayBeforeMinutes: z.number().int().min(0).max(1439),
+  sameDayMinutes: z.number().int().min(0).max(1439),
 });
 
-const COLUMNS = "remind_practices, remind_shows, remind_day_before, remind_same_day";
+const COLUMNS = "remind_practices, remind_shows, remind_day_before, remind_same_day, remind_day_before_minutes, remind_same_day_minutes";
 const toSettings = (row: {
   remind_practices: boolean;
   remind_shows: boolean;
   remind_day_before: boolean;
   remind_same_day: boolean;
+  remind_day_before_minutes: number;
+  remind_same_day_minutes: number;
 }) => ({
   practices: row.remind_practices,
   shows: row.remind_shows,
   dayBefore: row.remind_day_before,
   sameDay: row.remind_same_day,
+  dayBeforeMinutes: row.remind_day_before_minutes,
+  sameDayMinutes: row.remind_same_day_minutes,
 });
 
 export const Route = createFileRoute("/api/public/reminders")({
@@ -67,11 +74,15 @@ export const Route = createFileRoute("/api/public/reminders")({
             remind_shows?: boolean;
             remind_day_before?: boolean;
             remind_same_day?: boolean;
+            remind_day_before_minutes?: number;
+            remind_same_day_minutes?: number;
           } = {};
           if (input.practices !== undefined) patch.remind_practices = input.practices;
           if (input.shows !== undefined) patch.remind_shows = input.shows;
           if (input.dayBefore !== undefined) patch.remind_day_before = input.dayBefore;
           if (input.sameDay !== undefined) patch.remind_same_day = input.sameDay;
+          if (input.dayBeforeMinutes !== undefined) patch.remind_day_before_minutes = input.dayBeforeMinutes;
+          if (input.sameDayMinutes !== undefined) patch.remind_same_day_minutes = input.sameDayMinutes;
           const query =
             Object.keys(patch).length > 0
               ? supabase.from("band_members").update(patch).eq("band_id", bandId).eq("user_id", userId).select(COLUMNS).single()

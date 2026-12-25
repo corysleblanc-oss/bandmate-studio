@@ -36,7 +36,15 @@ describe("planReminders", () => {
   });
 
   test("everything off means no reminders", () => {
-    expect(planReminders([practice, show], { practices: false, shows: false, dayBefore: true, sameDay: true }, now)).toEqual([]);
+    expect(planReminders([practice, show], { ...DEFAULT_SETTINGS, practices: false, shows: false }, now)).toEqual([]);
+  });
+
+  test("a member's own times replace 6:00 PM and 9:00 AM", () => {
+    const plan = planReminders([practice], { ...DEFAULT_SETTINGS, dayBeforeMinutes: 20 * 60 + 30, sameDayMinutes: 7 * 60 + 15 }, now);
+    expect(plan.map((r) => [r.title, r.at.getTime()])).toEqual([
+      ["Practice tomorrow", new Date(2027, 0, 14, 20, 30).getTime()],
+      ["Practice today", new Date(2027, 0, 15, 7, 15).getTime()],
+    ]);
   });
 
   test("a moment that has already passed is not sent late", () => {

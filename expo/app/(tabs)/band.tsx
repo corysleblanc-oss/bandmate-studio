@@ -2,7 +2,7 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { Platform, ScrollView, Share, Text, View } from "react-native";
 
-import { Toggle } from "@/components/native";
+import { DateField, Toggle } from "@/components/native";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { deleteAccount, leaveBand } from "@/lib/api.gen";
@@ -17,6 +17,10 @@ import { signOut } from "@/lib/supabase-auth";
 import { display, useThemeColors } from "@/lib/theme";
 
 const NEXT_TIME = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+
+const CLOCK = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+const asDate = (minutes: number) => new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60);
+const asMinutes = (date: Date) => date.getHours() * 60 + date.getMinutes();
 
 export default function BandScreen() {
   const c = useThemeColors();
@@ -115,18 +119,34 @@ export default function BandScreen() {
           <Toggle label="Shows" value={reminders.settings.shows} disabled={!reminders.loaded} onChange={(shows) => setReminder({ shows })} />
           <Toggle
             label="The evening before"
-            detail="6:00 PM the day before"
+            detail={`${CLOCK.format(asDate(reminders.settings.dayBeforeMinutes))} the day before`}
             value={reminders.settings.dayBefore}
             disabled={!reminders.loaded || !anyKind}
             onChange={(dayBefore) => setReminder({ dayBefore })}
           />
+          {reminders.loaded && anyKind && reminders.settings.dayBefore ? (
+            <DateField
+              label="Evening before time"
+              mode="time"
+              value={asDate(reminders.settings.dayBeforeMinutes)}
+              onChange={(d) => setReminder({ dayBeforeMinutes: asMinutes(d) })}
+            />
+          ) : null}
           <Toggle
             label="The morning of"
-            detail="9:00 AM that day"
+            detail={`${CLOCK.format(asDate(reminders.settings.sameDayMinutes))} that day`}
             value={reminders.settings.sameDay}
             disabled={!reminders.loaded || !anyKind}
             onChange={(sameDay) => setReminder({ sameDay })}
           />
+          {reminders.loaded && anyKind && reminders.settings.sameDay ? (
+            <DateField
+              label="Morning of time"
+              mode="time"
+              value={asDate(reminders.settings.sameDayMinutes)}
+              onChange={(d) => setReminder({ sameDayMinutes: asMinutes(d) })}
+            />
+          ) : null}
         </View>
         {Platform.OS === "web" ? (
           <Text className="mt-item text-[15px] leading-5 text-muted-foreground">
