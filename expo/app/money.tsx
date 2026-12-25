@@ -35,18 +35,16 @@ export default function MoneyScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
-  // Entries waiting out their Undo offer stay hidden even when the list is read again.
-  const hidden = useRef(new Set<string>());
+  // Entries waiting out their Undo offer stay hidden, and out of the totals, even when the list is read again.
+  const hidden = useRef(new Map<string, Entry>());
 
   const load = useCallback(async () => {
     try {
       const data = await getLedger({ month });
+      // The totals still count every entry waiting out its Undo, whichever page it sits on.
       let next: Totals = data;
-      const shown = data.entries.filter((e) => {
-        if (!hidden.current.has(e.id)) return true;
-        next = withEntry(next, e, month, -1);
-        return false;
-      });
+      for (const e of hidden.current.values()) next = withEntry(next, e, month, -1);
+      const shown = data.entries.filter((e) => !hidden.current.has(e.id));
       setTotals({ balanceCents: next.balanceCents, monthInCents: next.monthInCents, monthOutCents: next.monthOutCents });
       setEntries(shown);
       setMore(data.more);
@@ -84,7 +82,7 @@ export default function MoneyScreen() {
     undoable({
       message: `${entry.category} removed`,
       hide: () => {
-        hidden.current.add(entry.id);
+        hidden.current.set(entry.id, entry);
         setOpen(null);
         setEntries((list) => list.filter((e) => e.id !== entry.id));
         setTotals((t) => (t ? withEntry(t, entry, month, -1) : t));

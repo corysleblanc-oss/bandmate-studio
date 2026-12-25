@@ -1,6 +1,7 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-import { getBand, type GetBandOutput } from "./api.gen";
+import { getBand, type GetBandOutput, switchBand } from "./api.gen";
+import { songsStore } from "./songs-store";
 import { useSession } from "./supabase-auth";
 
 export type Member = GetBandOutput["members"][number];
@@ -8,10 +9,15 @@ type Band = NonNullable<GetBandOutput["band"]>;
 
 type BandState = {
   status: "loading" | "signed-out" | "no-band" | "ready" | "error";
+  /** The band that is open now. */
   band: Band | null;
+  /** Every band this person belongs to. */
+  bands: Band[];
   members: Member[];
   myUserId: string | null;
   refresh: () => Promise<void>;
+  /** Opens another of this person's bands; throws when it could not be opened. */
+  switchTo: (bandId: string) => Promise<void>;
 };
 
 const BandContext = createContext<BandState | null>(null);
@@ -31,6 +37,14 @@ export function BandProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const switchTo = useCallback(async (bandId: string) => {
+    await switchBand({ bandId });
+    // Nothing of the band just left may show under the new one.
+    songsStore.reset();
+    setFailed(false);
+    setData(await getBand());
+  }, []);
+
   useEffect(() => {
     setData(null);
     if (userId) void refresh();
@@ -48,8 +62,9 @@ export function BandProvider({ children }: { children: ReactNode }) {
             : data.band
               ? "ready"
               : "no-band";
-    return { status, band: data?.band ?? null, members: data?.members ?? [], myUserId: userId, refresh };
-  }, [loading, userId, failed, data, refresh]);
+    const band = data?.band ?? null;
+    return { status, band, bands: data?.bands ?? (band ? [band] : []), members: data?.members ?? [], myUserId: userId, refresh, switchTo };
+  }, [loading, userId, failed, data, refresh, switchTo]);
 
   return <BandContext.Provider value={value}>{children}</BandContext.Provider>;
 }

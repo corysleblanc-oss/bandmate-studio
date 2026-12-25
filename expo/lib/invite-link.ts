@@ -3,3 +3,6 @@ export function pendingInvite(): string {
   return "";
 }
 export function forgetInvite(): void {}
+export function inviteToOffer(_ownCodes: string[]): string {
+  return "";
+}

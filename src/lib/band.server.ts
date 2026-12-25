@@ -7,18 +7,24 @@ import { apiError } from "./api-route";
 export const BUCKET = "band-files";
 const SIGNED_URL_SECONDS = 60 * 60 * 6;
 
-// The band the caller belongs to; the app shows one band per person, the one joined most recently.
+// The band the caller has open: a person can be in several, and works in the one they opened last.
 export async function bandIdFor(supabase: SupabaseClient<Database>, userId: string): Promise<string> {
   const { data, error } = await supabase
     .from("band_members")
     .select("band_id")
     .eq("user_id", userId)
+    .order("selected_at", { ascending: false })
     .order("joined_at", { ascending: false })
     .limit(1);
   if (error) throw error;
   const row = data[0];
   if (!row) throw apiError(404, "You are not in a band yet");
   return row.band_id;
+}
+
+// Where a song's click track is kept; the upload link and the saved song must name the same file.
+export function clickPath(bandId: string, songId: string): string {
+  return `${bandId}/songs/${songId}/click.wav`;
 }
 
 // Short-lived links to private files, keyed by storage path.

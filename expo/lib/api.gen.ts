@@ -221,6 +221,11 @@ export interface GetBandOutput {
     name: string;
     inviteCode: string;
   } | null;
+  bands: {
+    id: string;
+    name: string;
+    inviteCode: string;
+  }[];
   members: {
     userId: string;
     displayName: string;
@@ -585,4 +590,15 @@ export interface StartSongSplitOutput {
 export function startSongSplit(input: StartSongSplitInput): Promise<StartSongSplitOutput> {
   const { id, ...rest } = input;
   return api.post<StartSongSplitOutput>(`/api/public/songs/${encodeURIComponent(String(id))}/split`, rest);
+}
+
+export interface SwitchBandInput {
+  bandId: string;
+}
+export interface SwitchBandOutput {
+  bandId: string;
+}
+/** Opens another band the caller already belongs to. */
+export function switchBand(input: SwitchBandInput): Promise<SwitchBandOutput> {
+  return api.post<SwitchBandOutput>(`/api/public/band/switch`, input);
 }

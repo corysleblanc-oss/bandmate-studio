@@ -3,6 +3,7 @@
  * to the sign-in screen and the address loses it, and kept until the person has joined.
  */
 const KEY = "bandbase.join";
+const OFFERED = "bandbase.join.offered";
 
 function clean(value: string | null): string {
   const code = (value ?? "").trim();
@@ -40,4 +41,23 @@ export function forgetInvite(): void {
   } catch {
     // Nothing was stored.
   }
+}
+
+/**
+ * The invite code to offer someone who is already in a band, once per code: the Home Screen icon can carry
+ * its join link for good, so a code for a band they are in, or one they already saw, is not offered again.
+ */
+export function inviteToOffer(ownCodes: string[]): string {
+  if (!invite) return "";
+  if (ownCodes.includes(invite)) {
+    forgetInvite();
+    return "";
+  }
+  try {
+    if (window.localStorage.getItem(OFFERED) === invite) return "";
+    window.localStorage.setItem(OFFERED, invite);
+  } catch {
+    return "";
+  }
+  return invite;
 }

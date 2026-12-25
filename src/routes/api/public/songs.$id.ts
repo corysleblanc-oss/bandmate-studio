@@ -3,7 +3,7 @@ import { z } from "zod/v4";
 
 import { KeyChange, Song, TempoPoint, TimeSignature } from "@/lib/api-schemas/band";
 import { apiDelete, apiError, apiHandlers, apiPatch, apiPut, withoutUndefined } from "@/lib/api-route";
-import { BUCKET } from "@/lib/band.server";
+import { BUCKET, clickPath } from "@/lib/band.server";
 import { SONG_COLUMNS, toSongs } from "@/lib/songs.server";
 import { stemPath, STEMS } from "@/lib/splits.server";
 
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/api/public/songs/$id")({
               key_changes: input.keyChanges,
               bpm: input.bpm,
               tempo_map: input.tempoMap,
-              click_path: input.hasClick ? `${current.data.band_id}/songs/${input.id}/click.wav` : null,
+              click_path: input.hasClick ? clickPath(current.data.band_id, input.id) : null,
               analyzed_at: new Date().toISOString(),
             })
             .eq("id", input.id)

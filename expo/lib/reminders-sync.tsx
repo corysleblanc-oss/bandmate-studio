@@ -79,6 +79,9 @@ export function RemindersSync() {
       set(EMPTY);
       return;
     }
+    // Another band was opened: its own choices and dates replace the last band's.
+    latest++;
+    set(EMPTY);
     void refreshReminders();
     const sub = AppState.addEventListener("change", (s) => {
       if (s === "active") void refreshReminders();

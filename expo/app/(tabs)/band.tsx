@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Platform, ScrollView, Share, Text, View } from "react-native";
+import { Platform, Pressable, ScrollView, Share, Text, View } from "react-native";
 
 import { DateField, Toggle } from "@/components/native";
 import { Button } from "@/components/ui/Button";
@@ -27,7 +27,8 @@ export default function BandScreen() {
   const c = useThemeColors();
   const pad = useTabScreenInsets();
   const toast = useToast();
-  const { band, members, refresh } = useBand();
+  const { band, bands, members, refresh, switchTo } = useBand();
+  const [opening, setOpening] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<"leave" | "delete" | null>(null);
   const [busy, setBusy] = useState(false);
   const reminders = useReminders();
@@ -46,6 +47,18 @@ export default function BandScreen() {
       await Share.share({ message });
     } catch {
       toast.show({ message: `Invite code: ${band.inviteCode}` });
+    }
+  };
+
+  const open = async (id: string, name: string) => {
+    setOpening(id);
+    try {
+      await switchTo(id);
+      toast.show({ message: `Now in ${name}` });
+    } catch {
+      toast.show({ message: `Couldn't open ${name}. Try again.` });
+    } finally {
+      setOpening(null);
     }
   };
 
@@ -91,6 +104,36 @@ export default function BandScreen() {
         </Text>
         <Button className="mt-stack min-h-[52px]" onPress={() => void invite()}>
           Invite a bandmate
+        </Button>
+      </View>
+
+      <View className="mt-group">
+        <Text accessibilityRole="header" className="mb-stack text-[13px] font-semibold uppercase leading-[18px] text-muted-foreground">
+          Your bands
+        </Text>
+        {bands.map((b, i) => {
+          const current = b.id === band?.id;
+          return (
+            <Pressable
+              key={b.id}
+              accessibilityRole="button"
+              accessibilityLabel={current ? `${b.name}, open now` : `Switch to ${b.name}`}
+              accessibilityState={{ disabled: current || opening !== null }}
+              disabled={current || opening !== null}
+              onPress={() => void open(b.id, b.name)}
+              className={`min-h-[60px] flex-row items-center gap-item active:opacity-60 ${i > 0 ? "border-t-hairline border-border" : ""}`}
+            >
+              <Text numberOfLines={2} className="flex-1 text-[17px] leading-[22px] text-foreground">
+                {b.name}
+              </Text>
+              <Text className={`text-[15px] leading-5 ${current ? "text-muted-foreground" : "font-semibold text-primary"}`}>
+                {current ? "Open now" : opening === b.id ? "Opening…" : "Switch"}
+              </Text>
+            </Pressable>
+          );
+        })}
+        <Button variant="tinted" className="mt-stack min-h-[52px]" onPress={() => router.push({ pathname: "/join", params: { another: "1" } })}>
+          Join or start another band
         </Button>
       </View>
 
@@ -194,7 +237,7 @@ export default function BandScreen() {
           <View className="mt-stack gap-stack">
             <Text className="text-[15px] leading-5 text-muted-foreground">
               {confirm === "leave"
-                ? "Leaving removes your availability from this band's calendar. You can rejoin with the invite code."
+                ? `Leaving removes your availability from ${band?.name ?? "this band"}'s calendar. You can rejoin with the invite code.`
                 : "This deletes your account, your availability and your notes for good. Songs and files you shared stay with the band."}
             </Text>
             <View className="flex-row gap-stack">

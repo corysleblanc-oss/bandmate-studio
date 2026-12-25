@@ -8,12 +8,12 @@ import { accent, accentTint, tabs } from "@/lib/tabs";
 
 export default function TabsLayout() {
   const options = usePlatformTabsOptions();
-  const { status } = useBand();
+  const { status, band } = useBand();
   if (status === "signed-out") return <Redirect href="/sign-in" />;
   if (status === "no-band") return <Redirect href="/join" />;
   if (status === "loading") return <View className="flex-1 bg-background" />;
   return (
-    <NativeTabs {...options} tintColor={accent} indicatorColor={accentTint} labelVisibilityMode="labeled">
+    <NativeTabs key={band?.id} {...options} tintColor={accent} indicatorColor={accentTint} labelVisibilityMode="labeled">
       {tabs.map((tab) => (
         <NativeTabs.Trigger key={tab.name} name={tab.name}>
           <NativeTabs.Trigger.Icon sf={tab.sf} md={tab.md} />

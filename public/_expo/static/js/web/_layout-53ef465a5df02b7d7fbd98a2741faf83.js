@@ -1,4 +1,4 @@
-__d(function(g,r,i,a,m,_e,d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return f}});var e,t=r(d[0]),n=r(d[1]),s=r(d[2]),l=(e=s)&&e.__esModule?e:{default:e},o=r(d[3]),c=r(d[4]),u=r(d[5]),b=r(d[6]);function f(){const e=(0,o.usePlatformTabsOptions)(),{status:s}=(0,c.useBand)();return"signed-out"===s?(0,b.jsx)(t.Redirect,{href:"/sign-in"}):"no-band"===s?(0,b.jsx)(t.Redirect,{href:"/join"}):"loading"===s?(0,b.jsx)(l.default,{className:"flex-1 bg-background"}):(0,b.jsx)(n.NativeTabs,{...e,tintColor:u.accent,indicatorColor:u.accentTint,labelVisibilityMode:"labeled",children:u.tabs.map(e=>(0,b.jsxs)(n.NativeTabs.Trigger,{name:e.name,children:[(0,b.jsx)(n.NativeTabs.Trigger.Icon,{sf:e.sf,md:e.md}),(0,b.jsx)(n.NativeTabs.Trigger.Label,{children:e.title})]},e.name))})}},783,[827,801,110,828,829,830,290]);
+__d(function(g,r,i,a,m,_e,d){"use strict";Object.defineProperty(_e,'__esModule',{value:!0}),Object.defineProperty(_e,"default",{enumerable:!0,get:function(){return f}});var e,t=r(d[0]),n=r(d[1]),s=r(d[2]),l=(e=s)&&e.__esModule?e:{default:e},o=r(d[3]),c=r(d[4]),u=r(d[5]),b=r(d[6]);function f(){const e=(0,o.usePlatformTabsOptions)(),{status:s,band:f}=(0,c.useBand)();return"signed-out"===s?(0,b.jsx)(t.Redirect,{href:"/sign-in"}):"no-band"===s?(0,b.jsx)(t.Redirect,{href:"/join"}):"loading"===s?(0,b.jsx)(l.default,{className:"flex-1 bg-background"}):(0,b.jsx)(n.NativeTabs,{...e,tintColor:u.accent,indicatorColor:u.accentTint,labelVisibilityMode:"labeled",children:u.tabs.map(e=>(0,b.jsxs)(n.NativeTabs.Trigger,{name:e.name,children:[(0,b.jsx)(n.NativeTabs.Trigger.Icon,{sf:e.sf,md:e.md}),(0,b.jsx)(n.NativeTabs.Trigger.Label,{children:e.title})]},e.name))},f?.id)}},783,[827,801,110,828,829,830,290]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),(function(t,n){for(var o in n)Object.defineProperty(t,o,{enumerable:!0,get:Object.getOwnPropertyDescriptor(n,o).get})})(e,{get NativeTabTrigger(){return t.NativeTabTrigger},get NativeTabs(){return n.NativeTabs},get createNativeTabsProps(){return o.createNativeTabsProps}});const t=r(d[0]),n=r(d[1]),o=r(d[2])},801,[719,802,803]);
 __d(function(g,r,i,a,m,e,d){"use strict";function t(){const n=r(d[0]);return t=function(){return n},n}Object.defineProperty(e,"__esModule",{value:!0}),Object.defineProperty(e,"NativeTabs",{enumerable:!0,get:function(){return b}});const n=r(d[1]),s=r(d[2]),c=r(d[3]),o=r(d[4]),u=Object.assign(c.NativeTabsBottomAccessory,{usePlacement:o.usePlacement}),b=Object.assign(s=>(0,t().jsx)(n.NativeTabsNavigatorWrapper,{...s}),{Trigger:s.NativeTabTrigger,BottomAccessory:u})},802,[7,803,719,720,826]);
 __d(function(g,r,i,a,m,e,d){"use strict";function t(){const o=r(d[0]);return t=function(){return o},o}function o(){const t=O(r(d[1]));return o=function(){return t},t}Object.defineProperty(e,"__esModule",{value:!0}),(function(t,o){for(var n in o)Object.defineProperty(t,n,{enumerable:!0,get:Object.getOwnPropertyDescriptor(o,n).get})})(e,{get NativeTabsContext(){return S},get NativeTabsNavigatorWrapper(){return w},get createNativeTabsProps(){return M}});const n=r(d[2]),s=r(d[3]),l=r(d[4]),c=r(d[5]),u=r(d[6]),b=r(d[7]),p=r(d[8]),f=r(d[9]),v=r(d[10]),y=r(d[11]),h=r(d[12]),C=r(d[13]),T=r(d[14]),P=r(d[15]),k=r(d[16]);function N(t){if("function"!=typeof WeakMap)return null;var o=new WeakMap,n=new WeakMap;return(N=function(t){return t?n:o})(t)}function O(t,o){if(!o&&t&&t.__esModule)return t;if(null===t||"object"!=typeof t&&"function"!=typeof t)return{default:t};var n=N(o);if(n&&n.has(t))return n.get(t);var s={__proto__:null},l=Object.defineProperty&&Object.getOwnPropertyDescriptor;for(var c in t)if("default"!==c&&Object.prototype.hasOwnProperty.call(t,c)){var u=l?Object.getOwnPropertyDescriptor(t,c):null;u&&(u.get||u.set)?Object.defineProperty(s,c,u):s[c]=t[c]}return s.default=t,n&&n.set(t,s),s}const j='initialRoute',S=o().default.createContext(!1);function M(t){const{dispatchSync:o}=t;return{...(0,n.createBaseTabProps)(t),navigateSync:t=>o(s.CommonActions.navigate(t))}}function _(t){const[n,s]=(0,o().useState)({previous:t,current:t}),l=t=>`[${t.split(';').join(', ')}]`;(0,v.useWarnOnce)(`NativeTabs remounted and reset all tab state because the visible tabs changed from ${l(n.previous)} to ${l(n.current)}. To keep tab state, keep the same visible tabs, or move the condition to a parent layout, for example a \`Protected\` guard around the tabs layout.`,n.previous!==n.current)}const R=(0,l.createStandardRouterNavigator)(function({state:n,routeNames:s,descriptors:l,actions:c,emitter:v,preload:y,navigateSync:h,isPreloaded:C,isRemovalPrevented:T,labelStyle:k,iconColor:N,backgroundColor:O,badgeBackgroundColor:j,blurEffect:M,indicatorColor:R,badgeTextColor:w,rippleColor:x,disableIndicator:B,labelVisibilityMode:E,...I}){if((0,p.useReconcileTabHistory)(),(0,o().use)(S))throw new Error('Nesting Native Tabs inside each other is not supported natively. Use JS tabs for nesting instead.');(0,u.useNonStackAnchorWarning)(I.backBehavior);const{routes:W}=n,{visibleRoutes:D,focusedIndex:A,focusedFallbackRoute:V}=(0,f.useVisibleTabsWithRedirect)({routes:W,routeNames:s,focusedRouteKey:W[n.index]?.key,descriptors:l}),K=(0,o().useMemo)(()=>D.map(t=>({options:l[t.key].options,name:t.name,routeKey:t.key,contentRenderer:()=>l[t.key].render()})),[l,D]),$=K.map(t=>t.name).join(';');(0,b.usePreloadPlaceholderRoutes)({routes:D,descriptors:l,preload:y,lazyByDefault:!1}),_($);const L=(0,o().useRef)(0),z=(0,o().useCallback)(({selectedKey:t,provenance:o,isNativeAction:n,isPrevented:s=!1})=>{if(s)v.emit({type:'tabPress',target:W.find(o=>o.name===t)?.key??t,data:{__internalTabsType:'native',isPrevented:!0}});else if(L.current=o,n){const o=W.find(o=>o.name===t);if(!o)return;v.emit({type:'tabPress',target:o.key,data:{__internalTabsType:'native',isPrevented:!1}}),h(o.name)}},[W,h,v]),F=I;return V?l[V.key]?.render()??null:0===K.length||A<0?null:(0,t().jsx)(S,{value:!0,children:(0,o().createElement)(P.NativeTabsView,{...F,key:$,focusedIndex:A,provenance:L.current,tabs:K,onTabChange:z})})},C.NativeBottomTabsRouter,{activityDefaultThreshold:1,processDescriptors:c.appendMissingPlaceholderTabDescriptors,processState:c.appendMissingPlaceholderTabRoutes,createProps:M});function w(n){const s=(0,o().useMemo)(()=>(0,y.filterAllowedChildrenElements)(n.children,[T.NativeTabTrigger,h.Protected]).filter(t=>!('hidden'in t.props&&t.props.hidden)),[n.children]),c=(0,o().useMemo)(()=>(0,y.getAllChildrenNotOfType)(n.children,T.NativeTabTrigger),[n.children]),{backBehavior:u=j,labelStyle:b,iconColor:p,blurEffect:f,backgroundColor:v,badgeBackgroundColor:C,indicatorColor:P,badgeTextColor:N,shadowColor:O,rippleColor:S,disableIndicator:M,labelVisibilityMode:_,tintColor:w,disableTransparentOnScrollEdge:x}=n,B=(0,o().useMemo)(()=>{const t=(0,k.convertLabelStylePropToObject)(b),o=(0,k.convertIconColorPropToObject)(p),n=t.selected?{...t.selected,color:t.selected.color??w}:w?{color:w}:void 0;return{disableTransparentOnScrollEdge:x,labelStyle:t.default,selectedLabelStyle:n,iconColor:o.default,selectedIconColor:o.selected??w,blurEffect:f,backgroundColor:v,badgeBackgroundColor:C,indicatorColor:P,badgeTextColor:N,shadowColor:O,rippleColor:S,disableIndicator:M,labelVisibilityMode:_,tintColor:w}},[b,p,f,v,C,P,N,O,S,M,_,w,x]);return(0,t().jsx)(l.IsWithinNativeNavigator,{value:!0,children:(0,t().jsx)(R,{...n,children:s,nonTriggerChildren:c,screenOptions:B,backBehavior:u})})}},803,[7,13,831,437,717,832,639,641,642,643,640,528,724,804,719,805,824]);
@@ -23,42 +23,42 @@ __d(function(g,r,i,a,m,e,d){"use strict";var t,n=Object.create,o=Object.definePr
 __d(function(g,r,_i,a,m,e,d){"use strict";var n,t=Object.create,o=Object.defineProperty,u=Object.getOwnPropertyDescriptor,i=Object.getOwnPropertyNames,c=Object.getPrototypeOf,s=Object.prototype.hasOwnProperty,l=(n,t)=>o(n,"name",{value:t,configurable:!0}),f=(n,t,c,l)=>{if(t&&"object"==typeof t||"function"==typeof t)for(let f of i(t))s.call(n,f)||f===c||o(n,f,{get:()=>t[f],enumerable:!(l=u(t,f))||l.enumerable});return n},p=(n,u,i)=>(i=null!=n?t(c(n)):{},f(!u&&n&&n.__esModule?i:o(i,"default",{value:n,enumerable:!0}),n)),O={};((n,t)=>{for(var u in t)o(n,u,{get:t[u],enumerable:!0})})(O,{Presence:()=>b,Root:()=>w}),m.exports=(n=O,f(o({},"__esModule",{value:!0}),n));var N=p(r(d[0])),y=r(d[1]),v=p(r(d[0]));function M(n,t){return v.useReducer((n,o)=>t[n][o]??n,n)}l(M,"useStateMachine");var b=l(n=>{const{present:t,children:o}=n,u=E(t),i="function"==typeof o?o({present:u.isPresent}):N.Children.only(o),c=R(u.ref,P(i));return"function"==typeof o||u.isPresent?N.cloneElement(i,{ref:c}):null},"Presence");function E(n){const[t,o]=N.useState(),u=N.useRef(null),i=N.useRef(n),c=N.useRef("none"),s=N.useRef(void 0),f=n?"mounted":"unmounted",[p,O]=M(f,{mounted:{UNMOUNT:"unmounted",ANIMATION_OUT:"unmountSuspended"},unmountSuspended:{MOUNT:"mounted",ANIMATION_END:"unmounted"},unmounted:{MOUNT:"mounted"}});return N.useEffect(()=>{"mounted"===p?(c.current=s.current??A(u.current),s.current=void 0):c.current="none"},[p]),(0,y.useLayoutEffect)(()=>{const t=u.current,o=i.current;if(o!==n){const u=c.current,l=A(t);if(n)s.current=l,O("MOUNT");else if("none"===l||"none"===t?.display)O("UNMOUNT");else{O(o&&u!==l?"ANIMATION_OUT":"UNMOUNT")}i.current=n}},[n,O]),(0,y.useLayoutEffect)(()=>{if(t){let n;const o=t.ownerDocument.defaultView??window,s=l(c=>{const s=A(u.current).includes(CSS.escape(c.animationName));if(c.target===t&&s&&(O("ANIMATION_END"),!i.current)){const u=t.style.animationFillMode;t.style.animationFillMode="forwards",n=o.setTimeout(()=>{"forwards"===t.style.animationFillMode&&(t.style.animationFillMode=u)})}},"handleAnimationEnd"),f=l(n=>{n.target===t&&(c.current=A(u.current))},"handleAnimationStart");return t.addEventListener("animationstart",f),t.addEventListener("animationcancel",s),t.addEventListener("animationend",s),()=>{o.clearTimeout(n),t.removeEventListener("animationstart",f),t.removeEventListener("animationcancel",s),t.removeEventListener("animationend",s)}}O("ANIMATION_END")},[t,O]),{isPresent:["mounted","unmountSuspended"].includes(p),ref:N.useCallback(n=>{if(n){const t=getComputedStyle(n);u.current=t,s.current=A(t)}else u.current=null;o(n)},[])}}function T(n,t){if("function"==typeof n)return n(t);null!=n&&(n.current=t)}function R(...n){const t=N.useRef(n);return t.current=n,N.useCallback(n=>{const o=t.current;let u=!1;const i=o.map(t=>{const o=T(t,n);return u||"function"!=typeof o||(u=!0),o});if(u)return()=>{for(let n=0;n<i.length;n++){const t=i[n];"function"==typeof t?t():T(o[n],null)}}},[])}function A(n){return n?.animationName||"none"}function P(n){let t=Object.getOwnPropertyDescriptor(n.props,"ref")?.get,o=t&&"isReactWarning"in t&&t.isReactWarning;return o?n.ref:(t=Object.getOwnPropertyDescriptor(n,"ref")?.get,o=t&&"isReactWarning"in t&&t.isReactWarning,o?n.props.ref:n.props.ref||n.ref)}l(E,"usePresence"),l(T,"setRef"),l(R,"useStableComposedRefs"),l(A,"getAnimationName"),l(P,"getElementRef");var w=b},822,[13,814]);
 __d(function (global, require, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, dependencyMap) {
   module.exports = Object.assign({
-    "navigationMenuTrigger": "EFtDwW_navigationMenuTrigger",
-    "navigationMenuRoot": "EFtDwW_navigationMenuRoot",
-    "tabBadge": "EFtDwW_tabBadge",
     "nativeTabsContainer": "EFtDwW_nativeTabsContainer",
+    "tabText": "EFtDwW_tabText",
+    "tabBadge": "EFtDwW_tabBadge",
     "emptyTabBadge": "EFtDwW_emptyTabBadge",
-    "tabContent": "EFtDwW_tabContent",
-    "tabText": "EFtDwW_tabText"
+    "navigationMenuRoot": "EFtDwW_navigationMenuRoot",
+    "navigationMenuTrigger": "EFtDwW_navigationMenuTrigger",
+    "tabContent": "EFtDwW_tabContent"
   }, {
     unstable_styles: {
-      "navigationMenuTrigger": {
+      "nativeTabsContainer": {
         "$$css": true,
-        "_": "EFtDwW_navigationMenuTrigger"
+        "_": "EFtDwW_nativeTabsContainer"
       },
-      "navigationMenuRoot": {
+      "tabText": {
         "$$css": true,
-        "_": "EFtDwW_navigationMenuRoot"
+        "_": "EFtDwW_tabText"
       },
       "tabBadge": {
         "$$css": true,
         "_": "EFtDwW_tabBadge"
       },
-      "nativeTabsContainer": {
-        "$$css": true,
-        "_": "EFtDwW_nativeTabsContainer"
-      },
       "emptyTabBadge": {
         "$$css": true,
         "_": "EFtDwW_emptyTabBadge"
       },
+      "navigationMenuRoot": {
+        "$$css": true,
+        "_": "EFtDwW_navigationMenuRoot"
+      },
+      "navigationMenuTrigger": {
+        "$$css": true,
+        "_": "EFtDwW_navigationMenuTrigger"
+      },
       "tabContent": {
         "$$css": true,
         "_": "EFtDwW_tabContent"
-      },
-      "tabText": {
-        "$$css": true,
-        "_": "EFtDwW_tabText"
       }
     }
   }, {});

@@ -64,6 +64,13 @@
       "when": 1798213309632,
       "tag": "0008_web_push_reminders",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798232462855,
+      "tag": "0009_band_switching",
+      "breakpoints": true
     }
   ]
 }

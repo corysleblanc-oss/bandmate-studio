@@ -26,6 +26,7 @@ import { Route as ApiPublicSongsRouteImport } from './routes/api/public/songs'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicBandJoinRouteImport } from './routes/api/public/band.join'
 import { Route as ApiPublicBandLeaveRouteImport } from './routes/api/public/band.leave'
+import { Route as ApiPublicBandSwitchRouteImport } from './routes/api/public/band.switch'
 import { Route as ApiPublicDemosIdRouteImport } from './routes/api/public/demos.$id'
 import { Route as ApiPublicEventsIdRouteImport } from './routes/api/public/events.$id'
 import { Route as ApiPublicLedgerIdRouteImport } from './routes/api/public/ledger.$id'
@@ -123,6 +124,11 @@ const ApiPublicBandLeaveRoute = ApiPublicBandLeaveRouteImport.update({
   path: '/leave',
   getParentRoute: () => ApiPublicBandRoute,
 } as any)
+const ApiPublicBandSwitchRoute = ApiPublicBandSwitchRouteImport.update({
+  id: '/switch',
+  path: '/switch',
+  getParentRoute: () => ApiPublicBandRoute,
+} as any)
 const ApiPublicDemosIdRoute = ApiPublicDemosIdRouteImport.update({
   id: '/api/public/demos/$id',
   path: '/api/public/demos/$id',
@@ -198,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/band/switch': typeof ApiPublicBandSwitchRoute
   '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
   '/api/public/ledger/$id': typeof ApiPublicLedgerIdRoute
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/band/switch': typeof ApiPublicBandSwitchRoute
   '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
   '/api/public/ledger/$id': typeof ApiPublicLedgerIdRoute
@@ -259,6 +267,7 @@ export interface FileRoutesById {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/band/switch': typeof ApiPublicBandSwitchRoute
   '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
   '/api/public/ledger/$id': typeof ApiPublicLedgerIdRoute
@@ -291,6 +300,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/band/join'
     | '/api/public/band/leave'
+    | '/api/public/band/switch'
     | '/api/public/demos/$id'
     | '/api/public/events/$id'
     | '/api/public/ledger/$id'
@@ -321,6 +331,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/band/join'
     | '/api/public/band/leave'
+    | '/api/public/band/switch'
     | '/api/public/demos/$id'
     | '/api/public/events/$id'
     | '/api/public/ledger/$id'
@@ -351,6 +362,7 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/band/join'
     | '/api/public/band/leave'
+    | '/api/public/band/switch'
     | '/api/public/demos/$id'
     | '/api/public/events/$id'
     | '/api/public/ledger/$id'
@@ -506,6 +518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBandLeaveRouteImport
       parentRoute: typeof ApiPublicBandRoute
     }
+    '/api/public/band/switch': {
+      id: '/api/public/band/switch'
+      path: '/switch'
+      fullPath: '/api/public/band/switch'
+      preLoaderRoute: typeof ApiPublicBandSwitchRouteImport
+      parentRoute: typeof ApiPublicBandRoute
+    }
     '/api/public/demos/$id': {
       id: '/api/public/demos/$id'
       path: '/api/public/demos/$id'
@@ -589,11 +608,13 @@ declare module '@tanstack/react-router' {
 interface ApiPublicBandRouteChildren {
   ApiPublicBandJoinRoute: typeof ApiPublicBandJoinRoute
   ApiPublicBandLeaveRoute: typeof ApiPublicBandLeaveRoute
+  ApiPublicBandSwitchRoute: typeof ApiPublicBandSwitchRoute
 }
 
 const ApiPublicBandRouteChildren: ApiPublicBandRouteChildren = {
   ApiPublicBandJoinRoute: ApiPublicBandJoinRoute,
   ApiPublicBandLeaveRoute: ApiPublicBandLeaveRoute,
+  ApiPublicBandSwitchRoute: ApiPublicBandSwitchRoute,
 }
 
 const ApiPublicBandRouteWithChildren = ApiPublicBandRoute._addFileChildren(

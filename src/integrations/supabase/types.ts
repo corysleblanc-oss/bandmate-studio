@@ -145,6 +145,7 @@ export type Database = {
           remind_same_day: boolean
           remind_same_day_minutes: number
           remind_shows: boolean
+          selected_at: string
           user_id: string
         }
         ComputedFields: never
@@ -158,6 +159,7 @@ export type Database = {
           remind_same_day?: boolean
           remind_same_day_minutes?: number
           remind_shows?: boolean
+          selected_at?: string
           user_id: string
         }
         Update: {
@@ -170,6 +172,7 @@ export type Database = {
           remind_same_day?: boolean
           remind_same_day_minutes?: number
           remind_shows?: boolean
+          selected_at?: string
           user_id?: string
         }
         Relationships: [

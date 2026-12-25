@@ -1,4 +1,4 @@
-import { Redirect } from "expo-router";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -10,21 +10,28 @@ import { ApiError, createBand, joinBand } from "@/lib/api.gen";
 import { useBand } from "@/lib/band";
 import { forgetInvite, pendingInvite } from "@/lib/invite-link";
 import { readable } from "@/lib/layout";
+import { songsStore } from "@/lib/songs-store";
 import { signOut } from "@/lib/supabase-auth";
 import { display } from "@/lib/theme";
 
 export default function JoinScreen() {
   const insets = useSafeAreaInsets();
-  const { status, refresh } = useBand();
+  const { status, refresh, bands, members } = useBand();
+  // Someone who already has a band comes here from the Band tab to add another.
+  const another = useLocalSearchParams<{ another?: string }>().another === "1";
   const [mode, setMode] = useState<"join" | "create">("join");
-  const [name, setName] = useState("");
-  const [code, setCode] = useState(pendingInvite);
+  const [name, setName] = useState(() => members.find((m) => m.isMe)?.displayName ?? "");
+  const [code, setCode] = useState(() => {
+    const invite = pendingInvite();
+    return bands.some((b) => b.inviteCode === invite) ? "" : invite;
+  });
   const [bandName, setBandName] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
 
   if (status === "signed-out") return <Redirect href="/sign-in" />;
-  if (status === "ready") return <Redirect href="/" />;
+  if (status === "ready" && !another) return <Redirect href="/" />;
+  const leave = () => (router.canGoBack() ? router.back() : router.replace("/"));
 
   const submit = async () => {
     if (!name.trim()) return setProblem("Add the name your bandmates know you by.");
@@ -36,7 +43,10 @@ export default function JoinScreen() {
       if (mode === "join") await joinBand({ code: code.replace(/\s+/g, ""), displayName: name });
       else await createBand({ name: bandName, displayName: name });
       forgetInvite();
+      songsStore.reset();
       await refresh();
+      // Back to the tabs already open underneath, now showing the new band.
+      if (another) leave();
     } catch (error) {
       setProblem(
         error instanceof ApiError && error.status === 404
@@ -60,7 +70,7 @@ export default function JoinScreen() {
           className="text-foreground"
           style={{ fontFamily: display, fontSize: 44, lineHeight: 52 }}
         >
-          FIND YOUR BAND
+          {another ? "ADD A BAND" : "FIND YOUR BAND"}
         </Text>
         <View className="mt-group gap-item">
           <SegmentedControl
@@ -91,9 +101,15 @@ export default function JoinScreen() {
           <Button className="mt-stack min-h-[52px]" onPress={submit} disabled={busy}>
             {busy ? "One moment…" : mode === "join" ? "Join band" : "Start band"}
           </Button>
-          <Button variant="ghost" onPress={() => void signOut()}>
-            Sign out
-          </Button>
+          {another ? (
+            <Button variant="ghost" onPress={leave}>
+              Cancel
+            </Button>
+          ) : (
+            <Button variant="ghost" onPress={() => void signOut()}>
+              Sign out
+            </Button>
+          )}
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

@@ -132,6 +132,12 @@ export async function sendDueReminder(input: { eventId: string; userId: string; 
   }
 
   const text = reminderText(event.data, input.moment);
+  // Someone in several bands needs to see whose practice or show this is.
+  const mine = await db.from("band_members").select("band_id", { count: "exact", head: true }).eq("user_id", input.userId);
+  if ((mine.count ?? 0) > 1) {
+    const band = await db.from("bands").select("name").eq("id", event.data.band_id).maybeSingle();
+    if (band.data) text.body = `${band.data.name}: ${text.body}`;
+  }
   const note = { ...text, url: "/", tag: `${input.eventId}:${input.moment}` };
   const results = await Promise.all(devices.data.map((device) => sendPush(device, note)));
   const gone = devices.data.filter((_, i) => results[i] === "gone").map((d) => d.id);

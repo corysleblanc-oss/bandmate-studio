@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod/v4";
 
-import { apiGet, apiHandlers, apiPost } from "@/lib/api-route";
+import { apiError, apiGet, apiHandlers, apiPost } from "@/lib/api-route";
 
 const Band = z.object({ id: z.uuid(), name: z.string(), inviteCode: z.string() });
 const Member = z.object({ userId: z.uuid(), displayName: z.string(), isMe: z.boolean() });
@@ -11,19 +11,28 @@ export const Route = createFileRoute("/api/public/band")({
     handlers: apiHandlers(
       apiGet({
         name: "getBand",
-        output: z.object({ band: Band.nullable(), members: z.array(Member), myUserId: z.uuid() }),
+        // `band` is the one open now; `bands` is every band the caller belongs to.
+        output: z.object({ band: Band.nullable(), bands: z.array(Band), members: z.array(Member), myUserId: z.uuid() }),
         handler: async ({ supabase, userId }) => {
           const mine = await supabase
             .from("band_members")
             .select("band_id")
             .eq("user_id", userId)
-            .order("joined_at", { ascending: false })
-            .limit(1);
+            .order("selected_at", { ascending: false })
+            .order("joined_at", { ascending: false });
           if (mine.error) throw mine.error;
           const bandId = mine.data[0]?.band_id;
-          if (!bandId) return { band: null, members: [], myUserId: userId };
-          const band = await supabase.from("bands").select("id, name, invite_code").eq("id", bandId).single();
-          if (band.error) throw band.error;
+          if (!bandId) return { band: null, bands: [], members: [], myUserId: userId };
+          const all = await supabase
+            .from("bands")
+            .select("id, name, invite_code")
+            .in("id", mine.data.map((m) => m.band_id))
+            .order("name")
+            .order("id");
+          if (all.error) throw all.error;
+          const bands = all.data.map((b) => ({ id: b.id, name: b.name, inviteCode: b.invite_code }));
+          const band = bands.find((b) => b.id === bandId);
+          if (!band) throw apiError(404, "Band not found");
           const members = await supabase
             .from("band_members")
             .select("user_id, display_name, joined_at")
@@ -31,7 +40,8 @@ export const Route = createFileRoute("/api/public/band")({
             .order("joined_at", { ascending: true });
           if (members.error) throw members.error;
           return {
-            band: { id: band.data.id, name: band.data.name, inviteCode: band.data.invite_code },
+            band,
+            bands,
             members: members.data.map((m) => ({
               userId: m.user_id,
               displayName: m.display_name,

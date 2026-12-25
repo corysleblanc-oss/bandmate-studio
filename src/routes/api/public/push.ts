@@ -62,9 +62,9 @@ export const Route = createFileRoute("/api/public/push")({
             url: "/",
             tag: "reminders-on",
           });
-          const band = await supabase.from("band_members").select("band_id").eq("user_id", userId).order("joined_at", { ascending: false }).limit(1);
-          const bandId = band.data?.[0]?.band_id;
-          if (bandId) await lineUpReminders({ bandId, userId });
+          // Reminders cover every band the member is in, not only the one open now.
+          const mine = await supabase.from("band_members").select("band_id").eq("user_id", userId);
+          await Promise.all((mine.data ?? []).map((m) => lineUpReminders({ bandId: m.band_id, userId })));
           return { delivered: result === "sent" };
         },
       }),

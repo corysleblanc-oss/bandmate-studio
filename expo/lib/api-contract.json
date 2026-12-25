@@ -849,6 +849,31 @@
               }
             ]
           },
+          "bands": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "inviteCode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "inviteCode"
+              ],
+              "additionalProperties": false
+            }
+          },
           "members": {
             "type": "array",
             "items": {
@@ -882,6 +907,7 @@
         },
         "required": [
           "band",
+          "bands",
           "members",
           "myUserId"
         ],
@@ -2436,6 +2462,43 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "switchBand",
+      "method": "POST",
+      "path": "/api/public/band/switch",
+      "file": "src/routes/api/public/band.switch.ts",
+      "summary": "Opens another band the caller already belongs to.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bandId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "bandId"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "bandId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "bandId"
+        ],
+        "additionalProperties": false
+      }
     }
   ],
   "sources": {
@@ -2444,9 +2507,9 @@
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
     "src/lib/api-schemas/band.ts": "sha256:629921425ef36e756c1e60596d5b1f5dc0aa2aebfb54dd1188bbd226fbd82a04",
-    "src/lib/band.server.ts": "sha256:63098ec52e6301e9ef1783271a0f7f4e315e86513dfb6ad03f2701aa152895e4",
+    "src/lib/band.server.ts": "sha256:d71156a0bafd3a87eb35721f5258d27cd16c8c68062095812b60ad1203f843b6",
     "src/lib/ledger.server.ts": "sha256:85ef3d5c6a0a6eddf9c839b21501cc20f2d545f07da54ab4a5dd1a1ac867127b",
-    "src/lib/push-reminders.server.ts": "sha256:35be7c5d0a2d1dd12ddf5afb9831b6b261d8ecb57b9f323f74ef53ff83c0d494",
+    "src/lib/push-reminders.server.ts": "sha256:73bba0be5e29ec34e364e95d7ee84cac46422acd908080b7d12551dbf0db926e",
     "src/lib/reminder-times.ts": "sha256:befc1c0586bc8857a1c70ed2d56f5638f8dde4ced6bc54602e7d1103f649366f",
     "src/lib/songs.server.ts": "sha256:a72a41f14fed9fbe38bfad47388991a7a20b0981fc2bf6bed2024ea9b2d1d634",
     "src/lib/splits.server.ts": "sha256:20002ad019f7678d8e1301325ca34a168949e263e1a902e67c1bb621fc83067e",
@@ -2457,7 +2520,8 @@
     "src/routes/api/public/availability.ts": "sha256:716de85cb6d0b5a1af4189d1eebeff87401866f5a0e62979a83fb2f9d28327fa",
     "src/routes/api/public/band.join.ts": "sha256:4925edbe7317f77f85337ef545368ff5b889117a94911aa711775c8f5bdc1d9d",
     "src/routes/api/public/band.leave.ts": "sha256:7dd0b7311a4c5423b960b1a659408dc544425efa83235adce7309adba3b326eb",
-    "src/routes/api/public/band.ts": "sha256:0f71ecc0007b1d774973413b10af18fba0dcc5994a392c4af8b41a8106f06102",
+    "src/routes/api/public/band.switch.ts": "sha256:e7eee0cc12f440b5487a642f8a8778e4ce03154f44b7896abd96632dc066d8ae",
+    "src/routes/api/public/band.ts": "sha256:28dac403f8a0926937124f607cb6f74ab8396757058761126e8f51c247ae5622",
     "src/routes/api/public/calendar.ts": "sha256:422344404dd5d82b9a090d733d9fe143c025c2e111045076709cb868f3a1713c",
     "src/routes/api/public/demos.$id.ts": "sha256:198875de532ccee23e41a8d56319dde5b966b895e509e0a93a6c7c6ea59d749b",
     "src/routes/api/public/events.$id.ts": "sha256:c0693e2f944977ab3c3b342a03f69241e789807da8a4f339d6cc8944c920acfb",
@@ -2468,12 +2532,12 @@
     "src/routes/api/public/media.ts": "sha256:3b255de445224454aa57cd46224a6ace2f528f198111968d6dba7ad36e7845a0",
     "src/routes/api/public/notes.$id.ts": "sha256:344348eeef8b4397ceae9ec15b6ef95fa188239ac0de86c6629941c68d0dfa7c",
     "src/routes/api/public/notes.ts": "sha256:104668d32f6107ec7d4159df173834b74ceaf52e1d88a6f32e64d0de7a039ee1",
-    "src/routes/api/public/push.ts": "sha256:0b6d6d9c5aba4650dc044a3f969898d366f14a7682d9afea49f6584c204b36fa",
+    "src/routes/api/public/push.ts": "sha256:e2392497fce1138b258844d625b1c395ba5269e92dbece89019f41fa6f18c6ff",
     "src/routes/api/public/reminders.ts": "sha256:11402f09471a8516c2834f122899d574f14a90b33a3ce7ec69f7964b687739b7",
-    "src/routes/api/public/songs.$id.click.ts": "sha256:69af28b02248b4e2212375efbddff6a683b9a2823009a5e360bbaeb1987c6dbb",
+    "src/routes/api/public/songs.$id.click.ts": "sha256:7c90467bbd23e4d37f88851cbb274adcd22ef94544da41717bebb129e7dbdee8",
     "src/routes/api/public/songs.$id.demos.ts": "sha256:1f0625fd35c2ce75713b393ef81236bc560370c580cb6b4e30a615c208c2b967",
     "src/routes/api/public/songs.$id.split.ts": "sha256:53c3bf9864ad45ceb4164add4ce6664d5ae579837832bb9cff372e08331c40db",
-    "src/routes/api/public/songs.$id.ts": "sha256:861f619cf37a8a592dcaee4528ca744257290c303f49071bdb17bb0a1dc89401",
+    "src/routes/api/public/songs.$id.ts": "sha256:57f5d8102ac81ecf0051cec7ece9113c7da69949c233b0e2af67b58ad8b35a90",
     "src/routes/api/public/songs.ts": "sha256:b2b0453a854ae938fb4a5739d6f4877fb6dfefdc1d962e431cbed99655375c12",
     "src/routes/api/public/splits.callback.ts": "sha256:9d03fec815f7d5b94721e818ad5c397dc678aa0421874d81f906eed0035c0f5d",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
