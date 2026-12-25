@@ -61,7 +61,9 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
-  const [fontsReady] = useFonts({ BigShouldersDisplay_800ExtraBold });
+  // A font that fails to arrive must not keep the app blank: carry on with the system font.
+  const [fontsLoaded, fontsFailed] = useFonts({ BigShouldersDisplay_800ExtraBold });
+  const fontsReady = fontsLoaded || fontsFailed !== null;
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.

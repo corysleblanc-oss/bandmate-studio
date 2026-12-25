@@ -2,7 +2,7 @@
 // store app (iPhone owners above all) can open the site and add BandBase to their Home Screen.
 // Run with `bun run export:phone-web` after any change under expo/, before publishing.
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -16,6 +16,23 @@ const built = spawnSync("bunx", ["expo", "export", "--platform", "web", "--outpu
   env: { ...process.env, CI: "1", EXPO_PUBLIC_LOVABLE_API_URL: "/", EXPO_PUBLIC_LOVABLE_BUILD_KIND: "" },
 });
 if (built.status !== 0) throw new Error("The phone app's browser build failed.");
+
+// Publishing leaves out every folder named node_modules, and the export keeps package fonts and icons under
+// assets/node_modules. Rename it and point the bundles at the new name, or the published app waits forever on a font.
+const PACKAGE_ASSETS = "assets/node_modules";
+const PUBLISHED_ASSETS = "assets/packages";
+if (existsSync(join(out, PACKAGE_ASSETS))) renameSync(join(out, PACKAGE_ASSETS), join(out, PUBLISHED_ASSETS));
+const repoint = (dir: string) => {
+  for (const name of readdirSync(dir)) {
+    const file = join(dir, name);
+    if (statSync(file).isDirectory()) repoint(file);
+    else if (/\.(js|css|html|json)$/.test(name)) {
+      const text = readFileSync(file, "utf8");
+      if (text.includes(PACKAGE_ASSETS)) writeFileSync(file, text.replaceAll(PACKAGE_ASSETS, PUBLISHED_ASSETS));
+    }
+  }
+};
+repoint(out);
 
 // Both folders hold only this build's files; the website's own bundles go to dist/, not public/.
 for (const folder of ["_expo", "assets"]) {
