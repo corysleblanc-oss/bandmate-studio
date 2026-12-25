@@ -2537,7 +2537,7 @@
     "src/routes/api/public/songs.$id.click.ts": "sha256:7c90467bbd23e4d37f88851cbb274adcd22ef94544da41717bebb129e7dbdee8",
     "src/routes/api/public/songs.$id.demos.ts": "sha256:1f0625fd35c2ce75713b393ef81236bc560370c580cb6b4e30a615c208c2b967",
     "src/routes/api/public/songs.$id.split.ts": "sha256:53c3bf9864ad45ceb4164add4ce6664d5ae579837832bb9cff372e08331c40db",
-    "src/routes/api/public/songs.$id.ts": "sha256:57f5d8102ac81ecf0051cec7ece9113c7da69949c233b0e2af67b58ad8b35a90",
+    "src/routes/api/public/songs.$id.ts": "sha256:b80d98578f554215f6541188fa4f6a0595e99e3ab41c36d123176580986de18c",
     "src/routes/api/public/songs.ts": "sha256:b2b0453a854ae938fb4a5739d6f4877fb6dfefdc1d962e431cbed99655375c12",
     "src/routes/api/public/splits.callback.ts": "sha256:9d03fec815f7d5b94721e818ad5c397dc678aa0421874d81f906eed0035c0f5d",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
