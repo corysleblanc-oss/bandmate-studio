@@ -22,6 +22,7 @@ import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { BandProvider } from "../lib/band";
+import { HomeScreenSetup } from "../components/HomeScreenSetup";
 import { RemindersSync } from "../lib/reminders-sync";
 import { palette } from "../lib/theme";
 
@@ -120,6 +121,7 @@ export default function RootLayout() {
                         <Stack.Screen name="money" options={{ headerShown: true, title: "Money" }} />
                         <Stack.Screen name="money-add" options={{ headerShown: true, title: "Add money" }} />
                       </Stack>
+                      <HomeScreenSetup />
                     </BandProvider>
                   </LovableApiGate>
                 </ExpandHost>
