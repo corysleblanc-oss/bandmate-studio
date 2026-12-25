@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { HeaderActions } from "@/components/native";
 import { SongDemos } from "@/components/SongDemos";
 import { SongPlayer } from "@/components/SongPlayer";
+import { SongStems } from "@/components/SongStems";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { deleteSong } from "@/lib/api.gen";
@@ -184,6 +185,12 @@ export default function SongScreen() {
         </Section>
       ) : null}
 
+      {song.url ? (
+        <Section title="Separate tracks">
+          <SongStems songId={song.id} clickUrl={song.clickUrl} durationSeconds={song.durationSeconds} />
+        </Section>
+      ) : null}
+
       {song.notes ? (
         <Section title="Arrangement notes">
           <Text selectable className="text-[17px] leading-[24px] text-foreground">
@@ -240,6 +247,13 @@ export default function SongScreen() {
               ))
             )}
           </Section>
+          {canDecode ? (
+            <View className="mt-group items-start gap-stack">
+              <Button variant="tinted" onPress={() => void analyze()} disabled={Boolean(stage)}>
+                {stage ? stageText(stage) : "Check key and tempo again"}
+              </Button>
+            </View>
+          ) : null}
         </>
       ) : null}
     </ScrollView>

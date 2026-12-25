@@ -292,6 +292,52 @@ export type Database = {
           },
         ]
       }
+      song_splits: {
+        Row: {
+          band_id: string
+          created_at: string
+          finished_at: string | null
+          id: string
+          song_id: string | null
+          started_by: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          band_id: string
+          created_at?: string
+          finished_at?: string | null
+          id?: string
+          song_id?: string | null
+          started_by: string
+          status?: string
+        }
+        Update: {
+          band_id?: string
+          created_at?: string
+          finished_at?: string | null
+          id?: string
+          song_id?: string | null
+          started_by?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "song_splits_band_id_fkey"
+            columns: ["band_id"]
+            isOneToOne: false
+            referencedRelation: "bands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "song_splits_song_id_fkey"
+            columns: ["song_id"]
+            isOneToOne: false
+            referencedRelation: "songs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       songs: {
         Row: {
           analyzed_at: string | null
@@ -308,6 +354,10 @@ export type Database = {
           lyrics: string | null
           mime: string
           song_key: string | null
+          stem_error: string | null
+          stem_job_id: string | null
+          stem_status: string
+          stems_ready_at: string | null
           tempo_map: NonNullable<Json>
           time_signature: string | null
           title: string
@@ -330,6 +380,10 @@ export type Database = {
           lyrics?: string | null
           mime: string
           song_key?: string | null
+          stem_error?: string | null
+          stem_job_id?: string | null
+          stem_status?: string
+          stems_ready_at?: string | null
           tempo_map?: NonNullable<Json>
           time_signature?: string | null
           title: string
@@ -351,6 +405,10 @@ export type Database = {
           lyrics?: string | null
           mime?: string
           song_key?: string | null
+          stem_error?: string | null
+          stem_job_id?: string | null
+          stem_status?: string
+          stems_ready_at?: string | null
           tempo_map?: NonNullable<Json>
           time_signature?: string | null
           title?: string
@@ -380,6 +438,16 @@ export type Database = {
         Args: { code: string; member_name: string }
         Returns: string
       }
+      split_allowance: {
+        Args: { _band: string }
+        Returns: {
+          all_limit: number
+          all_used: number
+          band_limit: number
+          band_used: number
+        }[]
+      }
+      start_song_split: { Args: { _song: string }; Returns: Json }
       user_band_ids: { Args: Record<PropertyKey, never>; Returns: string[] }
     }
     Enums: {

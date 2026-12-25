@@ -5,6 +5,7 @@ import { KeyChange, Song, TempoPoint, TimeSignature } from "@/lib/api-schemas/ba
 import { apiDelete, apiError, apiHandlers, apiPatch, apiPut, withoutUndefined } from "@/lib/api-route";
 import { BUCKET } from "@/lib/band.server";
 import { SONG_COLUMNS, toSongs } from "@/lib/songs.server";
+import { stemPath, STEMS } from "@/lib/splits.server";
 
 export const Route = createFileRoute("/api/public/songs/$id")({
   server: {
@@ -85,11 +86,17 @@ export const Route = createFileRoute("/api/public/songs/$id")({
         input: z.object({ id: z.uuid() }),
         output: z.object({ ok: z.boolean() }),
         handler: async ({ input, supabase }) => {
-          const current = await supabase.from("songs").select("file_path, click_path").eq("id", input.id).single();
+          const current = await supabase
+            .from("songs")
+            .select("band_id, file_path, click_path, stem_job_id")
+            .eq("id", input.id)
+            .single();
           if (current.error) throw current.error;
           const demos = await supabase.from("song_demos").select("file_path").eq("song_id", input.id).limit(1000);
           if (demos.error) throw demos.error;
-          const paths = [current.data.file_path, current.data.click_path, ...demos.data.map((d) => d.file_path)].filter(
+          const { band_id: bandId, stem_job_id: jobId } = current.data;
+          const stems = jobId ? STEMS.map((stem) => stemPath(bandId, input.id, jobId, stem)) : [];
+          const paths = [current.data.file_path, current.data.click_path, ...demos.data.map((d) => d.file_path), ...stems].filter(
             (p): p is string => Boolean(p),
           );
           const removed = await supabase.storage.from(BUCKET).remove(paths);

@@ -258,6 +258,26 @@ export function getReminders(input: GetRemindersInput): Promise<GetRemindersOutp
   return api.get<GetRemindersOutput>(`/api/public/reminders` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface GetSongSplitInput {
+  id: string;
+}
+export interface GetSongSplitOutput {
+  status: string;
+  message: string | null;
+  tracks: {
+    name: string;
+    url: string | null;
+  }[];
+  splitsLeft: number;
+  splitsLimit: number;
+  blocked: string | null;
+}
+/** Where a song's split into separate tracks stands, and how many splits the band has left this month. */
+export function getSongSplit(input: GetSongSplitInput): Promise<GetSongSplitOutput> {
+  const { id, ...rest } = input;
+  return api.get<GetSongSplitOutput>(`/api/public/songs/${encodeURIComponent(String(id))}/split` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface JoinBandInput {
   code: string;
   displayName: string;
@@ -461,4 +481,24 @@ export interface SetReminderSettingsOutput {
 }
 export function setReminderSettings(input: SetReminderSettingsInput = {}): Promise<SetReminderSettingsOutput> {
   return api.put<SetReminderSettingsOutput>(`/api/public/reminders`, input);
+}
+
+export interface StartSongSplitInput {
+  id: string;
+}
+export interface StartSongSplitOutput {
+  status: string;
+  message: string | null;
+  tracks: {
+    name: string;
+    url: string | null;
+  }[];
+  splitsLeft: number;
+  splitsLimit: number;
+  blocked: string | null;
+}
+/** Sends a song to the splitter. The tracks arrive a few minutes later; read them with getSongSplit. */
+export function startSongSplit(input: StartSongSplitInput): Promise<StartSongSplitOutput> {
+  const { id, ...rest } = input;
+  return api.post<StartSongSplitOutput>(`/api/public/songs/${encodeURIComponent(String(id))}/split`, rest);
 }

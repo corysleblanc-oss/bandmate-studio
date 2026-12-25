@@ -36,6 +36,13 @@
       "when": 1798205612315,
       "tag": "0004_song_cards_and_demos",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798207438327,
+      "tag": "0005_song_track_splits",
+      "breakpoints": true
     }
   ]
 }

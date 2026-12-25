@@ -27,8 +27,10 @@ import { Route as ApiPublicEventsIdRouteImport } from './routes/api/public/event
 import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media.$id'
 import { Route as ApiPublicNotesIdRouteImport } from './routes/api/public/notes.$id'
 import { Route as ApiPublicSongsIdRouteImport } from './routes/api/public/songs.$id'
+import { Route as ApiPublicSplitsCallbackRouteImport } from './routes/api/public/splits.callback'
 import { Route as ApiPublicSongsIdClickRouteImport } from './routes/api/public/songs.$id.click'
 import { Route as ApiPublicSongsIdDemosRouteImport } from './routes/api/public/songs.$id.demos'
+import { Route as ApiPublicSongsIdSplitRouteImport } from './routes/api/public/songs.$id.split'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -120,6 +122,11 @@ const ApiPublicSongsIdRoute = ApiPublicSongsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => ApiPublicSongsRoute,
 } as any)
+const ApiPublicSplitsCallbackRoute = ApiPublicSplitsCallbackRouteImport.update({
+  id: '/api/public/splits/callback',
+  path: '/api/public/splits/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSongsIdClickRoute = ApiPublicSongsIdClickRouteImport.update({
   id: '/click',
   path: '/click',
@@ -128,6 +135,11 @@ const ApiPublicSongsIdClickRoute = ApiPublicSongsIdClickRouteImport.update({
 const ApiPublicSongsIdDemosRoute = ApiPublicSongsIdDemosRouteImport.update({
   id: '/demos',
   path: '/demos',
+  getParentRoute: () => ApiPublicSongsIdRoute,
+} as any)
+const ApiPublicSongsIdSplitRoute = ApiPublicSongsIdSplitRouteImport.update({
+  id: '/split',
+  path: '/split',
   getParentRoute: () => ApiPublicSongsIdRoute,
 } as any)
 
@@ -150,8 +162,10 @@ export interface FileRoutesByFullPath {
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
+  '/api/public/splits/callback': typeof ApiPublicSplitsCallbackRoute
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
   '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
+  '/api/public/songs/$id/split': typeof ApiPublicSongsIdSplitRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -172,8 +186,10 @@ export interface FileRoutesByTo {
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
+  '/api/public/splits/callback': typeof ApiPublicSplitsCallbackRoute
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
   '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
+  '/api/public/songs/$id/split': typeof ApiPublicSongsIdSplitRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -195,8 +211,10 @@ export interface FileRoutesById {
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
+  '/api/public/splits/callback': typeof ApiPublicSplitsCallbackRoute
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
   '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
+  '/api/public/songs/$id/split': typeof ApiPublicSongsIdSplitRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -219,8 +237,10 @@ export interface FileRouteTypes {
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
+    | '/api/public/splits/callback'
     | '/api/public/songs/$id/click'
     | '/api/public/songs/$id/demos'
+    | '/api/public/songs/$id/split'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -241,8 +261,10 @@ export interface FileRouteTypes {
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
+    | '/api/public/splits/callback'
     | '/api/public/songs/$id/click'
     | '/api/public/songs/$id/demos'
+    | '/api/public/songs/$id/split'
   id:
     | '__root__'
     | '/'
@@ -263,8 +285,10 @@ export interface FileRouteTypes {
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
+    | '/api/public/splits/callback'
     | '/api/public/songs/$id/click'
     | '/api/public/songs/$id/demos'
+    | '/api/public/songs/$id/split'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -280,6 +304,7 @@ export interface RootRouteChildren {
   ApiPublicSongsRoute: typeof ApiPublicSongsRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicDemosIdRoute: typeof ApiPublicDemosIdRoute
+  ApiPublicSplitsCallbackRoute: typeof ApiPublicSplitsCallbackRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -410,6 +435,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicSongsIdRouteImport
       parentRoute: typeof ApiPublicSongsRoute
     }
+    '/api/public/splits/callback': {
+      id: '/api/public/splits/callback'
+      path: '/api/public/splits/callback'
+      fullPath: '/api/public/splits/callback'
+      preLoaderRoute: typeof ApiPublicSplitsCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/songs/$id/click': {
       id: '/api/public/songs/$id/click'
       path: '/click'
@@ -422,6 +454,13 @@ declare module '@tanstack/react-router' {
       path: '/demos'
       fullPath: '/api/public/songs/$id/demos'
       preLoaderRoute: typeof ApiPublicSongsIdDemosRouteImport
+      parentRoute: typeof ApiPublicSongsIdRoute
+    }
+    '/api/public/songs/$id/split': {
+      id: '/api/public/songs/$id/split'
+      path: '/split'
+      fullPath: '/api/public/songs/$id/split'
+      preLoaderRoute: typeof ApiPublicSongsIdSplitRouteImport
       parentRoute: typeof ApiPublicSongsIdRoute
     }
   }
@@ -480,11 +519,13 @@ const ApiPublicNotesRouteWithChildren = ApiPublicNotesRoute._addFileChildren(
 interface ApiPublicSongsIdRouteChildren {
   ApiPublicSongsIdClickRoute: typeof ApiPublicSongsIdClickRoute
   ApiPublicSongsIdDemosRoute: typeof ApiPublicSongsIdDemosRoute
+  ApiPublicSongsIdSplitRoute: typeof ApiPublicSongsIdSplitRoute
 }
 
 const ApiPublicSongsIdRouteChildren: ApiPublicSongsIdRouteChildren = {
   ApiPublicSongsIdClickRoute: ApiPublicSongsIdClickRoute,
   ApiPublicSongsIdDemosRoute: ApiPublicSongsIdDemosRoute,
+  ApiPublicSongsIdSplitRoute: ApiPublicSongsIdSplitRoute,
 }
 
 const ApiPublicSongsIdRouteWithChildren =
@@ -515,6 +556,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicSongsRoute: ApiPublicSongsRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicDemosIdRoute: ApiPublicDemosIdRoute,
+  ApiPublicSplitsCallbackRoute: ApiPublicSplitsCallbackRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -36,3 +36,4 @@ use the editor.
 - Files (songs, click tracks, media) go straight from the phone to private storage through signed upload links the API hands out, under `<band id>/...`. Why: API bodies are capped at 1 MB and storage rules key on the band folder.
 - Song analysis (key, tempo, click track) runs on the device in `expo/lib/analysis/`, pure TypeScript with `bun test` coverage. Why: no paid audio service.
 - `react-native-audio-api` is imported only through `expo/lib/sound.ts`. Why: a build without it must not crash at launch.
+- Track splitting runs outside the app in `modal/bandbase_splitter.py` (Demucs on the owner's Modal account). The backend starts it with signed storage links and learns the result at `/api/public/splits/callback`, signed with `BANDBASE_SPLIT_SECRET`; split limits are enforced in the database function `start_song_split`. Why: no GPU on the backend, and limits must hold whoever calls.

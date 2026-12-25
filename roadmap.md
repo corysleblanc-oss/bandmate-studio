@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Split uploaded songs into 5 tracks (vocals, bass, drums, guitar, other) with a free Modal + Demucs worker, MP3 output, 15 splits per band per month and 100 overall. Waits on the owner: their Modal account and its secret key.
+- [ ] 5-track splitter: built and checked with a stand-in splitter. Waits on the owner: save the shared phrase in Modal (secret `bandbase-splitter`, key `BANDBASE_SPLIT_SECRET`), deploy `modal/bandbase_splitter.py`, and send the web address Modal prints so it can be saved as `MODAL_SPLIT_URL`. A real split on Modal has not been run yet.
 - [ ] Band bank balance: a manual ledger where members log income and expenses. Waits on the owner saying to build it.
 - [ ] Installable web version for iPhone (Add to Home Screen) with web push reminders, sharing the same data. Waits on the owner saying to build it.
 - [ ] Custom "confirm your email" message. Waits on the owner asking for it.

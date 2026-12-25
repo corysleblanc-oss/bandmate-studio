@@ -49,3 +49,16 @@ export const MediaItem = z.object({
   createdAt: Timestamp,
   addedBy: z.string(),
 });
+
+export const SongSplit = z.object({
+  // One of none, queued, splitting, ready, failed.
+  status: z.string(),
+  // Why the last split failed, in words for the band; null otherwise.
+  message: z.string().nullable(),
+  // vocals, bass, drums, guitar, other once the split is ready; empty before.
+  tracks: z.array(z.object({ name: z.string(), url: z.string().nullable() })),
+  splitsLeft: z.number(),
+  splitsLimit: z.number(),
+  // Why a split can't be started right now, in words for the band; null when it can.
+  blocked: z.string().nullable(),
+});

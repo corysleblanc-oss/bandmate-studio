@@ -78,6 +78,44 @@ describe("key detection", () => {
     expect(result.keyChanges[0]!.key).toBe("F# major");
     expect(Math.abs(result.keyChanges[0]!.atSeconds - 64)).toBeLessThanOrEqual(8);
   });
+
+  test("a song in A that sits on its E chord for a while stays in A", async () => {
+    const A = [57, 61, 64];
+    const D = [62, 66, 69];
+    const E = [64, 68, 71];
+    const verse = chords([A, D, E, A], 48);
+    // The chorus leans on E but still plays D, the note A major has and E major does not.
+    const chorus = chords([E, E, A, E, E, D], 48);
+    const song = new Float32Array(verse.length * 2 + chorus.length * 2);
+    song.set(verse);
+    song.set(chorus, verse.length);
+    song.set(verse, verse.length + chorus.length);
+    song.set(chorus, verse.length * 2 + chorus.length);
+    const result = await detectKey(song, RATE);
+    expect(result.key).toBe("A major");
+    expect(result.keyChanges).toEqual([]);
+  });
+
+  test("still reports a real move up a fifth", async () => {
+    const first = chords(majorProgression(60), 64);
+    const second = chords(majorProgression(67), 64);
+    const song = new Float32Array(first.length + second.length);
+    song.set(first);
+    song.set(second, first.length);
+    const result = await detectKey(song, RATE);
+    expect(result.key).toBe("C major");
+    expect(result.keyChanges.map((c) => c.key)).toEqual(["G major"]);
+  });
+
+  test("a verse in A minor and a chorus in C major is one key", async () => {
+    const first = chords(minorProgression(57), 64);
+    const second = chords(majorProgression(60), 64);
+    const song = new Float32Array(first.length + second.length);
+    song.set(first);
+    song.set(second, first.length);
+    const result = await detectKey(song, RATE);
+    expect(result.keyChanges).toEqual([]);
+  });
 });
 
 describe("tempo detection", () => {
