@@ -50,6 +50,8 @@ export default function AddMoneyScreen() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : "height"} className="bg-background">
       <ScrollView
         keyboardShouldPersistTaps="handled"
+        // The number pad has no Done key, so dragging the form puts the keyboard away to reach the save button.
+        keyboardDismissMode={Platform.OS === "ios" ? "interactive" : "on-drag"}
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 32, gap: 32 }, readable]}
       >
@@ -85,7 +87,7 @@ export default function AddMoneyScreen() {
                   <Pressable
                     key={name}
                     accessibilityRole="radio"
-                    accessibilityState={{ selected }}
+                    aria-checked={selected}
                     onPress={() => {
                       tick();
                       setCategory(name);

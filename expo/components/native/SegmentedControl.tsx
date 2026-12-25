@@ -22,7 +22,7 @@ export function SegmentedControl<T extends string>({
           <Pressable
             key={o.value}
             accessibilityRole="tab"
-            accessibilityState={{ selected }}
+            aria-selected={selected}
             onPress={() => onChange(o.value)}
             // react-native-web ignores hitSlop: the press area is at least 44 px tall and the negative margin keeps the track its own height.
             style={{ minHeight: 44, marginVertical: -9, paddingVertical: 9 }}
