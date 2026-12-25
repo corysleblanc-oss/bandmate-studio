@@ -10,6 +10,8 @@ import { ApiError, getSongSplit, startSongSplit, type GetSongSplitOutput } from 
 import { impact } from "@/lib/haptics";
 import { clock } from "@/lib/song-work";
 import { symbolProps } from "@/lib/symbols";
+import { createSyncedTracks } from "@/lib/synced-tracks";
+import { useSyncedTracks } from "@/lib/use-synced-tracks";
 import { useThemeColors } from "@/lib/theme";
 
 type Split = GetSongSplitOutput;
@@ -92,7 +94,8 @@ export function SongStems({ songId, clickUrl, durationSeconds }: { songId: strin
 
   const urls = Object.fromEntries(split.tracks.map((track) => [track.name, track.url]));
   if (split.status === "ready" && STEMS.every((stem) => urls[stem])) {
-    return <StemMixer urls={urls as Record<Stem, string>} clickUrl={clickUrl} durationSeconds={durationSeconds} />;
+    const Mixer = createSyncedTracks ? SyncedMixer : StemMixer;
+    return <Mixer urls={urls as Record<Stem, string>} clickUrl={clickUrl} durationSeconds={durationSeconds} />;
   }
 
   return (
@@ -116,8 +119,8 @@ export function SongStems({ songId, clickUrl, durationSeconds }: { songId: strin
   );
 }
 
-function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, string>; clickUrl: string | null; durationSeconds: number | null }) {
-  const c = useThemeColors();
+/** The phone app's own players, one per track. */
+function StemMixer({ urls, clickUrl, durationSeconds }: MixerProps) {
   const vocals = useAudioPlayer(urls.vocals);
   const bass = useAudioPlayer(urls.bass);
   const drums = useAudioPlayer(urls.drums);
@@ -145,7 +148,6 @@ function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, str
 
   const players = clickUrl ? [vocals, bass, drums, guitar, other, click] : [vocals, bass, drums, guitar, other];
   const total = lead.duration > 0 ? lead.duration : (durationSeconds ?? 0);
-  const fraction = total > 0 ? Math.min(1, lead.currentTime / total) : 0;
 
   const toggle = async () => {
     impact();
@@ -161,6 +163,95 @@ function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, str
 
   const restart = () => Promise.all(players.map((player) => player.seekTo(0)));
 
+  return (
+    <MixerView
+      playing={lead.playing}
+      seconds={lead.currentTime}
+      total={total}
+      on={on}
+      setOn={setOn}
+      clickOn={clickUrl ? clickOn : null}
+      setClickOn={setClickOn}
+      onToggle={() => void toggle()}
+      onRestart={() => void restart()}
+    />
+  );
+}
+
+type MixerProps = { urls: Record<Stem, string>; clickUrl: string | null; durationSeconds: number | null };
+
+/** Plays the tracks from one clock, so they start together and stay together. */
+function SyncedMixer({ urls, clickUrl, durationSeconds }: MixerProps) {
+  const [on, setOn] = useState(ALL_ON);
+  const [clickOn, setClickOn] = useState(false);
+  const sources = STEMS.map((stem) => ({ name: stem as string, url: urls[stem] }));
+  if (clickUrl) sources.push({ name: "click", url: clickUrl });
+  const tracks = useSyncedTracks(sources.map((source) => source.url).join("|"), sources);
+  const { setMuted, generation } = tracks;
+
+  useEffect(() => {
+    for (const stem of STEMS) setMuted(stem, !on[stem]);
+    setMuted("click", !clickOn);
+    // setMuted reads the current player; `generation` re-applies the choices to a freshly prepared one.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [on, clickOn, generation]);
+
+  if (tracks.state === "failed") {
+    return (
+      <View className="items-start gap-item">
+        <Text className="text-[17px] leading-[22px] text-foreground">The tracks didn't load.</Text>
+        <Button variant="tinted" onPress={tracks.retry}>
+          Try again
+        </Button>
+      </View>
+    );
+  }
+
+  return (
+    <MixerView
+      playing={tracks.playing}
+      seconds={tracks.seconds}
+      total={tracks.total || (durationSeconds ?? 0)}
+      on={on}
+      setOn={setOn}
+      clickOn={clickUrl ? clickOn : null}
+      setClickOn={setClickOn}
+      loading={tracks.state === "ready" ? null : `Getting tracks ready… ${tracks.ready} of ${sources.length}`}
+      onToggle={() => {
+        impact();
+        tracks.toggle();
+      }}
+      onRestart={tracks.restart}
+    />
+  );
+}
+
+function MixerView({
+  playing,
+  seconds,
+  total,
+  on,
+  setOn,
+  clickOn,
+  setClickOn,
+  loading,
+  onToggle,
+  onRestart,
+}: {
+  playing: boolean;
+  seconds: number;
+  total: number;
+  on: Record<Stem, boolean>;
+  setOn: (next: Record<Stem, boolean> | ((now: Record<Stem, boolean>) => Record<Stem, boolean>)) => void;
+  /** Null when the song has no click track. */
+  clickOn: boolean | null;
+  setClickOn: (value: boolean) => void;
+  loading?: string | null;
+  onToggle: () => void;
+  onRestart: () => void;
+}) {
+  const c = useThemeColors();
+  const fraction = total > 0 ? Math.min(1, seconds / total) : 0;
   const only = (stem: Stem) => STEMS.every((name) => on[name] === (name === stem));
   const solo = (stem: Stem) => {
     impact();
@@ -172,11 +263,13 @@ function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, str
       <View className="flex-row items-center gap-inset">
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={lead.playing ? "Pause tracks" : "Play tracks"}
-          onPress={() => void toggle()}
-          className="h-[64px] w-[64px] items-center justify-center rounded-full bg-primary active:opacity-80"
+          accessibilityLabel={playing ? "Pause tracks" : "Play tracks"}
+          onPress={onToggle}
+          disabled={Boolean(loading)}
+          accessibilityState={{ disabled: Boolean(loading) }}
+          className={`h-[64px] w-[64px] items-center justify-center rounded-full bg-primary active:opacity-80 ${loading ? "opacity-50" : ""}`}
         >
-          <SymbolView {...symbolProps(lead.playing ? "pause.fill" : "play.fill")} size={28} tintColor={c.primaryForeground} />
+          <SymbolView {...symbolProps(playing ? "pause.fill" : "play.fill")} size={28} tintColor={c.primaryForeground} />
         </Pressable>
         <View className="flex-1 gap-stack">
           <View
@@ -188,7 +281,7 @@ function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, str
           </View>
           <View className="flex-row justify-between">
             <Text className="text-[13px] leading-[18px] text-muted-foreground" style={{ fontVariant: ["tabular-nums"] }}>
-              {clock(lead.currentTime)}
+              {clock(seconds)}
             </Text>
             <Text className="text-[13px] leading-[18px] text-muted-foreground" style={{ fontVariant: ["tabular-nums"] }}>
               {clock(total)}
@@ -198,12 +291,14 @@ function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, str
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Tracks back to the start"
-          onPress={() => void restart()}
+          onPress={onRestart}
           className="-mr-[10px] h-[44px] w-[44px] items-center justify-center rounded-full active:bg-secondary"
         >
           <SymbolView {...symbolProps("backward.end.fill")} size={20} tintColor={c.foreground} />
         </Pressable>
       </View>
+
+      {loading ? <Text className="text-[15px] leading-5 text-muted-foreground">{loading}</Text> : null}
 
       <View>
         {STEMS.map((stem, i) => (
@@ -222,7 +317,7 @@ function StemMixer({ urls, clickUrl, durationSeconds }: { urls: Record<Stem, str
             </View>
           </View>
         ))}
-        {clickUrl ? (
+        {clickOn !== null ? (
           <View className="min-h-[56px] justify-center border-t-hairline border-border">
             <Toggle label="Click track" value={clickOn} onChange={setClickOn} />
           </View>
