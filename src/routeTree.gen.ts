@@ -19,6 +19,7 @@ import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 import { Route as ApiPublicLedgerRouteImport } from './routes/api/public/ledger'
 import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
 import { Route as ApiPublicNotesRouteImport } from './routes/api/public/notes'
+import { Route as ApiPublicPushRouteImport } from './routes/api/public/push'
 import { Route as ApiPublicRemindersRouteImport } from './routes/api/public/reminders'
 import { Route as ApiPublicSongsRouteImport } from './routes/api/public/songs'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
@@ -31,6 +32,7 @@ import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media.
 import { Route as ApiPublicNotesIdRouteImport } from './routes/api/public/notes.$id'
 import { Route as ApiPublicSongsIdRouteImport } from './routes/api/public/songs.$id'
 import { Route as ApiPublicSplitsCallbackRouteImport } from './routes/api/public/splits.callback'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as ApiPublicSongsIdClickRouteImport } from './routes/api/public/songs.$id.click'
 import { Route as ApiPublicSongsIdDemosRouteImport } from './routes/api/public/songs.$id.demos'
 import { Route as ApiPublicSongsIdSplitRouteImport } from './routes/api/public/songs.$id.split'
@@ -83,6 +85,11 @@ const ApiPublicMediaRoute = ApiPublicMediaRouteImport.update({
 const ApiPublicNotesRoute = ApiPublicNotesRouteImport.update({
   id: '/api/public/notes',
   path: '/api/public/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPushRoute = ApiPublicPushRouteImport.update({
+  id: '/api/public/push',
+  path: '/api/public/push',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicRemindersRoute = ApiPublicRemindersRouteImport.update({
@@ -145,6 +152,12 @@ const ApiPublicSplitsCallbackRoute = ApiPublicSplitsCallbackRouteImport.update({
   path: '/api/public/splits/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicSongsIdClickRoute = ApiPublicSongsIdClickRouteImport.update({
   id: '/click',
   path: '/click',
@@ -172,6 +185,7 @@ export interface FileRoutesByFullPath {
   '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/push': typeof ApiPublicPushRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -184,6 +198,7 @@ export interface FileRoutesByFullPath {
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
   '/api/public/splits/callback': typeof ApiPublicSplitsCallbackRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
   '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
   '/api/public/songs/$id/split': typeof ApiPublicSongsIdSplitRoute
@@ -199,6 +214,7 @@ export interface FileRoutesByTo {
   '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/push': typeof ApiPublicPushRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -211,6 +227,7 @@ export interface FileRoutesByTo {
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
   '/api/public/splits/callback': typeof ApiPublicSplitsCallbackRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
   '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
   '/api/public/songs/$id/split': typeof ApiPublicSongsIdSplitRoute
@@ -227,6 +244,7 @@ export interface FileRoutesById {
   '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/push': typeof ApiPublicPushRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
@@ -239,6 +257,7 @@ export interface FileRoutesById {
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
   '/api/public/splits/callback': typeof ApiPublicSplitsCallbackRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
   '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
   '/api/public/songs/$id/split': typeof ApiPublicSongsIdSplitRoute
@@ -256,6 +275,7 @@ export interface FileRouteTypes {
     | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/push'
     | '/api/public/reminders'
     | '/api/public/songs'
     | '/api/public/version'
@@ -268,6 +288,7 @@ export interface FileRouteTypes {
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
     | '/api/public/splits/callback'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/songs/$id/click'
     | '/api/public/songs/$id/demos'
     | '/api/public/songs/$id/split'
@@ -283,6 +304,7 @@ export interface FileRouteTypes {
     | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/push'
     | '/api/public/reminders'
     | '/api/public/songs'
     | '/api/public/version'
@@ -295,6 +317,7 @@ export interface FileRouteTypes {
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
     | '/api/public/splits/callback'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/songs/$id/click'
     | '/api/public/songs/$id/demos'
     | '/api/public/songs/$id/split'
@@ -310,6 +333,7 @@ export interface FileRouteTypes {
     | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/push'
     | '/api/public/reminders'
     | '/api/public/songs'
     | '/api/public/version'
@@ -322,6 +346,7 @@ export interface FileRouteTypes {
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
     | '/api/public/splits/callback'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/songs/$id/click'
     | '/api/public/songs/$id/demos'
     | '/api/public/songs/$id/split'
@@ -338,11 +363,13 @@ export interface RootRouteChildren {
   ApiPublicLedgerRoute: typeof ApiPublicLedgerRouteWithChildren
   ApiPublicMediaRoute: typeof ApiPublicMediaRouteWithChildren
   ApiPublicNotesRoute: typeof ApiPublicNotesRouteWithChildren
+  ApiPublicPushRoute: typeof ApiPublicPushRoute
   ApiPublicRemindersRoute: typeof ApiPublicRemindersRoute
   ApiPublicSongsRoute: typeof ApiPublicSongsRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
   ApiPublicDemosIdRoute: typeof ApiPublicDemosIdRoute
   ApiPublicSplitsCallbackRoute: typeof ApiPublicSplitsCallbackRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -415,6 +442,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/notes'
       fullPath: '/api/public/notes'
       preLoaderRoute: typeof ApiPublicNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/push': {
+      id: '/api/public/push'
+      path: '/api/public/push'
+      fullPath: '/api/public/push'
+      preLoaderRoute: typeof ApiPublicPushRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/reminders': {
@@ -499,6 +533,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/splits/callback'
       fullPath: '/api/public/splits/callback'
       preLoaderRoute: typeof ApiPublicSplitsCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/songs/$id/click': {
@@ -625,11 +666,13 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicLedgerRoute: ApiPublicLedgerRouteWithChildren,
   ApiPublicMediaRoute: ApiPublicMediaRouteWithChildren,
   ApiPublicNotesRoute: ApiPublicNotesRouteWithChildren,
+  ApiPublicPushRoute: ApiPublicPushRoute,
   ApiPublicRemindersRoute: ApiPublicRemindersRoute,
   ApiPublicSongsRoute: ApiPublicSongsRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
   ApiPublicDemosIdRoute: ApiPublicDemosIdRoute,
   ApiPublicSplitsCallbackRoute: ApiPublicSplitsCallbackRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 import { Day } from "@/lib/api-schemas/band";
 import { apiGet, apiHandlers, apiPut } from "@/lib/api-route";
 import { bandIdFor } from "@/lib/band.server";
+import { lineUpReminders } from "@/lib/push-reminders.server";
 
 // Which reminders one member wants on their own phone.
 const Settings = z.object({
@@ -89,6 +90,8 @@ export const Route = createFileRoute("/api/public/reminders")({
               : supabase.from("band_members").select(COLUMNS).eq("band_id", bandId).eq("user_id", userId).single();
           const { data, error } = await query;
           if (error) throw error;
+          // New choices mean new times: line the member's reminders up again.
+          if (Object.keys(patch).length > 0) await lineUpReminders({ bandId, userId });
           return toSettings(data);
         },
       }),

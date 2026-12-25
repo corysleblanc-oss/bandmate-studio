@@ -1,5 +1,5 @@
 # Roadmap
 
-- [ ] Home Screen version for iPhone: the phone app's browser build served from the site (built Dec 25; goes live when the owner publishes).
-- [ ] Reminders for the Home Screen version, sent by BandBase itself with standard web push (owner chose built-in, no Firebase): subscriptions, sender, a schedule every 5 minutes, and a switch in the browser version.
+- [ ] Publish the site (Publish, audience Public) so iPhone owners can open BandBase and add it to the Home Screen; reminders for that version start working only after publishing. Waits on the owner.
+- [ ] Try the Home Screen version and its reminders on a real iPhone (iOS 16.4 or newer) after publishing; only Chrome was checked. Waits on the owner.
 - [ ] Custom "confirm your email" message. Waits on the owner asking for it.

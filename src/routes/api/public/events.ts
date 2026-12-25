@@ -4,6 +4,7 @@ import { z } from "zod/v4";
 import { Day } from "@/lib/api-schemas/band";
 import { apiHandlers, apiPost } from "@/lib/api-route";
 import { bandIdFor } from "@/lib/band.server";
+import { lineUpReminders } from "@/lib/push-reminders.server";
 
 export const Route = createFileRoute("/api/public/events")({
   server: {
@@ -38,6 +39,8 @@ export const Route = createFileRoute("/api/public/events")({
             .select("id, day, kind, title, start_time")
             .single();
           if (error) throw error;
+          // Members on the Home Screen version get their reminders from the backend.
+          await lineUpReminders({ bandId, eventId: data.id });
           return { id: data.id, day: data.day, kind: data.kind, title: data.title, startTime: data.start_time };
         },
       }),

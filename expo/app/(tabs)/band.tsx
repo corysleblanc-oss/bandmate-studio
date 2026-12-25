@@ -4,6 +4,7 @@ import { Platform, ScrollView, Share, Text, View } from "react-native";
 
 import { DateField, Toggle } from "@/components/native";
 import { Button } from "@/components/ui/Button";
+import { WebReminders } from "@/components/WebReminders";
 import { useToast } from "@/components/ui/Toast";
 import { deleteAccount, leaveBand } from "@/lib/api.gen";
 import { initials, useBand } from "@/lib/band";
@@ -158,9 +159,7 @@ export default function BandScreen() {
           ) : null}
         </View>
         {Platform.OS === "web" ? (
-          <Text className="mt-item text-[15px] leading-5 text-muted-foreground">
-            Reminders arrive on your phone. Your choices here are saved to your account.
-          </Text>
+          <WebReminders />
         ) : permission.state === "denied" ? (
           <View className="mt-item items-start gap-stack">
             <Text className="text-[15px] leading-5 text-muted-foreground">

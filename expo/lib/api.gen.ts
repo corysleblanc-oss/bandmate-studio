@@ -285,6 +285,17 @@ export function getLedger(input: GetLedgerInput): Promise<GetLedgerOutput> {
   return api.get<GetLedgerOutput>(`/api/public/ledger` + "?input=" + encodeURIComponent(JSON.stringify(input)));
 }
 
+export interface GetPushSetupInput {
+  endpoint?: string;
+}
+export interface GetPushSetupOutput {
+  publicKey: string | null;
+  saved: boolean;
+}
+export function getPushSetup(input: GetPushSetupInput = {}): Promise<GetPushSetupOutput> {
+  return api.get<GetPushSetupOutput>(`/api/public/push` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
 export interface GetRemindersInput {
   from: string;
 }
@@ -409,6 +420,29 @@ export interface ListSongsOutput {
 }
 export function listSongs(): Promise<ListSongsOutput> {
   return api.get<ListSongsOutput>(`/api/public/songs`);
+}
+
+export interface RemovePushDeviceInput {
+  endpoint: string;
+}
+export interface RemovePushDeviceOutput {
+  ok: boolean;
+}
+export function removePushDevice(input: RemovePushDeviceInput): Promise<RemovePushDeviceOutput> {
+  return api.delete<RemovePushDeviceOutput>(`/api/public/push` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface SavePushDeviceInput {
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  timeZone: string;
+}
+export interface SavePushDeviceOutput {
+  delivered: boolean;
+}
+export function savePushDevice(input: SavePushDeviceInput): Promise<SavePushDeviceOutput> {
+  return api.put<SavePushDeviceOutput>(`/api/public/push`, input);
 }
 
 export interface SaveSongAnalysisInput {

@@ -1124,6 +1124,43 @@
       }
     },
     {
+      "name": "getPushSetup",
+      "method": "GET",
+      "path": "/api/public/push",
+      "file": "src/routes/api/public/push.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        }
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "publicKey": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "saved": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "publicKey",
+          "saved"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "getReminders",
       "method": "GET",
       "path": "/api/public/reminders",
@@ -1669,6 +1706,90 @@
         },
         "required": [
           "songs"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "removePushDevice",
+      "method": "DELETE",
+      "path": "/api/public/push",
+      "file": "src/routes/api/public/push.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "endpoint"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "savePushDevice",
+      "method": "PUT",
+      "path": "/api/public/push",
+      "file": "src/routes/api/public/push.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "p256dh": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 200
+          },
+          "auth": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 100
+          },
+          "timeZone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "endpoint",
+          "p256dh",
+          "auth",
+          "timeZone"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "delivered": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "delivered"
         ],
         "additionalProperties": false
       }
@@ -2325,25 +2446,30 @@
     "src/lib/api-schemas/band.ts": "sha256:629921425ef36e756c1e60596d5b1f5dc0aa2aebfb54dd1188bbd226fbd82a04",
     "src/lib/band.server.ts": "sha256:63098ec52e6301e9ef1783271a0f7f4e315e86513dfb6ad03f2701aa152895e4",
     "src/lib/ledger.server.ts": "sha256:85ef3d5c6a0a6eddf9c839b21501cc20f2d545f07da54ab4a5dd1a1ac867127b",
+    "src/lib/push-reminders.server.ts": "sha256:35be7c5d0a2d1dd12ddf5afb9831b6b261d8ecb57b9f323f74ef53ff83c0d494",
+    "src/lib/reminder-times.ts": "sha256:befc1c0586bc8857a1c70ed2d56f5638f8dde4ced6bc54602e7d1103f649366f",
     "src/lib/songs.server.ts": "sha256:a72a41f14fed9fbe38bfad47388991a7a20b0981fc2bf6bed2024ea9b2d1d634",
     "src/lib/splits.server.ts": "sha256:20002ad019f7678d8e1301325ca34a168949e263e1a902e67c1bb621fc83067e",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
+    "src/lib/web-push.server.ts": "sha256:c4f3be054c1fa08aab49c8b7a3c3ab101ed66d6303afbcf4dadbd5765583b00e",
+    "src/lib/workflows/event-reminder/index.ts": "sha256:c22141888998a0e5fb59179d124c7dbdcf376a99fd9b9a3770d66cfeccb1ead2",
     "src/routes/api/public/account.ts": "sha256:b1e8d4b765a278672680f601ee5fe55706d109d400c357a166449eeba738666a",
     "src/routes/api/public/availability.ts": "sha256:716de85cb6d0b5a1af4189d1eebeff87401866f5a0e62979a83fb2f9d28327fa",
-    "src/routes/api/public/band.join.ts": "sha256:cca7f03d8c78588cb1e751577ec764629844fdaa5d102aabde1678a32d34b0cf",
+    "src/routes/api/public/band.join.ts": "sha256:4925edbe7317f77f85337ef545368ff5b889117a94911aa711775c8f5bdc1d9d",
     "src/routes/api/public/band.leave.ts": "sha256:7dd0b7311a4c5423b960b1a659408dc544425efa83235adce7309adba3b326eb",
     "src/routes/api/public/band.ts": "sha256:0f71ecc0007b1d774973413b10af18fba0dcc5994a392c4af8b41a8106f06102",
     "src/routes/api/public/calendar.ts": "sha256:422344404dd5d82b9a090d733d9fe143c025c2e111045076709cb868f3a1713c",
     "src/routes/api/public/demos.$id.ts": "sha256:198875de532ccee23e41a8d56319dde5b966b895e509e0a93a6c7c6ea59d749b",
     "src/routes/api/public/events.$id.ts": "sha256:c0693e2f944977ab3c3b342a03f69241e789807da8a4f339d6cc8944c920acfb",
-    "src/routes/api/public/events.ts": "sha256:4acf000c39217562e284a9c0b949364ca01ddaa09deb1dcf8b562b7b01bc1c20",
+    "src/routes/api/public/events.ts": "sha256:5ae16534b97b9f8ca07c2448864afe92dd7c31fd992ab0b4e098555ce1dd4a76",
     "src/routes/api/public/ledger.$id.ts": "sha256:34449cf98e621978f2fc2a2e3e47e631c9f9d7958f11dd706fd6fb4cf65c99e3",
     "src/routes/api/public/ledger.ts": "sha256:8d0e828d06c8ef4a618f440a5ef2805e8363772237bec3ae8d569b150b1a755d",
     "src/routes/api/public/media.$id.ts": "sha256:37b2c040edd1712606229bcecfcd7595778d8140e0de98d383e3c21d4ea31d00",
     "src/routes/api/public/media.ts": "sha256:3b255de445224454aa57cd46224a6ace2f528f198111968d6dba7ad36e7845a0",
     "src/routes/api/public/notes.$id.ts": "sha256:344348eeef8b4397ceae9ec15b6ef95fa188239ac0de86c6629941c68d0dfa7c",
     "src/routes/api/public/notes.ts": "sha256:104668d32f6107ec7d4159df173834b74ceaf52e1d88a6f32e64d0de7a039ee1",
-    "src/routes/api/public/reminders.ts": "sha256:d808734ff008515e707bc81cbf49d07b1e7fb59c48f62913da9496efee5cad08",
+    "src/routes/api/public/push.ts": "sha256:0b6d6d9c5aba4650dc044a3f969898d366f14a7682d9afea49f6584c204b36fa",
+    "src/routes/api/public/reminders.ts": "sha256:11402f09471a8516c2834f122899d574f14a90b33a3ce7ec69f7964b687739b7",
     "src/routes/api/public/songs.$id.click.ts": "sha256:69af28b02248b4e2212375efbddff6a683b9a2823009a5e360bbaeb1987c6dbb",
     "src/routes/api/public/songs.$id.demos.ts": "sha256:1f0625fd35c2ce75713b393ef81236bc560370c580cb6b4e30a615c208c2b967",
     "src/routes/api/public/songs.$id.split.ts": "sha256:53c3bf9864ad45ceb4164add4ce6664d5ae579837832bb9cff372e08331c40db",
