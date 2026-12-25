@@ -7,7 +7,7 @@ import { KeyChange, TempoPoint } from "./api-schemas/band";
 import { signedUrls } from "./band.server";
 
 export const SONG_COLUMNS =
-  "id, title, mime, created_at, duration_seconds, song_key, key_changes, bpm, tempo_map, analyzed_at, file_path, click_path";
+  "id, title, mime, created_at, duration_seconds, song_key, key_changes, bpm, tempo_map, analyzed_at, file_path, click_path, time_signature, tuning, capo, arrangement_notes, lyrics";
 
 type SongRow = Pick<
   Database["public"]["Tables"]["songs"]["Row"],
@@ -23,6 +23,11 @@ type SongRow = Pick<
   | "analyzed_at"
   | "file_path"
   | "click_path"
+  | "time_signature"
+  | "tuning"
+  | "capo"
+  | "arrangement_notes"
+  | "lyrics"
 >;
 
 export async function toSongs(supabase: SupabaseClient<Database>, rows: SongRow[]) {
@@ -46,6 +51,11 @@ export async function toSongs(supabase: SupabaseClient<Database>, rows: SongRow[
       analyzed: r.analyzed_at !== null,
       url: urls.get(r.file_path) ?? null,
       clickUrl: r.click_path ? (urls.get(r.click_path) ?? null) : null,
+      timeSignature: r.time_signature,
+      tuning: r.tuning,
+      capo: r.capo,
+      notes: r.arrangement_notes,
+      lyrics: r.lyrics,
     };
   });
 }

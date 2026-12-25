@@ -403,6 +403,36 @@
                   "string",
                   "null"
                 ]
+              },
+              "timeSignature": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "tuning": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "capo": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "notes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lyrics": {
+                "type": [
+                  "string",
+                  "null"
+                ]
               }
             },
             "required": [
@@ -417,7 +447,12 @@
               "tempoMap",
               "analyzed",
               "url",
-              "clickUrl"
+              "clickUrl",
+              "timeSignature",
+              "tuning",
+              "capo",
+              "notes",
+              "lyrics"
             ],
             "additionalProperties": false
           },
@@ -427,6 +462,63 @@
         },
         "required": [
           "song",
+          "uploadUrl"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "createSongDemo",
+      "method": "POST",
+      "path": "/api/public/songs/$id/demos",
+      "file": "src/routes/api/public/songs.$id.demos.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "mime": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "fileName",
+          "mime"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "demoId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "uploadUrl": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "demoId",
           "uploadUrl"
         ],
         "additionalProperties": false
@@ -560,6 +652,40 @@
       "method": "DELETE",
       "path": "/api/public/songs/$id",
       "file": "src/routes/api/public/songs.$id.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "deleteSongDemo",
+      "method": "DELETE",
+      "path": "/api/public/demos/$id",
+      "file": "src/routes/api/public/demos.$id.ts",
       "public": false,
       "input": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -1041,6 +1167,79 @@
       }
     },
     {
+      "name": "listSongDemos",
+      "method": "GET",
+      "path": "/api/public/songs/$id/demos",
+      "file": "src/routes/api/public/songs.$id.demos.ts",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "demos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "mime": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+                },
+                "addedBy": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "mime",
+                "url",
+                "createdAt",
+                "addedBy"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "demos"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "listSongs",
       "method": "GET",
       "path": "/api/public/songs",
@@ -1142,6 +1341,36 @@
                     "string",
                     "null"
                   ]
+                },
+                "timeSignature": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tuning": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "capo": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "notes": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "lyrics": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
@@ -1156,7 +1385,12 @@
                 "tempoMap",
                 "analyzed",
                 "url",
-                "clickUrl"
+                "clickUrl",
+                "timeSignature",
+                "tuning",
+                "capo",
+                "notes",
+                "lyrics"
               ],
               "additionalProperties": false
             }
@@ -1337,6 +1571,36 @@
               "string",
               "null"
             ]
+          },
+          "timeSignature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tuning": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "capo": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lyrics": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -1351,7 +1615,238 @@
           "tempoMap",
           "analyzed",
           "url",
-          "clickUrl"
+          "clickUrl",
+          "timeSignature",
+          "tuning",
+          "capo",
+          "notes",
+          "lyrics"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "saveSongDetails",
+      "method": "PUT",
+      "path": "/api/public/songs/$id",
+      "file": "src/routes/api/public/songs.$id.ts",
+      "summary": "What the band writes on a song card. A field left out keeps its value; null clears it.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "timeSignature": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{1,2}\\/(1|2|4|8|16)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tuning": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 60
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "capo": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 5000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lyrics": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 20000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+          },
+          "durationSeconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keyChanges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "atSeconds": {
+                  "type": "number"
+                },
+                "key": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "atSeconds",
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "bpm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tempoMap": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "atSeconds": {
+                  "type": "number"
+                },
+                "bpm": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "atSeconds",
+                "bpm"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "analyzed": {
+            "type": "boolean"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "clickUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timeSignature": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tuning": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "capo": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lyrics": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "mime",
+          "createdAt",
+          "durationSeconds",
+          "key",
+          "keyChanges",
+          "bpm",
+          "tempoMap",
+          "analyzed",
+          "url",
+          "clickUrl",
+          "timeSignature",
+          "tuning",
+          "capo",
+          "notes",
+          "lyrics"
         ],
         "additionalProperties": false
       }
@@ -1476,9 +1971,9 @@
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
     "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
     "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
-    "src/lib/api-schemas/band.ts": "sha256:0157bf0cce228b34e72d757ce81b12e56b0d3690d836b8b47f5dc5b7aa68ebb9",
+    "src/lib/api-schemas/band.ts": "sha256:b96f49e851b2c8616838b4ee3876fc0fa8a5dfab62fe5a51d8a9e132db573c48",
     "src/lib/band.server.ts": "sha256:63098ec52e6301e9ef1783271a0f7f4e315e86513dfb6ad03f2701aa152895e4",
-    "src/lib/songs.server.ts": "sha256:eb2294846c41f0a13a68a5521c93cd503d8858cad08e85325c0e876e675cd209",
+    "src/lib/songs.server.ts": "sha256:a72a41f14fed9fbe38bfad47388991a7a20b0981fc2bf6bed2024ea9b2d1d634",
     "src/lib/supabase-auth-api.server.ts": "sha256:c86f204e028cd834405e3e73045f139f12f423650c89774eb2a4857ccac9904e",
     "src/routes/api/public/account.ts": "sha256:b1e8d4b765a278672680f601ee5fe55706d109d400c357a166449eeba738666a",
     "src/routes/api/public/availability.ts": "sha256:716de85cb6d0b5a1af4189d1eebeff87401866f5a0e62979a83fb2f9d28327fa",
@@ -1486,6 +1981,7 @@
     "src/routes/api/public/band.leave.ts": "sha256:7dd0b7311a4c5423b960b1a659408dc544425efa83235adce7309adba3b326eb",
     "src/routes/api/public/band.ts": "sha256:0f71ecc0007b1d774973413b10af18fba0dcc5994a392c4af8b41a8106f06102",
     "src/routes/api/public/calendar.ts": "sha256:422344404dd5d82b9a090d733d9fe143c025c2e111045076709cb868f3a1713c",
+    "src/routes/api/public/demos.$id.ts": "sha256:198875de532ccee23e41a8d56319dde5b966b895e509e0a93a6c7c6ea59d749b",
     "src/routes/api/public/events.$id.ts": "sha256:c0693e2f944977ab3c3b342a03f69241e789807da8a4f339d6cc8944c920acfb",
     "src/routes/api/public/events.ts": "sha256:4acf000c39217562e284a9c0b949364ca01ddaa09deb1dcf8b562b7b01bc1c20",
     "src/routes/api/public/media.$id.ts": "sha256:37b2c040edd1712606229bcecfcd7595778d8140e0de98d383e3c21d4ea31d00",
@@ -1494,7 +1990,8 @@
     "src/routes/api/public/notes.ts": "sha256:104668d32f6107ec7d4159df173834b74ceaf52e1d88a6f32e64d0de7a039ee1",
     "src/routes/api/public/reminders.ts": "sha256:d808734ff008515e707bc81cbf49d07b1e7fb59c48f62913da9496efee5cad08",
     "src/routes/api/public/songs.$id.click.ts": "sha256:69af28b02248b4e2212375efbddff6a683b9a2823009a5e360bbaeb1987c6dbb",
-    "src/routes/api/public/songs.$id.ts": "sha256:5a4093909b529a608a04fec25c96cebe04b7bf7b7393fa6096b29b270734b980",
+    "src/routes/api/public/songs.$id.demos.ts": "sha256:1f0625fd35c2ce75713b393ef81236bc560370c580cb6b4e30a615c208c2b967",
+    "src/routes/api/public/songs.$id.ts": "sha256:16b87aa5c361c83b7514ff13d1709cb52ac527fa0b05020237513412039cdeff",
     "src/routes/api/public/songs.ts": "sha256:b2b0453a854ae938fb4a5739d6f4877fb6dfefdc1d962e431cbed99655375c12",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
   }

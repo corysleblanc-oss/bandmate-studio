@@ -111,6 +111,7 @@ export default function RootLayout() {
                         <Stack.Screen name="sign-in" />
                         <Stack.Screen name="join" />
                         <Stack.Screen name="song/[id]" options={{ headerShown: true, title: "" }} />
+                        <Stack.Screen name="song/edit" options={{ headerShown: true, title: "Song details" }} />
                         <Stack.Screen name="media/[id]" options={{ headerShown: true, title: "" }} />
                         <Stack.Screen name="add-lyrics" options={{ headerShown: true, title: "New lyrics" }} />
                         <Stack.Screen name="privacy" options={{ headerShown: true, title: "Privacy" }} />

@@ -4,12 +4,15 @@ import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { HeaderActions } from "@/components/native";
+import { SongDemos } from "@/components/SongDemos";
 import { SongPlayer } from "@/components/SongPlayer";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { deleteSong } from "@/lib/api.gen";
 import { canDecode } from "@/lib/decode";
 import { readable } from "@/lib/layout";
+import { chartFont } from "@/lib/chart-font";
+import { capoText } from "@/lib/song-details";
 import { analyzeExisting, clock } from "@/lib/song-work";
 import { songsStore, stageText, useSongs } from "@/lib/songs-store";
 import { display } from "@/lib/theme";
@@ -22,6 +25,15 @@ function Section({ title, children }: { title: string; children: React.ReactNode
         {title}
       </Text>
       {children}
+    </View>
+  );
+}
+
+function Fact({ label, value }: { label: string; value: string }) {
+  return (
+    <View>
+      <Text className="text-[13px] font-semibold uppercase leading-[18px] text-muted-foreground">{label}</Text>
+      <Text className="text-[22px] font-semibold leading-[28px] text-foreground">{value}</Text>
     </View>
   );
 }
@@ -84,6 +96,13 @@ export default function SongScreen() {
     );
   }
 
+  const capo = capoText(song.capo);
+  const facts = [
+    ...(song.timeSignature ? [{ label: "Time", value: song.timeSignature }] : []),
+    ...(song.tuning ? [{ label: "Tuning", value: song.tuning }] : []),
+    ...(capo ? [{ label: "Capo", value: capo }] : []),
+  ];
+
   return (
     <ScrollView
       className="flex-1 bg-background"
@@ -92,6 +111,11 @@ export default function SongScreen() {
     >
       <HeaderActions
         actions={[
+          {
+            icon: "pencil",
+            label: "Edit details",
+            onPress: () => router.push({ pathname: "/song/edit", params: { id: song.id } }),
+          },
           {
             icon: "trash",
             label: "Delete song",
@@ -146,11 +170,50 @@ export default function SongScreen() {
         </View>
       )}
 
+      {facts.length > 0 ? (
+        <View className="mt-inset flex-row flex-wrap gap-x-group gap-y-item">
+          {facts.map((fact) => (
+            <Fact key={fact.label} label={fact.label} value={fact.value} />
+          ))}
+        </View>
+      ) : null}
+
       {song.url ? (
         <Section title="Practice">
           <SongPlayer url={song.url} clickUrl={song.clickUrl} durationSeconds={song.durationSeconds} />
         </Section>
       ) : null}
+
+      {song.notes ? (
+        <Section title="Arrangement notes">
+          <Text selectable className="text-[17px] leading-[24px] text-foreground">
+            {song.notes}
+          </Text>
+        </Section>
+      ) : null}
+
+      {song.lyrics ? (
+        <Section title="Lyrics and chords">
+          <Text selectable className="text-[15px] leading-[24px] text-foreground" style={{ fontFamily: chartFont }}>
+            {song.lyrics}
+          </Text>
+        </Section>
+      ) : null}
+
+      {facts.length === 0 && !song.notes && !song.lyrics ? (
+        <View className="mt-group items-start gap-item">
+          <Text className="text-[17px] leading-[22px] text-muted-foreground">
+            Add the time signature, tuning, capo, arrangement notes and lyrics so everyone plays it the same way.
+          </Text>
+          <Button variant="tinted" onPress={() => router.push({ pathname: "/song/edit", params: { id: song.id } })}>
+            Add song details
+          </Button>
+        </View>
+      ) : null}
+
+      <Section title="Scratch demos">
+        <SongDemos songId={song.id} />
+      </Section>
 
       {song.analyzed ? (
         <>

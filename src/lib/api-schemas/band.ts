@@ -19,6 +19,23 @@ export const Song = z.object({
   analyzed: z.boolean(),
   url: z.string().nullable(),
   clickUrl: z.string().nullable(),
+  // Written by the band on the song card; null until someone fills it in.
+  timeSignature: z.string().nullable(),
+  tuning: z.string().nullable(),
+  capo: z.number().nullable(),
+  notes: z.string().nullable(),
+  lyrics: z.string().nullable(),
+});
+
+export const TimeSignature = z.string().regex(/^\d{1,2}\/(1|2|4|8|16)$/);
+
+export const SongDemo = z.object({
+  id: z.uuid(),
+  title: z.string(),
+  mime: z.string(),
+  url: z.string().nullable(),
+  createdAt: Timestamp,
+  addedBy: z.string(),
 });
 
 export const MediaItem = z.object({

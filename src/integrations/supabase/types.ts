@@ -243,54 +243,118 @@ export type Database = {
           },
         ]
       }
+      song_demos: {
+        Row: {
+          band_id: string
+          created_at: string
+          created_by: string
+          file_path: string
+          id: string
+          mime: string
+          song_id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          band_id: string
+          created_at?: string
+          created_by?: string
+          file_path: string
+          id?: string
+          mime: string
+          song_id: string
+          title: string
+        }
+        Update: {
+          band_id?: string
+          created_at?: string
+          created_by?: string
+          file_path?: string
+          id?: string
+          mime?: string
+          song_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "song_demos_band_id_fkey"
+            columns: ["band_id"]
+            isOneToOne: false
+            referencedRelation: "bands"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "song_demos_song_id_fkey"
+            columns: ["song_id"]
+            isOneToOne: false
+            referencedRelation: "songs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       songs: {
         Row: {
           analyzed_at: string | null
+          arrangement_notes: string | null
           band_id: string
           bpm: number | null
+          capo: number | null
           click_path: string | null
           created_at: string
           duration_seconds: number | null
           file_path: string
           id: string
           key_changes: NonNullable<Json>
+          lyrics: string | null
           mime: string
           song_key: string | null
           tempo_map: NonNullable<Json>
+          time_signature: string | null
           title: string
+          tuning: string | null
           uploaded_by: string
         }
         ComputedFields: never
         Insert: {
           analyzed_at?: string | null
+          arrangement_notes?: string | null
           band_id: string
           bpm?: number | null
+          capo?: number | null
           click_path?: string | null
           created_at?: string
           duration_seconds?: number | null
           file_path: string
           id?: string
           key_changes?: NonNullable<Json>
+          lyrics?: string | null
           mime: string
           song_key?: string | null
           tempo_map?: NonNullable<Json>
+          time_signature?: string | null
           title: string
+          tuning?: string | null
           uploaded_by?: string
         }
         Update: {
           analyzed_at?: string | null
+          arrangement_notes?: string | null
           band_id?: string
           bpm?: number | null
+          capo?: number | null
           click_path?: string | null
           created_at?: string
           duration_seconds?: number | null
           file_path?: string
           id?: string
           key_changes?: NonNullable<Json>
+          lyrics?: string | null
           mime?: string
           song_key?: string | null
           tempo_map?: NonNullable<Json>
+          time_signature?: string | null
           title?: string
+          tuning?: string | null
           uploaded_by?: string
         }
         Relationships: [

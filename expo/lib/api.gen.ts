@@ -100,11 +100,31 @@ export interface CreateSongOutput {
     analyzed: boolean;
     url: string | null;
     clickUrl: string | null;
+    timeSignature: string | null;
+    tuning: string | null;
+    capo: number | null;
+    notes: string | null;
+    lyrics: string | null;
   };
   uploadUrl: string;
 }
 export function createSong(input: CreateSongInput): Promise<CreateSongOutput> {
   return api.post<CreateSongOutput>(`/api/public/songs`, input);
+}
+
+export interface CreateSongDemoInput {
+  id: string;
+  title: string;
+  fileName: string;
+  mime: string;
+}
+export interface CreateSongDemoOutput {
+  demoId: string;
+  uploadUrl: string;
+}
+export function createSongDemo(input: CreateSongDemoInput): Promise<CreateSongDemoOutput> {
+  const { id, ...rest } = input;
+  return api.post<CreateSongDemoOutput>(`/api/public/songs/${encodeURIComponent(String(id))}/demos`, rest);
 }
 
 export interface DeleteAccountOutput {
@@ -156,6 +176,17 @@ export interface DeleteSongOutput {
 export function deleteSong(input: DeleteSongInput): Promise<DeleteSongOutput> {
   const { id, ...rest } = input;
   return api.delete<DeleteSongOutput>(`/api/public/songs/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
+export interface DeleteSongDemoInput {
+  id: string;
+}
+export interface DeleteSongDemoOutput {
+  ok: boolean;
+}
+export function deleteSongDemo(input: DeleteSongDemoInput): Promise<DeleteSongDemoOutput> {
+  const { id, ...rest } = input;
+  return api.delete<DeleteSongDemoOutput>(`/api/public/demos/${encodeURIComponent(String(id))}` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
 export interface GetBandOutput {
@@ -261,6 +292,24 @@ export function listMedia(): Promise<ListMediaOutput> {
   return api.get<ListMediaOutput>(`/api/public/media`);
 }
 
+export interface ListSongDemosInput {
+  id: string;
+}
+export interface ListSongDemosOutput {
+  demos: {
+    id: string;
+    title: string;
+    mime: string;
+    url: string | null;
+    createdAt: string;
+    addedBy: string;
+  }[];
+}
+export function listSongDemos(input: ListSongDemosInput): Promise<ListSongDemosOutput> {
+  const { id, ...rest } = input;
+  return api.get<ListSongDemosOutput>(`/api/public/songs/${encodeURIComponent(String(id))}/demos` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
+}
+
 export interface ListSongsOutput {
   songs: {
     id: string;
@@ -281,6 +330,11 @@ export interface ListSongsOutput {
     analyzed: boolean;
     url: string | null;
     clickUrl: string | null;
+    timeSignature: string | null;
+    tuning: string | null;
+    capo: number | null;
+    notes: string | null;
+    lyrics: string | null;
   }[];
 }
 export function listSongs(): Promise<ListSongsOutput> {
@@ -327,10 +381,55 @@ export interface SaveSongAnalysisOutput {
   analyzed: boolean;
   url: string | null;
   clickUrl: string | null;
+  timeSignature: string | null;
+  tuning: string | null;
+  capo: number | null;
+  notes: string | null;
+  lyrics: string | null;
 }
 export function saveSongAnalysis(input: SaveSongAnalysisInput): Promise<SaveSongAnalysisOutput> {
   const { id, ...rest } = input;
   return api.patch<SaveSongAnalysisOutput>(`/api/public/songs/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface SaveSongDetailsInput {
+  id: string;
+  title?: string;
+  timeSignature?: string | null;
+  tuning?: string | null;
+  capo?: number | null;
+  notes?: string | null;
+  lyrics?: string | null;
+}
+export interface SaveSongDetailsOutput {
+  id: string;
+  title: string;
+  mime: string;
+  createdAt: string;
+  durationSeconds: number | null;
+  key: string | null;
+  keyChanges: {
+    atSeconds: number;
+    key: string;
+  }[];
+  bpm: number | null;
+  tempoMap: {
+    atSeconds: number;
+    bpm: number;
+  }[];
+  analyzed: boolean;
+  url: string | null;
+  clickUrl: string | null;
+  timeSignature: string | null;
+  tuning: string | null;
+  capo: number | null;
+  notes: string | null;
+  lyrics: string | null;
+}
+/** What the band writes on a song card. A field left out keeps its value; null clears it. */
+export function saveSongDetails(input: SaveSongDetailsInput): Promise<SaveSongDetailsOutput> {
+  const { id, ...rest } = input;
+  return api.put<SaveSongDetailsOutput>(`/api/public/songs/${encodeURIComponent(String(id))}`, rest);
 }
 
 export interface SetAvailabilityInput {

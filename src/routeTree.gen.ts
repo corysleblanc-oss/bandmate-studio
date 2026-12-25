@@ -22,11 +22,13 @@ import { Route as ApiPublicSongsRouteImport } from './routes/api/public/songs'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
 import { Route as ApiPublicBandJoinRouteImport } from './routes/api/public/band.join'
 import { Route as ApiPublicBandLeaveRouteImport } from './routes/api/public/band.leave'
+import { Route as ApiPublicDemosIdRouteImport } from './routes/api/public/demos.$id'
 import { Route as ApiPublicEventsIdRouteImport } from './routes/api/public/events.$id'
 import { Route as ApiPublicMediaIdRouteImport } from './routes/api/public/media.$id'
 import { Route as ApiPublicNotesIdRouteImport } from './routes/api/public/notes.$id'
 import { Route as ApiPublicSongsIdRouteImport } from './routes/api/public/songs.$id'
 import { Route as ApiPublicSongsIdClickRouteImport } from './routes/api/public/songs.$id.click'
+import { Route as ApiPublicSongsIdDemosRouteImport } from './routes/api/public/songs.$id.demos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -93,6 +95,11 @@ const ApiPublicBandLeaveRoute = ApiPublicBandLeaveRouteImport.update({
   path: '/leave',
   getParentRoute: () => ApiPublicBandRoute,
 } as any)
+const ApiPublicDemosIdRoute = ApiPublicDemosIdRouteImport.update({
+  id: '/api/public/demos/$id',
+  path: '/api/public/demos/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicEventsIdRoute = ApiPublicEventsIdRouteImport.update({
   id: '/$id',
   path: '/$id',
@@ -118,6 +125,11 @@ const ApiPublicSongsIdClickRoute = ApiPublicSongsIdClickRouteImport.update({
   path: '/click',
   getParentRoute: () => ApiPublicSongsIdRoute,
 } as any)
+const ApiPublicSongsIdDemosRoute = ApiPublicSongsIdDemosRouteImport.update({
+  id: '/demos',
+  path: '/demos',
+  getParentRoute: () => ApiPublicSongsIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -133,11 +145,13 @@ export interface FileRoutesByFullPath {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
+  '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -153,11 +167,13 @@ export interface FileRoutesByTo {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
+  '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -174,11 +190,13 @@ export interface FileRoutesById {
   '/api/public/version': typeof ApiPublicVersionRoute
   '/api/public/band/join': typeof ApiPublicBandJoinRoute
   '/api/public/band/leave': typeof ApiPublicBandLeaveRoute
+  '/api/public/demos/$id': typeof ApiPublicDemosIdRoute
   '/api/public/events/$id': typeof ApiPublicEventsIdRoute
   '/api/public/media/$id': typeof ApiPublicMediaIdRoute
   '/api/public/notes/$id': typeof ApiPublicNotesIdRoute
   '/api/public/songs/$id': typeof ApiPublicSongsIdRouteWithChildren
   '/api/public/songs/$id/click': typeof ApiPublicSongsIdClickRoute
+  '/api/public/songs/$id/demos': typeof ApiPublicSongsIdDemosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -196,11 +214,13 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/band/join'
     | '/api/public/band/leave'
+    | '/api/public/demos/$id'
     | '/api/public/events/$id'
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
     | '/api/public/songs/$id/click'
+    | '/api/public/songs/$id/demos'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -216,11 +236,13 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/band/join'
     | '/api/public/band/leave'
+    | '/api/public/demos/$id'
     | '/api/public/events/$id'
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
     | '/api/public/songs/$id/click'
+    | '/api/public/songs/$id/demos'
   id:
     | '__root__'
     | '/'
@@ -236,11 +258,13 @@ export interface FileRouteTypes {
     | '/api/public/version'
     | '/api/public/band/join'
     | '/api/public/band/leave'
+    | '/api/public/demos/$id'
     | '/api/public/events/$id'
     | '/api/public/media/$id'
     | '/api/public/notes/$id'
     | '/api/public/songs/$id'
     | '/api/public/songs/$id/click'
+    | '/api/public/songs/$id/demos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -255,6 +279,7 @@ export interface RootRouteChildren {
   ApiPublicRemindersRoute: typeof ApiPublicRemindersRoute
   ApiPublicSongsRoute: typeof ApiPublicSongsRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
+  ApiPublicDemosIdRoute: typeof ApiPublicDemosIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -350,6 +375,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBandLeaveRouteImport
       parentRoute: typeof ApiPublicBandRoute
     }
+    '/api/public/demos/$id': {
+      id: '/api/public/demos/$id'
+      path: '/api/public/demos/$id'
+      fullPath: '/api/public/demos/$id'
+      preLoaderRoute: typeof ApiPublicDemosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/events/$id': {
       id: '/api/public/events/$id'
       path: '/$id'
@@ -383,6 +415,13 @@ declare module '@tanstack/react-router' {
       path: '/click'
       fullPath: '/api/public/songs/$id/click'
       preLoaderRoute: typeof ApiPublicSongsIdClickRouteImport
+      parentRoute: typeof ApiPublicSongsIdRoute
+    }
+    '/api/public/songs/$id/demos': {
+      id: '/api/public/songs/$id/demos'
+      path: '/demos'
+      fullPath: '/api/public/songs/$id/demos'
+      preLoaderRoute: typeof ApiPublicSongsIdDemosRouteImport
       parentRoute: typeof ApiPublicSongsIdRoute
     }
   }
@@ -440,10 +479,12 @@ const ApiPublicNotesRouteWithChildren = ApiPublicNotesRoute._addFileChildren(
 
 interface ApiPublicSongsIdRouteChildren {
   ApiPublicSongsIdClickRoute: typeof ApiPublicSongsIdClickRoute
+  ApiPublicSongsIdDemosRoute: typeof ApiPublicSongsIdDemosRoute
 }
 
 const ApiPublicSongsIdRouteChildren: ApiPublicSongsIdRouteChildren = {
   ApiPublicSongsIdClickRoute: ApiPublicSongsIdClickRoute,
+  ApiPublicSongsIdDemosRoute: ApiPublicSongsIdDemosRoute,
 }
 
 const ApiPublicSongsIdRouteWithChildren =
@@ -473,6 +514,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicRemindersRoute: ApiPublicRemindersRoute,
   ApiPublicSongsRoute: ApiPublicSongsRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
+  ApiPublicDemosIdRoute: ApiPublicDemosIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
