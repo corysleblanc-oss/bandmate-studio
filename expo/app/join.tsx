@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ApiError, createBand, joinBand } from "@/lib/api.gen";
 import { useBand } from "@/lib/band";
+import { forgetInvite, pendingInvite } from "@/lib/invite-link";
 import { readable } from "@/lib/layout";
 import { signOut } from "@/lib/supabase-auth";
 import { display } from "@/lib/theme";
@@ -17,7 +18,7 @@ export default function JoinScreen() {
   const { status, refresh } = useBand();
   const [mode, setMode] = useState<"join" | "create">("join");
   const [name, setName] = useState("");
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState(pendingInvite);
   const [bandName, setBandName] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -34,6 +35,7 @@ export default function JoinScreen() {
     try {
       if (mode === "join") await joinBand({ code: code.replace(/\s+/g, ""), displayName: name });
       else await createBand({ name: bandName, displayName: name });
+      forgetInvite();
       await refresh();
     } catch (error) {
       setProblem(

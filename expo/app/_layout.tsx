@@ -22,6 +22,8 @@ import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 import { LovableApiGate } from "../components/lovable-api-gate";
 import { BandProvider } from "../lib/band";
+// Loaded here so a join link's code is read before the first redirect drops it from the address.
+import "../lib/invite-link";
 import { HomeScreenSetup } from "../components/HomeScreenSetup";
 import { RemindersSync } from "../lib/reminders-sync";
 import { palette } from "../lib/theme";

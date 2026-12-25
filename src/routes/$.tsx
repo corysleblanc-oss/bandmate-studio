@@ -7,7 +7,7 @@ import { phoneWebPage } from "@/lib/phone-web.server";
 export const Route = createFileRoute("/$")({
   server: {
     handlers: {
-      GET: ({ params }) => phoneWebPage(params._splat ?? ""),
+      GET: ({ params, request }) => phoneWebPage(params._splat ?? "", request.url),
     },
   },
 });

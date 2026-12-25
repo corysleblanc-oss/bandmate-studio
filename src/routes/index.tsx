@@ -6,7 +6,7 @@ import { phoneWebPage } from "@/lib/phone-web.server";
 // og:image, so serve-time hosting can inject the project's social preview.
 export const Route = createFileRoute("/")({
   // The site's front door is the phone app's browser build, so it can be added to a Home Screen.
-  server: { handlers: { GET: () => phoneWebPage() } },
+  server: { handlers: { GET: ({ request }) => phoneWebPage("", request.url) } },
   component: Index,
 });
 
