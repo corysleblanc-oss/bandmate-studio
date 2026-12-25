@@ -31,7 +31,8 @@ use the editor.
 
 ## Project rules
 
-- The phone app lives in `expo/`; the root TanStack Start app is only its backend. Why: the phone has no other way to shared data.
+- The phone app lives in `expo/`; the root TanStack Start app is its backend and serves the app's browser build at every non-API address (`src/routes/index.tsx`, `src/routes/$.tsx`). Why: the phone has no other way to shared data, and iPhone owners use the app from the site's Home Screen icon.
+- After any change under `expo/`, run `bun run export:phone-web` and commit `public/_expo`, `public/assets` and `src/lib/phone-web-shell.html`. Why: publishing ships that copy, not `expo/` itself, so a skipped export leaves the site on old screens.
 - Phone code reads and writes data only through operations in `src/routes/api/public/`, called via `expo/lib/api.gen.ts`. Why: installed builds depend on that contract.
 - Files (songs, click tracks, media) go straight from the phone to private storage through signed upload links the API hands out, under `<band id>/...`. Why: API bodies are capped at 1 MB and storage rules key on the band folder.
 - Song analysis (key, tempo, click track) runs on the device in `expo/lib/analysis/`, pure TypeScript with `bun test` coverage. Why: no paid audio service.

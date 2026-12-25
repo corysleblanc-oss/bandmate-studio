@@ -1,12 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { phoneWebPage } from "@/lib/phone-web.server";
+
 // No head() here: the home route inherits its meta from __root.tsx and ships no
 // og:image, so serve-time hosting can inject the project's social preview.
 export const Route = createFileRoute("/")({
+  // The site's front door is the phone app's browser build, so it can be added to a Home Screen.
+  server: { handlers: { GET: () => phoneWebPage() } },
   component: Index,
 });
 
-// Status page for the phone app's backend: it renders no app data. See
+// Fallback status page, shown only if the handler above is bypassed: it renders no app data. See
 // ./README.md for where the phone API lives.
 function Index() {
   return (

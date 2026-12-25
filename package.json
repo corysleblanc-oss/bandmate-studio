@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "gen:api": "bun scripts/gen-api.ts"
+    "gen:api": "bun scripts/gen-api.ts",
+    "export:phone-web": "bun scripts/export-phone-web.ts"
   },
   "overrides": {
     "rolldown": "1.2.1",
