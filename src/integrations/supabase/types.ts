@@ -185,6 +185,48 @@ export type Database = {
           },
         ]
       }
+      band_tip_pages: {
+        Row: {
+          amounts_cents: number[]
+          band_id: string
+          created_at: string
+          links: NonNullable<Json>
+          slug: string
+          thank_you: string | null
+          updated_at: string
+          updated_by: string
+        }
+        ComputedFields: never
+        Insert: {
+          amounts_cents?: number[]
+          band_id: string
+          created_at?: string
+          links?: NonNullable<Json>
+          slug: string
+          thank_you?: string | null
+          updated_at?: string
+          updated_by?: string
+        }
+        Update: {
+          amounts_cents?: number[]
+          band_id?: string
+          created_at?: string
+          links?: NonNullable<Json>
+          slug?: string
+          thank_you?: string | null
+          updated_at?: string
+          updated_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "band_tip_pages_band_id_fkey"
+            columns: ["band_id"]
+            isOneToOne: true
+            referencedRelation: "bands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bands: {
         Row: {
           created_at: string

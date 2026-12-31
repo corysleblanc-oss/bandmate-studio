@@ -71,6 +71,13 @@
       "when": 1798232462855,
       "tag": "0009_band_switching",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798681747158,
+      "tag": "0010_band_tip_pages",
+      "breakpoints": true
     }
   ]
 }

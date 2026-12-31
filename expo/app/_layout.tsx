@@ -126,6 +126,7 @@ export default function RootLayout() {
                         <Stack.Screen name="privacy" options={{ headerShown: true, title: "Privacy" }} />
                         <Stack.Screen name="money" options={{ headerShown: true, title: "Money" }} />
                         <Stack.Screen name="money-add" options={{ headerShown: true, title: "Add money" }} />
+                        <Stack.Screen name="tip-jar" options={{ headerShown: true, title: "Tip jar" }} />
                       </Stack>
                       <EmailLinkGate />
                       <HomeScreenSetup />

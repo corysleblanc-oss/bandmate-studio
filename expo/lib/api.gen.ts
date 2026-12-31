@@ -344,6 +344,22 @@ export function getSongSplit(input: GetSongSplitInput): Promise<GetSongSplitOutp
   return api.get<GetSongSplitOutput>(`/api/public/songs/${encodeURIComponent(String(id))}/split` + "?input=" + encodeURIComponent(JSON.stringify(rest)));
 }
 
+export interface GetTipPageOutput {
+  page: {
+    slug: string;
+    thankYou: string | null;
+    amountsCents: number[];
+    links: {
+      kind: string;
+      url: string;
+    }[];
+  } | null;
+}
+/** The open band's tip page details, or null before the band has set one up. */
+export function getTipPage(): Promise<GetTipPageOutput> {
+  return api.get<GetTipPageOutput>(`/api/public/tip-page`);
+}
+
 export interface JoinBandInput {
   code: string;
   displayName: string;
@@ -539,6 +555,36 @@ export interface SaveSongDetailsOutput {
 export function saveSongDetails(input: SaveSongDetailsInput): Promise<SaveSongDetailsOutput> {
   const { id, ...rest } = input;
   return api.put<SaveSongDetailsOutput>(`/api/public/songs/${encodeURIComponent(String(id))}`, rest);
+}
+
+export interface SaveTipPageInput {
+  slug: string;
+  thankYou?: string;
+  /**
+   * @minItems 1
+   * @maxItems 4
+   */
+  amountsCents: number[];
+  /**
+   * @maxItems 8
+   */
+  links: {
+    kind: "instagram" | "tiktok" | "youtube" | "spotify" | "apple-music" | "bandcamp" | "facebook" | "website";
+    url: string;
+  }[];
+}
+export interface SaveTipPageOutput {
+  slug: string;
+  thankYou: string | null;
+  amountsCents: number[];
+  links: {
+    kind: string;
+    url: string;
+  }[];
+}
+/** Saves the open band's tip page details; any member can. */
+export function saveTipPage(input: SaveTipPageInput): Promise<SaveTipPageOutput> {
+  return api.put<SaveTipPageOutput>(`/api/public/tip-page`, input);
 }
 
 export interface SetAvailabilityInput {

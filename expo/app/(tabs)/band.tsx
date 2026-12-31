@@ -144,6 +144,9 @@ export default function BandScreen() {
         <Button variant="tinted" className="min-h-[52px]" onPress={() => router.push("/money")}>
           Band balance and ledger
         </Button>
+        <Button variant="tinted" className="mt-stack min-h-[52px]" onPress={() => router.push("/tip-jar")}>
+          Tip jar
+        </Button>
       </View>
 
       <View className="mt-group">

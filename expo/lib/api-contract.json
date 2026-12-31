@@ -1364,6 +1364,78 @@
       }
     },
     {
+      "name": "getTipPage",
+      "method": "GET",
+      "path": "/api/public/tip-page",
+      "file": "src/routes/api/public/tip-page.ts",
+      "summary": "The open band's tip page details, or null before the band has set one up.",
+      "public": false,
+      "input": null,
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "page": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "thankYou": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "amountsCents": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "links": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "url"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "slug",
+                  "thankYou",
+                  "amountsCents",
+                  "links"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "joinBand",
       "method": "POST",
       "path": "/api/public/band/join",
@@ -2270,6 +2342,120 @@
       }
     },
     {
+      "name": "saveTipPage",
+      "method": "PUT",
+      "path": "/api/public/tip-page",
+      "file": "src/routes/api/public/tip-page.ts",
+      "summary": "Saves the open band's tip page details; any member can.",
+      "public": false,
+      "input": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$"
+          },
+          "thankYou": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "amountsCents": {
+            "minItems": 1,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 50000
+            }
+          },
+          "links": {
+            "maxItems": 8,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "instagram",
+                    "tiktok",
+                    "youtube",
+                    "spotify",
+                    "apple-music",
+                    "bandcamp",
+                    "facebook",
+                    "website"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 300
+                }
+              },
+              "required": [
+                "kind",
+                "url"
+              ]
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "amountsCents",
+          "links"
+        ]
+      },
+      "output": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "thankYou": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "amountsCents": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "kind",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "thankYou",
+          "amountsCents",
+          "links"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "setAvailability",
       "method": "PUT",
       "path": "/api/public/availability",
@@ -2504,9 +2690,10 @@
   "sources": {
     "expo/lib/lovable-api-version.ts": "sha256:bbc28bb4d07a1e7199dd69f190bbfaac8cdd318c897aebaf1647153f5536ce16",
     "src/integrations/supabase/client.server.ts": "sha256:56ec7f9ac40ccdf96d8aba4f7fe33a586590ac63420b81e6cd5dc1e4777ee28e",
-    "src/lib/api-auth.server.ts": "sha256:d021271dc0a50f3a082f494753c2dd8256bb6a0cfd2b501dc6c5830a55d4ea14",
-    "src/lib/api-route.ts": "sha256:329612f84a59df70d8ffd91640bb35d99fb8adaab52d1a785ce5b2f804d4ad9c",
+    "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
+    "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/band.ts": "sha256:629921425ef36e756c1e60596d5b1f5dc0aa2aebfb54dd1188bbd226fbd82a04",
+    "src/lib/api-schemas/tip-page.ts": "sha256:2fd507a6340aaa6178e731555ae7d35a1e9a962c3dc8df19034783b586e8e1aa",
     "src/lib/band.server.ts": "sha256:d71156a0bafd3a87eb35721f5258d27cd16c8c68062095812b60ad1203f843b6",
     "src/lib/ledger.server.ts": "sha256:85ef3d5c6a0a6eddf9c839b21501cc20f2d545f07da54ab4a5dd1a1ac867127b",
     "src/lib/push-reminders.server.ts": "sha256:73bba0be5e29ec34e364e95d7ee84cac46422acd908080b7d12551dbf0db926e",
@@ -2540,6 +2727,8 @@
     "src/routes/api/public/songs.$id.ts": "sha256:b80d98578f554215f6541188fa4f6a0595e99e3ab41c36d123176580986de18c",
     "src/routes/api/public/songs.ts": "sha256:b2b0453a854ae938fb4a5739d6f4877fb6dfefdc1d962e431cbed99655375c12",
     "src/routes/api/public/splits.callback.ts": "sha256:9d03fec815f7d5b94721e818ad5c397dc678aa0421874d81f906eed0035c0f5d",
-    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b"
+    "src/routes/api/public/tip-page.ts": "sha256:6ad2d379be3829393c7a2a44f795d7924f20cc7f40f6411796763ac1ef62a9a7",
+    "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
+    "src/start.ts": "sha256:f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"
   }
 }
