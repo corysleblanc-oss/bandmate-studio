@@ -10,6 +10,8 @@ const Row = z.object({
   slug: z.string(),
   amounts_cents: z.array(z.number()),
   links: z.array(TipLink).catch([]),
+  thank_you: z.string().nullish(),
+  tips_open: z.boolean().catch(false),
 });
 
 // The publishable key is sent as `apikey` only: it is not a bearer token.
@@ -44,5 +46,8 @@ export async function publicTipPage(typed: string) {
     slug: row.slug,
     amountsCents: row.amounts_cents,
     links: row.links.filter((link) => isWebAddress(link.url)),
+    thankYou: row.thank_you ?? null,
+    // The band's Stripe account is ready; BandBase's own key is checked where the page is served.
+    tipsOpen: row.tips_open,
   };
 }

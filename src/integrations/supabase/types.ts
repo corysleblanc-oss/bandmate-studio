@@ -185,6 +185,45 @@ export type Database = {
           },
         ]
       }
+      band_payouts: {
+        Row: {
+          band_id: string
+          checked_at: string | null
+          created_at: string
+          ready: boolean
+          started_by: string
+          stripe_account_id: string
+          time_zone: string
+        }
+        ComputedFields: never
+        Insert: {
+          band_id: string
+          checked_at?: string | null
+          created_at?: string
+          ready?: boolean
+          started_by: string
+          stripe_account_id: string
+          time_zone?: string
+        }
+        Update: {
+          band_id?: string
+          checked_at?: string | null
+          created_at?: string
+          ready?: boolean
+          started_by?: string
+          stripe_account_id?: string
+          time_zone?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "band_payouts_band_id_fkey"
+            columns: ["band_id"]
+            isOneToOne: true
+            referencedRelation: "bands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       band_tip_pages: {
         Row: {
           amounts_cents: number[]
@@ -222,6 +261,39 @@ export type Database = {
             foreignKeyName: "band_tip_pages_band_id_fkey"
             columns: ["band_id"]
             isOneToOne: true
+            referencedRelation: "bands"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      band_tips: {
+        Row: {
+          amount_cents: number
+          band_id: string
+          created_at: string
+          paid_at: string
+          stripe_session_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents: number
+          band_id: string
+          created_at?: string
+          paid_at: string
+          stripe_session_id: string
+        }
+        Update: {
+          amount_cents?: number
+          band_id?: string
+          created_at?: string
+          paid_at?: string
+          stripe_session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "band_tips_band_id_fkey"
+            columns: ["band_id"]
+            isOneToOne: false
             referencedRelation: "bands"
             referencedColumns: ["id"]
           },
@@ -597,6 +669,15 @@ export type Database = {
         Returns: Json
       }
       public_tip_page: { Args: { _slug: string }; Returns: Json }
+      record_tip: {
+        Args: {
+          _amount: number
+          _band: string
+          _paid: string
+          _session: string
+        }
+        Returns: boolean
+      }
       split_allowance: {
         Args: { _band: string }
         Returns: {

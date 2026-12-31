@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as InstallManifestRouteImport } from './routes/install-manifest'
+import { Route as PayoutsRouteImport } from './routes/payouts'
 import { Route as TipSlugRouteImport } from './routes/tip.$slug'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAvailabilityRouteImport } from './routes/api/public/availability'
@@ -21,6 +22,7 @@ import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 import { Route as ApiPublicLedgerRouteImport } from './routes/api/public/ledger'
 import { Route as ApiPublicMediaRouteImport } from './routes/api/public/media'
 import { Route as ApiPublicNotesRouteImport } from './routes/api/public/notes'
+import { Route as ApiPublicPayoutsRouteImport } from './routes/api/public/payouts'
 import { Route as ApiPublicPushRouteImport } from './routes/api/public/push'
 import { Route as ApiPublicRemindersRouteImport } from './routes/api/public/reminders'
 import { Route as ApiPublicSongsRouteImport } from './routes/api/public/songs'
@@ -54,6 +56,11 @@ const SplatRoute = SplatRouteImport.update({
 const InstallManifestRoute = InstallManifestRouteImport.update({
   id: '/install-manifest',
   path: '/install-manifest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PayoutsRoute = PayoutsRouteImport.update({
+  id: '/payouts',
+  path: '/payouts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TipSlugRoute = TipSlugRouteImport.update({
@@ -99,6 +106,11 @@ const ApiPublicMediaRoute = ApiPublicMediaRouteImport.update({
 const ApiPublicNotesRoute = ApiPublicNotesRouteImport.update({
   id: '/api/public/notes',
   path: '/api/public/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPayoutsRoute = ApiPublicPayoutsRouteImport.update({
+  id: '/api/public/payouts',
+  path: '/api/public/payouts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicPushRoute = ApiPublicPushRouteImport.update({
@@ -202,6 +214,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/install-manifest': typeof InstallManifestRoute
+  '/payouts': typeof PayoutsRoute
   '/tip/$slug': typeof TipSlugRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
@@ -211,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/payouts': typeof ApiPublicPayoutsRoute
   '/api/public/push': typeof ApiPublicPushRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
@@ -235,6 +249,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/install-manifest': typeof InstallManifestRoute
+  '/payouts': typeof PayoutsRoute
   '/tip/$slug': typeof TipSlugRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
@@ -244,6 +259,7 @@ export interface FileRoutesByTo {
   '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/payouts': typeof ApiPublicPayoutsRoute
   '/api/public/push': typeof ApiPublicPushRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
@@ -269,6 +285,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/install-manifest': typeof InstallManifestRoute
+  '/payouts': typeof PayoutsRoute
   '/tip/$slug': typeof TipSlugRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
@@ -278,6 +295,7 @@ export interface FileRoutesById {
   '/api/public/ledger': typeof ApiPublicLedgerRouteWithChildren
   '/api/public/media': typeof ApiPublicMediaRouteWithChildren
   '/api/public/notes': typeof ApiPublicNotesRouteWithChildren
+  '/api/public/payouts': typeof ApiPublicPayoutsRoute
   '/api/public/push': typeof ApiPublicPushRoute
   '/api/public/reminders': typeof ApiPublicRemindersRoute
   '/api/public/songs': typeof ApiPublicSongsRouteWithChildren
@@ -304,6 +322,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/install-manifest'
+    | '/payouts'
     | '/tip/$slug'
     | '/api/public/account'
     | '/api/public/availability'
@@ -313,6 +332,7 @@ export interface FileRouteTypes {
     | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/payouts'
     | '/api/public/push'
     | '/api/public/reminders'
     | '/api/public/songs'
@@ -337,6 +357,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/install-manifest'
+    | '/payouts'
     | '/tip/$slug'
     | '/api/public/account'
     | '/api/public/availability'
@@ -346,6 +367,7 @@ export interface FileRouteTypes {
     | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/payouts'
     | '/api/public/push'
     | '/api/public/reminders'
     | '/api/public/songs'
@@ -370,6 +392,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/install-manifest'
+    | '/payouts'
     | '/tip/$slug'
     | '/api/public/account'
     | '/api/public/availability'
@@ -379,6 +402,7 @@ export interface FileRouteTypes {
     | '/api/public/ledger'
     | '/api/public/media'
     | '/api/public/notes'
+    | '/api/public/payouts'
     | '/api/public/push'
     | '/api/public/reminders'
     | '/api/public/songs'
@@ -404,6 +428,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   InstallManifestRoute: typeof InstallManifestRoute
+  PayoutsRoute: typeof PayoutsRoute
   TipSlugRoute: typeof TipSlugRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicAvailabilityRoute: typeof ApiPublicAvailabilityRoute
@@ -413,6 +438,7 @@ export interface RootRouteChildren {
   ApiPublicLedgerRoute: typeof ApiPublicLedgerRouteWithChildren
   ApiPublicMediaRoute: typeof ApiPublicMediaRouteWithChildren
   ApiPublicNotesRoute: typeof ApiPublicNotesRouteWithChildren
+  ApiPublicPayoutsRoute: typeof ApiPublicPayoutsRoute
   ApiPublicPushRoute: typeof ApiPublicPushRoute
   ApiPublicRemindersRoute: typeof ApiPublicRemindersRoute
   ApiPublicSongsRoute: typeof ApiPublicSongsRouteWithChildren
@@ -444,6 +470,13 @@ declare module '@tanstack/react-router' {
       path: '/install-manifest'
       fullPath: '/install-manifest'
       preLoaderRoute: typeof InstallManifestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payouts': {
+      id: '/payouts'
+      path: '/payouts'
+      fullPath: '/payouts'
+      preLoaderRoute: typeof PayoutsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tip/$slug': {
@@ -507,6 +540,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/notes'
       fullPath: '/api/public/notes'
       preLoaderRoute: typeof ApiPublicNotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payouts': {
+      id: '/api/public/payouts'
+      path: '/api/public/payouts'
+      fullPath: '/api/public/payouts'
+      preLoaderRoute: typeof ApiPublicPayoutsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/push': {
@@ -740,6 +780,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   InstallManifestRoute: InstallManifestRoute,
+  PayoutsRoute: PayoutsRoute,
   TipSlugRoute: TipSlugRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicAvailabilityRoute: ApiPublicAvailabilityRoute,
@@ -749,6 +790,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicLedgerRoute: ApiPublicLedgerRouteWithChildren,
   ApiPublicMediaRoute: ApiPublicMediaRouteWithChildren,
   ApiPublicNotesRoute: ApiPublicNotesRouteWithChildren,
+  ApiPublicPayoutsRoute: ApiPublicPayoutsRoute,
   ApiPublicPushRoute: ApiPublicPushRoute,
   ApiPublicRemindersRoute: ApiPublicRemindersRoute,
   ApiPublicSongsRoute: ApiPublicSongsRouteWithChildren,

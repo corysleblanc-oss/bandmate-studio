@@ -5,9 +5,13 @@ import { Day, LedgerEntry, LedgerTotals } from "@/lib/api-schemas/band";
 import { apiGet, apiHandlers, apiPost } from "@/lib/api-route";
 import { bandIdFor } from "@/lib/band.server";
 import { ledgerTotals, monthRange } from "@/lib/ledger.server";
+import { catchUpTips } from "@/lib/payouts.server";
+import { stripeKey } from "@/lib/stripe.server";
 
 const COLUMNS = "id, kind, amount_cents, category, note, entry_date, created_by";
 const PAGE = 50;
+// Tips are logged by BandBase itself, not by a member.
+const TIP_JAR = "00000000-0000-0000-0000-000000000000";
 
 export const Route = createFileRoute("/api/public/ledger")({
   server: {
@@ -25,6 +29,20 @@ export const Route = createFileRoute("/api/public/ledger")({
         handler: async ({ input, supabase, userId }) => {
           const bandId = await bandIdFor(supabase, userId);
           const offset = input.offset ?? 0;
+          const key = stripeKey();
+          if (key && offset === 0) {
+            // A tip whose fan closed the page before coming back is picked up here, so the balance is not short.
+            try {
+              const payouts = await supabase
+                .from("band_payouts")
+                .select("band_id, stripe_account_id, ready, checked_at, created_at")
+                .eq("band_id", bandId)
+                .maybeSingle();
+              if (payouts.data?.ready) await catchUpTips(key, payouts.data);
+            } catch (problem) {
+              console.error("Could not check Stripe for tips", problem);
+            }
+          }
           const [totals, rows, members] = await Promise.all([
             ledgerTotals(supabase, bandId, monthRange(input.month)),
             supabase
@@ -50,7 +68,7 @@ export const Route = createFileRoute("/api/public/ledger")({
               category: row.category,
               note: row.note,
               day: row.entry_date,
-              addedBy: names.get(row.created_by) ?? "Former member",
+              addedBy: row.created_by === TIP_JAR ? "the tip jar" : (names.get(row.created_by) ?? "Former member"),
             })),
           };
         },

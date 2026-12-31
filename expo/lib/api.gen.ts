@@ -6,6 +6,35 @@ export { ApiError } from "./lovable-api";
 
 setTokenProvider(getAccessToken);
 
+// An enum value in a response that this build was not generated with reaches screens as this literal.
+export const UNKNOWN_ENUM_VALUE = "__unknown__";
+
+interface EnumShape {
+  enum?: unknown[];
+  props?: Record<string, EnumShape>;
+  items?: EnumShape;
+  anyOf?: Record<string, EnumShape>;
+}
+
+function _knownEnums(value: unknown, shape: EnumShape): unknown {
+  if (shape.enum) return shape.enum.includes(value) ? value : UNKNOWN_ENUM_VALUE;
+  if (shape.anyOf) {
+    const branch = shape.anyOf[value === null ? "null" : Array.isArray(value) ? "array" : typeof value];
+    return branch ? _knownEnums(value, branch) : value;
+  }
+  if (Array.isArray(value)) {
+    const items = shape.items;
+    return items ? value.map((item) => _knownEnums(item, items)) : value;
+  }
+  if (value !== null && typeof value === "object" && shape.props) {
+    const record = value as Record<string, unknown>;
+    for (const [key, prop] of Object.entries(shape.props)) {
+      if (Object.prototype.hasOwnProperty.call(record, key)) record[key] = _knownEnums(record[key], prop);
+    }
+  }
+  return value;
+}
+
 export interface AddDayNoteInput {
   day: string;
   body: string;
@@ -288,6 +317,14 @@ export interface GetLedgerOutput {
 /** The band's balance, one month's money in and out, and a page of entries, newest first. */
 export function getLedger(input: GetLedgerInput): Promise<GetLedgerOutput> {
   return api.get<GetLedgerOutput>(`/api/public/ledger` + "?input=" + encodeURIComponent(JSON.stringify(input)));
+}
+
+export interface GetPayoutsOutput {
+  status: "unavailable" | "none" | "pending" | "ready" | "__unknown__";
+}
+/** Whether the open band can take tips: unavailable, none, pending or ready. */
+export function getPayouts(): Promise<GetPayoutsOutput> {
+  return api.get<GetPayoutsOutput>(`/api/public/payouts`).then((data) => _knownEnums(data, {"props":{"status":{"enum":["unavailable","none","pending","ready"]}}}) as GetPayoutsOutput);
 }
 
 export interface GetPushSetupInput {
@@ -618,6 +655,14 @@ export interface SetReminderSettingsOutput {
 }
 export function setReminderSettings(input: SetReminderSettingsInput = {}): Promise<SetReminderSettingsOutput> {
   return api.put<SetReminderSettingsOutput>(`/api/public/reminders`, input);
+}
+
+export interface StartPayoutSetupOutput {
+  url: string;
+}
+/** A Stripe-hosted page where a member sets up, or finishes setting up, the open band's payouts. */
+export function startPayoutSetup(): Promise<StartPayoutSetupOutput> {
+  return api.post<StartPayoutSetupOutput>(`/api/public/payouts`);
 }
 
 export interface StartSongSplitInput {

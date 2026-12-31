@@ -1,9 +1,13 @@
 import { createFileRoute, notFound, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { useState } from "react";
+import { z } from "zod/v4";
 
+import { Stage } from "@/components/Stage";
+import { STAGE_FONT_LINKS } from "@/lib/stage-fonts";
 import { MAX_TIP_CENTS, MIN_TIP_CENTS } from "@/lib/api-schemas/tip-page";
-import { getPublicTipPage } from "@/lib/tip-page.functions";
+import { getPublicTipPage, startTip } from "@/lib/tip-page.functions";
 
 const LINK_LABELS: Record<string, string> = {
   instagram: "Instagram",
@@ -27,8 +31,12 @@ function ownAmount(text: string): number | null {
 }
 
 export const Route = createFileRoute("/tip/$slug")({
-  loader: async ({ params }) => {
-    const page = await getPublicTipPage({ data: { slug: params.slug.slice(0, 100) } });
+  // `paid` is the checkout Stripe sends a fan back from.
+  validateSearch: z.object({ paid: z.string().optional().catch(undefined) }),
+  loaderDeps: ({ search }) => ({ paid: search.paid }),
+  loader: async ({ params, deps }) => {
+    const paid = deps.paid?.slice(0, 300);
+    const page = await getPublicTipPage({ data: { slug: params.slug.slice(0, 100), ...(paid ? { paid } : {}) } });
     if (!page) throw notFound();
     return page;
   },
@@ -47,11 +55,7 @@ export const Route = createFileRoute("/tip/$slug")({
         { name: "twitter:card", content: "summary" },
         ...(loaderData ? [] : [{ name: "robots", content: "noindex" }]),
       ],
-      links: [
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-        { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&display=swap" },
-      ],
+      links: STAGE_FONT_LINKS,
     };
   },
   component: TipPage,
@@ -63,14 +67,6 @@ export const Route = createFileRoute("/tip/$slug")({
   ),
   errorComponent: TipPageError,
 });
-
-function Stage({ children }: { children: ReactNode }) {
-  return (
-    <main className="min-h-screen bg-stage text-stage-ink">
-      <div className="mx-auto w-full max-w-md px-5 pt-14 pb-12">{children}</div>
-    </main>
-  );
-}
 
 function TipPageError({ reset }: ErrorComponentProps) {
   const router = useRouter();
@@ -98,11 +94,38 @@ function TipPage() {
   const [own, setOwn] = useState("");
   const typed = own.trim() !== "";
   const amount = typed ? ownAmount(own) : picked;
+  const openCheckout = useServerFn(startTip);
+  const [leaving, setLeaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const tip = async () => {
+    if (amount === null || leaving) return;
+    setLeaving(true);
+    setFailed(false);
+    try {
+      const { url } = await openCheckout({ data: { slug: page.slug, amountCents: amount } });
+      if (url) {
+        // Stripe's page takes the card; the fan comes back here afterwards.
+        window.location.assign(url);
+        return;
+      }
+    } catch {
+      // Falls through to the message below.
+    }
+    setFailed(true);
+    setLeaving(false);
+  };
 
   return (
     <Stage>
       <h1 className="font-display text-6xl leading-[0.95] tracking-tight break-words uppercase">{page.bandName}</h1>
-      <p className="mt-4 text-lg text-stage-muted">Enjoyed the show? Leave the band a tip.</p>
+      {page.thanked ? (
+        <div role="status" className="mt-6 rounded-xl bg-stage-raised p-5">
+          <p className="font-display text-4xl leading-none text-amber uppercase">Thank you</p>
+          <p className="mt-3 text-lg text-stage-ink">{page.thankYou ?? `Your tip is on its way to ${page.bandName}.`}</p>
+        </div>
+      ) : null}
+      <p className="mt-4 text-lg text-stage-muted">{page.thanked ? "Feeling generous? You can tip again." : "Enjoyed the show? Leave the band a tip."}</p>
 
       <div role="radiogroup" aria-label="Tip amount" className={`mt-8 grid gap-3 ${page.amountsCents.length === 3 ? "grid-cols-3" : page.amountsCents.length === 1 ? "grid-cols-1" : "grid-cols-2"}`}>
         {page.amountsCents.map((cents) => {
@@ -147,17 +170,28 @@ function TipPage() {
         </p>
       ) : null}
 
-      {/* Paying is switched on once the band connects its payout account. */}
+      {/* Paying is open once the band's payout account is ready. */}
       <button
         type="button"
-        disabled
-        className="mt-6 min-h-14 w-full rounded-xl bg-amber px-5 text-lg font-semibold text-amber-ink disabled:opacity-40"
+        disabled={!page.tipsOpen || amount === null || leaving}
+        onClick={() => void tip()}
+        className="mt-6 min-h-14 w-full rounded-xl bg-amber px-5 text-lg font-semibold text-amber-ink outline-hidden focus-visible:ring-3 focus-visible:ring-stage-ink disabled:opacity-40"
       >
-        {amount === null ? "Tip" : `Tip ${dollars(amount)}`}
+        {leaving ? "Opening secure checkout…" : amount === null ? "Tip" : `Tip ${dollars(amount)}`}
       </button>
-      <p className="mt-3 text-sm text-stage-muted">
-        {page.bandName} is still setting up payouts, so tips aren't open yet. Check back soon.
-      </p>
+      {page.tipsOpen ? (
+        failed ? (
+          <p role="alert" className="mt-3 text-sm text-stage-ink">
+            Checkout didn't open. Check your connection and try again.
+          </p>
+        ) : (
+          <p className="mt-3 text-sm text-stage-muted">You'll pay on Stripe's secure page. Your tip goes straight to {page.bandName}.</p>
+        )
+      ) : (
+        <p className="mt-3 text-sm text-stage-muted">
+          {page.bandName} is still setting up payouts, so tips aren't open yet. Check back soon.
+        </p>
+      )}
 
       {page.links.length > 0 ? (
         <section className="mt-12">

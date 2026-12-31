@@ -1,19 +1,46 @@
+import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { KeyboardAvoidingView, Linking, Platform, ScrollView, Share, Text, View } from "react-native";
+import { AppState, KeyboardAvoidingView, Linking, Platform, ScrollView, Share, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { QrCode } from "@/components/QrCode";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
-import { ApiError, getTipPage, type SaveTipPageOutput, saveTipPage } from "@/lib/api.gen";
+import { ApiError, type GetPayoutsOutput, getPayouts, getTipPage, type SaveTipPageOutput, saveTipPage, startPayoutSetup } from "@/lib/api.gen";
 import { useBand } from "@/lib/band";
 import { success } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
+import { openLink } from "@/lib/open-link";
 import { amountText, cleanLink, cleanSlug, LINKS, type LinkKind, tipAmounts } from "@/lib/tip-page";
 
 const NO_LINKS = Object.fromEntries(LINKS.map((l) => [l.kind, ""])) as Record<LinkKind, string>;
 const AMOUNT_LABELS = ["First tip amount", "Second tip amount", "Third tip amount", "Fourth tip amount"];
+
+type Payouts = GetPayoutsOutput["status"] | "unknown";
+
+// What the Payouts section says and offers for each place a band can be with Stripe.
+const PAYOUTS: Record<string, { title: string; body: string; action?: string }> = {
+  unknown: { title: "Couldn't check payouts", body: "Check your connection and try again." },
+  unavailable: {
+    title: "Not available yet",
+    body: "Tipping hasn't been switched on for BandBase yet. Fans can still open your page and links.",
+  },
+  none: {
+    title: "Not connected yet",
+    body: "Set up a free Stripe account for the band so tips go straight to your bank. Stripe asks for a few details and takes its card fee from each tip. One member does this for the whole band.",
+    action: "Set up payouts",
+  },
+  pending: {
+    title: "Finish setup",
+    body: "Stripe still needs a few details before fans can tip. If you just finished, it can take Stripe a minute to confirm.",
+    action: "Finish setup",
+  },
+  ready: {
+    title: "Ready for tips",
+    body: "Fans can tip from your page now. Each tip goes to the band's Stripe account and shows up under Money.",
+  },
+};
 
 function Section({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -41,6 +68,45 @@ export default function TipJarScreen() {
   const [problem, setProblem] = useState<string | null>(null);
   // The saved page's public address; null until the band has saved one.
   const [url, setUrl] = useState<string | null>(null);
+  // Where the band stands with Stripe; null while the first answer is on its way.
+  const [payouts, setPayouts] = useState<Payouts | null>(null);
+  const [opening, setOpening] = useState(false);
+
+  const checkPayouts = useCallback(async () => {
+    try {
+      setPayouts((await getPayouts()).status);
+    } catch {
+      setPayouts((known) => known ?? "unknown");
+    }
+  }, []);
+
+  // A member comes back here from Stripe's setup pages, so the answer is asked for again each time.
+  useFocusEffect(
+    useCallback(() => {
+      void checkPayouts();
+      const sub = AppState.addEventListener("change", (next) => {
+        if (next === "active") void checkPayouts();
+      });
+      return () => sub.remove();
+    }, [checkPayouts]),
+  );
+
+  const setUpPayouts = async () => {
+    setOpening(true);
+    try {
+      const { url: setupUrl } = await startPayoutSetup();
+      await openLink(setupUrl);
+    } catch (error) {
+      toast.show({
+        message:
+          error instanceof ApiError && error.status === 409
+            ? "Tipping isn't switched on for BandBase yet."
+            : "Stripe setup didn't open. Try again in a moment.",
+      });
+    } finally {
+      setOpening(false);
+    }
+  };
 
   // The fields show what was kept: the tidied link name, sorted amounts and full addresses.
   const fill = useCallback((page: SaveTipPageOutput) => {
@@ -170,10 +236,29 @@ export default function TipJarScreen() {
         )}
 
         <Section title="Payouts">
-          <Text className="text-[17px] font-semibold leading-[22px] text-foreground">Not connected yet</Text>
-          <Text className="text-[15px] leading-5 text-muted-foreground">
-Fans can open your page and links now. Tipping switches on once the band connects a free Stripe account, which is coming soon.
-          </Text>
+          {payouts === null ? (
+            <View className="gap-stack" accessibilityLabel="Checking payouts">
+              <View className="h-[22px] w-[160px] rounded-control bg-muted" />
+              <View className="h-[40px] rounded-control bg-muted" />
+            </View>
+          ) : (
+            <>
+              <Text className={`text-[17px] font-semibold leading-[22px] ${payouts === "ready" ? "text-primary" : "text-foreground"}`}>
+                {(PAYOUTS[payouts] ?? PAYOUTS["unknown"])?.title}
+              </Text>
+              <Text className="text-[15px] leading-5 text-muted-foreground">{(PAYOUTS[payouts] ?? PAYOUTS["unknown"])?.body}</Text>
+              {PAYOUTS[payouts]?.action ? (
+                <Button className="mt-stack min-h-[52px]" onPress={() => void setUpPayouts()} disabled={opening}>
+                  {opening ? "Opening Stripe…" : (PAYOUTS[payouts]?.action ?? "")}
+                </Button>
+              ) : null}
+              {payouts === "pending" || payouts === "unknown" || !(payouts in PAYOUTS) ? (
+                <Button variant="tinted" className="min-h-[52px]" onPress={() => void checkPayouts()}>
+                  Check again
+                </Button>
+              ) : null}
+            </>
+          )}
         </Section>
 
         <Section title="Link name" hint={shown ? `Your page's address will end in /tip/${shown}` : "Letters, numbers and hyphens."}>
