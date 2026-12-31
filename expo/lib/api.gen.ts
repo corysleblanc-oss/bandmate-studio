@@ -347,6 +347,7 @@ export function getSongSplit(input: GetSongSplitInput): Promise<GetSongSplitOutp
 export interface GetTipPageOutput {
   page: {
     slug: string;
+    url: string;
     thankYou: string | null;
     amountsCents: number[];
     links: {
@@ -575,6 +576,7 @@ export interface SaveTipPageInput {
 }
 export interface SaveTipPageOutput {
   slug: string;
+  url: string;
   thankYou: string | null;
   amountsCents: number[];
   links: {

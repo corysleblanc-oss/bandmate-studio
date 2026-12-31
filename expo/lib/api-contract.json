@@ -1383,6 +1383,9 @@
                   "slug": {
                     "type": "string"
                   },
+                  "url": {
+                    "type": "string"
+                  },
                   "thankYou": {
                     "type": [
                       "string",
@@ -1417,6 +1420,7 @@
                 },
                 "required": [
                   "slug",
+                  "url",
                   "thankYou",
                   "amountsCents",
                   "links"
@@ -2414,6 +2418,9 @@
           "slug": {
             "type": "string"
           },
+          "url": {
+            "type": "string"
+          },
           "thankYou": {
             "type": [
               "string",
@@ -2448,6 +2455,7 @@
         },
         "required": [
           "slug",
+          "url",
           "thankYou",
           "amountsCents",
           "links"
@@ -2693,7 +2701,7 @@
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/band.ts": "sha256:629921425ef36e756c1e60596d5b1f5dc0aa2aebfb54dd1188bbd226fbd82a04",
-    "src/lib/api-schemas/tip-page.ts": "sha256:2fd507a6340aaa6178e731555ae7d35a1e9a962c3dc8df19034783b586e8e1aa",
+    "src/lib/api-schemas/tip-page.ts": "sha256:4b3530d86c1406fc872ea08379eacbcee9059fee3b67e22b35c7a7adf0ba1666",
     "src/lib/band.server.ts": "sha256:d71156a0bafd3a87eb35721f5258d27cd16c8c68062095812b60ad1203f843b6",
     "src/lib/ledger.server.ts": "sha256:85ef3d5c6a0a6eddf9c839b21501cc20f2d545f07da54ab4a5dd1a1ac867127b",
     "src/lib/push-reminders.server.ts": "sha256:73bba0be5e29ec34e364e95d7ee84cac46422acd908080b7d12551dbf0db926e",
@@ -2727,7 +2735,7 @@
     "src/routes/api/public/songs.$id.ts": "sha256:b80d98578f554215f6541188fa4f6a0595e99e3ab41c36d123176580986de18c",
     "src/routes/api/public/songs.ts": "sha256:b2b0453a854ae938fb4a5739d6f4877fb6dfefdc1d962e431cbed99655375c12",
     "src/routes/api/public/splits.callback.ts": "sha256:9d03fec815f7d5b94721e818ad5c397dc678aa0421874d81f906eed0035c0f5d",
-    "src/routes/api/public/tip-page.ts": "sha256:6ad2d379be3829393c7a2a44f795d7924f20cc7f40f6411796763ac1ef62a9a7",
+    "src/routes/api/public/tip-page.ts": "sha256:fbb06e05d2881e2248bb634898545e1467e3cf248f15e54f47bc0205544191f3",
     "src/routes/api/public/version.ts": "sha256:a0e9680baf0700f6716d068920d21c470034b70aa4461ab38f1d02f25bf5c49b",
     "src/start.ts": "sha256:f3679c32558fb8ae503ed1d14393d10d7b8f13124769fe6cd00a862a18414679"
   }

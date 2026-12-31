@@ -596,6 +596,7 @@ export type Database = {
         Args: { _band: string; _from: string; _to: string }
         Returns: Json
       }
+      public_tip_page: { Args: { _slug: string }; Returns: Json }
       split_allowance: {
         Args: { _band: string }
         Returns: {

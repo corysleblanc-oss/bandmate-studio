@@ -19,9 +19,11 @@ export function isWebAddress(text: string): boolean {
   }
 }
 
+// The end of the page's address: 3 to 30 lowercase letters, digits and hyphens.
+export const SLUG = /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
+
 export const TipPageInput = z.object({
-  // The end of the page's address: 3 to 30 lowercase letters, digits and hyphens.
-  slug: z.string().regex(/^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/),
+  slug: z.string().regex(SLUG),
   thankYou: z.string().trim().max(200).optional(),
   amountsCents: z.array(z.number().int().min(MIN_TIP_CENTS).max(MAX_TIP_CENTS)).min(1).max(4),
   links: z.array(z.object({ kind: z.enum(LINK_KINDS), url: z.string().max(300).refine(isWebAddress) })).max(LINK_KINDS.length),
@@ -31,6 +33,8 @@ export const TipLink = z.object({ kind: z.string(), url: z.string() });
 
 export const TipPage = z.object({
   slug: z.string(),
+  // The page's full public address, for the QR code and the share button.
+  url: z.string(),
   thankYou: z.string().nullable(),
   amountsCents: z.array(z.number()),
   links: z.array(TipLink),

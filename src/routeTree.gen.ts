@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as InstallManifestRouteImport } from './routes/install-manifest'
+import { Route as TipSlugRouteImport } from './routes/tip.$slug'
 import { Route as ApiPublicAccountRouteImport } from './routes/api/public/account'
 import { Route as ApiPublicAvailabilityRouteImport } from './routes/api/public/availability'
 import { Route as ApiPublicBandRouteImport } from './routes/api/public/band'
@@ -53,6 +54,11 @@ const SplatRoute = SplatRouteImport.update({
 const InstallManifestRoute = InstallManifestRouteImport.update({
   id: '/install-manifest',
   path: '/install-manifest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TipSlugRoute = TipSlugRouteImport.update({
+  id: '/tip/$slug',
+  path: '/tip/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicAccountRoute = ApiPublicAccountRouteImport.update({
@@ -196,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/install-manifest': typeof InstallManifestRoute
+  '/tip/$slug': typeof TipSlugRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
   '/api/public/band': typeof ApiPublicBandRouteWithChildren
@@ -228,6 +235,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/install-manifest': typeof InstallManifestRoute
+  '/tip/$slug': typeof TipSlugRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
   '/api/public/band': typeof ApiPublicBandRouteWithChildren
@@ -261,6 +269,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/$': typeof SplatRoute
   '/install-manifest': typeof InstallManifestRoute
+  '/tip/$slug': typeof TipSlugRoute
   '/api/public/account': typeof ApiPublicAccountRoute
   '/api/public/availability': typeof ApiPublicAvailabilityRoute
   '/api/public/band': typeof ApiPublicBandRouteWithChildren
@@ -295,6 +304,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/install-manifest'
+    | '/tip/$slug'
     | '/api/public/account'
     | '/api/public/availability'
     | '/api/public/band'
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/install-manifest'
+    | '/tip/$slug'
     | '/api/public/account'
     | '/api/public/availability'
     | '/api/public/band'
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/'
     | '/$'
     | '/install-manifest'
+    | '/tip/$slug'
     | '/api/public/account'
     | '/api/public/availability'
     | '/api/public/band'
@@ -392,6 +404,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SplatRoute: typeof SplatRoute
   InstallManifestRoute: typeof InstallManifestRoute
+  TipSlugRoute: typeof TipSlugRoute
   ApiPublicAccountRoute: typeof ApiPublicAccountRoute
   ApiPublicAvailabilityRoute: typeof ApiPublicAvailabilityRoute
   ApiPublicBandRoute: typeof ApiPublicBandRouteWithChildren
@@ -431,6 +444,13 @@ declare module '@tanstack/react-router' {
       path: '/install-manifest'
       fullPath: '/install-manifest'
       preLoaderRoute: typeof InstallManifestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tip/$slug': {
+      id: '/tip/$slug'
+      path: '/tip/$slug'
+      fullPath: '/tip/$slug'
+      preLoaderRoute: typeof TipSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/account': {
@@ -720,6 +740,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SplatRoute: SplatRoute,
   InstallManifestRoute: InstallManifestRoute,
+  TipSlugRoute: TipSlugRoute,
   ApiPublicAccountRoute: ApiPublicAccountRoute,
   ApiPublicAvailabilityRoute: ApiPublicAvailabilityRoute,
   ApiPublicBandRoute: ApiPublicBandRouteWithChildren,

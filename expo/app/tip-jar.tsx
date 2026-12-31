@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Linking, Platform, ScrollView, Share, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { QrCode } from "@/components/QrCode";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
-import { ApiError, getTipPage, saveTipPage } from "@/lib/api.gen";
+import { ApiError, getTipPage, type SaveTipPageOutput, saveTipPage } from "@/lib/api.gen";
 import { useBand } from "@/lib/band";
 import { success } from "@/lib/haptics";
 import { readable } from "@/lib/layout";
@@ -38,18 +39,35 @@ export default function TipJarScreen() {
   const [links, setLinks] = useState(NO_LINKS);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  // The saved page's public address; null until the band has saved one.
+  const [url, setUrl] = useState<string | null>(null);
+
+  // The fields show what was kept: the tidied link name, sorted amounts and full addresses.
+  const fill = useCallback((page: SaveTipPageOutput) => {
+    setUrl(page.url);
+    setSlug(page.slug);
+    setAmounts([0, 1, 2, 3].map((i) => (page.amountsCents[i] === undefined ? "" : amountText(page.amountsCents[i]))));
+    setThanks(page.thankYou ?? "");
+    const saved = { ...NO_LINKS };
+    for (const link of page.links) if (link.kind in saved) saved[link.kind as LinkKind] = link.url;
+    setLinks(saved);
+  }, []);
+
+  const share = async () => {
+    if (!url) return;
+    try {
+      await Share.share({ message: `Tip ${bandName || "the band"} and find us online: ${url}` });
+    } catch {
+      toast.show({ message: url });
+    }
+  };
 
   const load = useCallback(async () => {
     setState("loading");
     try {
       const { page } = await getTipPage();
       if (page) {
-        setSlug(page.slug);
-        setAmounts([0, 1, 2, 3].map((i) => (page.amountsCents[i] === undefined ? "" : amountText(page.amountsCents[i]))));
-        setThanks(page.thankYou ?? "");
-        const saved = { ...NO_LINKS };
-        for (const link of page.links) if (link.kind in saved) saved[link.kind as LinkKind] = link.url;
-        setLinks(saved);
+        fill(page);
       } else {
         // A band that has not set its page up starts from its own name.
         setSlug(cleanSlug(bandName) ?? "");
@@ -58,7 +76,7 @@ export default function TipJarScreen() {
     } catch {
       setState("failed");
     }
-  }, [bandName]);
+  }, [bandName, fill]);
 
   useEffect(() => {
     void load();
@@ -80,12 +98,7 @@ export default function TipJarScreen() {
     try {
       const note = thanks.trim();
       const page = await saveTipPage({ slug: name, amountsCents, links: cleaned, ...(note ? { thankYou: note } : {}) });
-      // The fields show what was kept: the tidied link name and the full addresses.
-      setSlug(page.slug);
-      setAmounts([0, 1, 2, 3].map((i) => (page.amountsCents[i] === undefined ? "" : amountText(page.amountsCents[i]))));
-      const saved = { ...NO_LINKS };
-      for (const link of page.links) if (link.kind in saved) saved[link.kind as LinkKind] = link.url;
-      setLinks(saved);
+      fill(page);
       success();
       toast.show({ message: "Tip page saved" });
     } catch (error) {
@@ -133,14 +146,33 @@ export default function TipJarScreen() {
         contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 32, gap: 32 }, readable]}
       >
-        <Text className="text-[17px] leading-[22px] text-foreground">
-          Fans scan a code at your show and land on {bandName ? `${bandName}'s` : "your band's"} page, where they can tip and follow you.
-        </Text>
+        {url ? (
+          <Section title="Your tip page" hint="Fans scan this with their phone camera. Take a screenshot to print it or put it on a poster.">
+            <View className="items-center py-stack">
+              <QrCode value={url} size={220} label="QR code for your tip page" />
+            </View>
+            <Text selectable className="text-center text-[15px] leading-5 text-foreground">
+              {url.replace(/^https:\/\//, "")}
+            </Text>
+            <View className="mt-stack flex-row gap-stack">
+              <Button className="min-h-[52px] flex-1" onPress={() => void share()}>
+                Share link
+              </Button>
+              <Button variant="tinted" className="min-h-[52px] flex-1" onPress={() => void Linking.openURL(url)}>
+                Open page
+              </Button>
+            </View>
+          </Section>
+        ) : (
+          <Text className="text-[17px] leading-[22px] text-foreground">
+            Fans scan a code at your show and land on {bandName ? `${bandName}'s` : "your band's"} page, where they can tip and follow you. Save your page to get its code.
+          </Text>
+        )}
 
         <Section title="Payouts">
           <Text className="text-[17px] font-semibold leading-[22px] text-foreground">Not connected yet</Text>
           <Text className="text-[15px] leading-5 text-muted-foreground">
-            Tips will be paid out through a free Stripe account for the band. Connecting it is coming soon, so set up your page now and it will be ready.
+Fans can open your page and links now. Tipping switches on once the band connects a free Stripe account, which is coming soon.
           </Text>
         </Section>
 
