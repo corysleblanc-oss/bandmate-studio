@@ -186,7 +186,7 @@ export default function TipJarScreen() {
           />
         </Section>
 
-        <Section title="Where fans can find you" hint="Leave any of these empty to leave it off the page.">
+        <Section title="Where fans can find you" hint="Empty ones stay off the page.">
           <View className="gap-item">
             {LINKS.map(({ kind, label, placeholder }) => (
               <View key={kind} className="gap-inline">
